@@ -1,0 +1,26 @@
+name: Research - native OD graph contracts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - run: npm ci
+      - name: Format changed source files
+        run: npx --no-install oxfmt --check src/app/services/data/trainrun.service.ts src/app/services/data/trainrun.service.spec.ts src/app/view/util/origin-destination-graph.ts src/app/view/util/origin-destination-graph.spec.ts
+      - name: Full upstream test suite
+        run: npm test
+      - name: Upstream lint
+        if: always()
+        run: npm run lint
+      - name: Upstream partial null checks
+        if: always()
+        run: npm run lint:null
