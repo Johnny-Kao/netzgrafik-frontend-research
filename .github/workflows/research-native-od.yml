@@ -1,4 +1,4 @@
-name: Research - native OD graph contracts
+name: Staging T3 - NGE-02
 on:
   workflow_dispatch:
 permissions:
@@ -6,16 +6,27 @@ permissions:
 jobs:
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 9aa822353dc795d3c6f5a1cf6eaaf60c7f526ed6
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact Staging HEAD
+        run: |
+          test "$(git rev-parse HEAD)" = 9aa822353dc795d3c6f5a1cf6eaaf60c7f526ed6
+          test "$(git rev-parse HEAD~2)" = 83579f177aa77714b9ea1764cda13c4c53513be8
+          git diff --check HEAD~2..HEAD
+          git log -2 --oneline
       - uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
           cache: npm
       - run: npm ci
-      - name: Format changed source files
-        run: npx --no-install oxfmt --check src/app/services/data/trainrun.service.ts src/app/services/data/trainrun.service.spec.ts src/app/view/util/origin-destination-graph.ts src/app/view/util/origin-destination-graph.spec.ts
+      - name: Upstream formatter
+        run: npm run format:check
       - name: Full upstream test suite
         run: npm test
       - name: Upstream lint
@@ -24,3 +35,28 @@ jobs:
       - name: Upstream partial null checks
         if: always()
         run: npm run lint:null
+      - name: Backend-connected build
+        run: npm run build
+      - name: Standalone build and declarations
+        run: npm run build:standalone
+      - name: Standalone demo build
+        run: npm run build:standalonedemo
+      - name: Upstream commitlint
+        run: |
+          npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from 83579f177aa77714b9ea1764cda13c4c53513be8 --to 9aa822353dc795d3c6f5a1cf6eaaf60c7f526ed6 --verbose
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 9aa822353dc795d3c6f5a1cf6eaaf60c7f526ed6
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 9aa822353dc795d3c6f5a1cf6eaaf60c7f526ed6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
