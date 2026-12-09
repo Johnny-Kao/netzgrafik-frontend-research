@@ -1,0 +1,64 @@
+diff --git a/src/app/view/util/origin-destination-graph.ts b/src/app/view/util/origin-destination-graph.ts
+--- a/src/app/view/util/origin-destination-graph.ts
++++ b/src/app/view/util/origin-destination-graph.ts
+@@ -32,8 +32,8 @@
+ 
+ // In addition to edges, return a map of trainrunSection ids to their successor
+ // (in the forward direction), so we can check for connections,
+-// and a map of section ids to all section ids they cover (for non-stop
+-// traversals).
++// and a map of representative section ids to the sections they cover in
++// forward travel order (for non-stop traversals).
+ export const buildEdges = (
+   nodes: Node[],
+   odNodes: Node[],
+@@ -247,9 +247,17 @@
+         current.trainrunSectionId !== undefined
+       ) {
+         const expanded = sectionExpansion?.get(current.trainrunSectionId);
+-        if (expanded) {
+-          tsIds.push(...expanded);
+-        } else {
++        if (expanded) {
++          // We are walking backwards from the destination. The expansion is
++          // stored in forward travel order, regardless of the edge direction.
++          if (current.trainrunId < 0) {
++            tsIds.push(...expanded);
++          } else {
++            for (let i = expanded.length - 1; i >= 0; i--) {
++              tsIds.push(expanded[i]);
++            }
++          }
++        } else {
+           tsIds.push(current.trainrunSectionId);
+         }
+       }
+@@ -350,8 +358,10 @@
+         tsId = nonStopV1TsId;
+       }
+       v1 = new Vertex(nonStopV1Node, true, nonStopV1Time, trainrunId, tsId);
+-      // Register all traversed sections for this representative id.
+-      sectionExpansion.set(tsId, [...nonStopTsIds, ts.getId()]);
++      // Keep the expansion in forward travel order, just like tsSuccessor.
++      if (!reverseIterator) {
++        sectionExpansion.set(tsId, [...nonStopTsIds, ts.getId()]);
++      }
+       nonStopV1Time = -1;
+       nonStopTsIds = [];
+     }
+diff --git a/src/app/services/analytics/analytics.service.ts b/src/app/services/analytics/analytics.service.ts
+--- a/src/app/services/analytics/analytics.service.ts
++++ b/src/app/services/analytics/analytics.service.ts
+@@ -73,7 +73,11 @@
+             // Exclude all edges leaving the departure node, except the one that
+             // follows the trainrun section.
+             if (v1.nodeId === departureNodeId && v1.isDeparture) {
+-              return v2.trainrunSectionId === startTrainrunSectionId;
++              const expanded = sectionExpansion.get(v2.trainrunSectionId);
++              const firstSectionId = expanded
++                ? expanded[v2.trainrunId < 0 ? expanded.length - 1 : 0]
++                : v2.trainrunSectionId;
++              return firstSectionId === startTrainrunSectionId;
+             }
+             // Exclude all edges entering the departure node.
+             const arrivesBackAtDeparture = !v2.isDeparture && v2.nodeId === departureNodeId;
