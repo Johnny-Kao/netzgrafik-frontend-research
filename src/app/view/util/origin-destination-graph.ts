@@ -162,11 +162,12 @@ type PathMetrics = [totalCost: number, transfers: number, travelTime: number];
 
 // Compare additive path metrics lexicographically, retaining the existing total-cost tie break.
 const isBetterPath = (
-  next: PathMetrics,
+  cost: number,
+  transfers: number,
+  time: number,
   previous: PathMetrics,
   objective: ODObjective,
 ): boolean => {
-  const [cost, transfers, time] = next;
   const [oldCost, oldTransfers, oldTime] = previous;
   switch (objective) {
     case "travelTime":
@@ -218,31 +219,39 @@ export const computeOptimalPaths = (
       destinations.set(vertex.nodeId, vertex);
     }
     const neighs = neighbors.get(vertex);
-    if (neighs === undefined || dist.get(vertex) === undefined) {
+    const current = dist.get(vertex);
+    if (neighs === undefined || current === undefined) {
       return;
     }
+    const [cost, connections, travelTime] = current;
+    const successor = vertex.trainrunId < 0 ? tsPredecessor : tsSuccessor;
     // The shortest path from the start node to this vertex is a shortest path from the start node to a neighbor
     // plus the weight of the edge connecting the neighbor to this vertex.
     neighs.forEach(([neighbor, weight]) => {
-      const [cost, connections, travelTime] = dist.get(vertex);
       const prevDist = dist.get(neighbor);
-      const successor = vertex.trainrunId < 0 ? tsPredecessor : tsSuccessor;
+      const nextCost = cost + weight;
+      if (objective === "totalCost" && prevDist !== undefined && nextCost > prevDist[0]) {
+        return;
+      }
       const connection =
         vertex.trainrunId !== undefined &&
         neighbor.trainrunId !== undefined &&
         (vertex.trainrunId !== neighbor.trainrunId ||
           (successor.get(vertex.trainrunSectionId) !== neighbor.trainrunSectionId &&
             vertex.isDeparture === false));
+      const nextConnections = connections + Number(connection);
+      if (objective === "transfers" && prevDist !== undefined && nextConnections > prevDist[1]) {
+        return;
+      }
       // Convenience edges have no scheduled time and contribute zero duration.
       const duration =
         vertex.time === undefined || neighbor.time === undefined ? 0 : neighbor.time - vertex.time;
-      const candidate: PathMetrics = [
-        cost + weight,
-        connections + Number(connection),
-        travelTime + duration,
-      ];
-      if (prevDist === undefined || isBetterPath(candidate, prevDist, objective)) {
-        dist.set(neighbor, candidate);
+      const nextTime = travelTime + duration;
+      if (
+        prevDist === undefined ||
+        isBetterPath(nextCost, nextConnections, nextTime, prevDist, objective)
+      ) {
+        dist.set(neighbor, [nextCost, nextConnections, nextTime]);
         prev.set(neighbor, vertex);
       }
     });
