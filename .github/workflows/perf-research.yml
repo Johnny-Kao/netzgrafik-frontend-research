@@ -1,0 +1,70 @@
+name: PERF-01 and PERF-02 independent research
+on:
+  push:
+    branches: [research/perf-gc-01-02]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: ede0ececd861da88d112b12d5269397310a21324
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check candidate
+        run: |
+          npm run lint
+          npm run lint:null
+          npm run build:standalonedemo
+      - name: Compare four variants on the same runner
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p research-results
+          node_path=src/app/models/node.model.ts
+          node_test=src/app/models/node.model.spec.ts
+          iterator_path=src/app/services/util/trainrun.iterator.ts
+          iterator_test=src/app/services/util/trainrun.iterator.spec.ts
+          candidate=$(git rev-parse HEAD)
+          failed=0
+          for variant in baseline perf01 perf02 both; do
+            git restore --source="$candidate" --worktree -- "$node_path" "$node_test" "$iterator_path" "$iterator_test"
+            if [[ "$variant" == baseline || "$variant" == perf02 ]]; then
+              git restore --source="$BASE" --worktree -- "$node_path" "$node_test"
+            fi
+            if [[ "$variant" == baseline || "$variant" == perf01 ]]; then
+              git restore --source="$BASE" --worktree -- "$iterator_path" "$iterator_test"
+            fi
+            echo "::group::$variant full suite"
+            npm test > "research-results/$variant-test.log" 2>&1
+            test_status=$?
+            tail -n 25 "research-results/$variant-test.log"
+            echo "::endgroup::"
+            echo "::group::$variant benchmark"
+            npm run benchmark -- --include=src/benchmarks/performance-research.benchmark.spec.ts > "research-results/$variant-bench.log" 2>&1
+            bench_status=$?
+            tail -n 40 "research-results/$variant-bench.log"
+            echo "::endgroup::"
+            printf '%s test=%s benchmark=%s\n' "$variant" "$test_status" "$bench_status" | tee -a research-results/status.txt
+            if (( test_status != 0 || bench_status != 0 )); then failed=1; fi
+          done
+          git restore --source="$candidate" --worktree -- "$node_path" "$node_test" "$iterator_path" "$iterator_test"
+          exit "$failed"
+      - name: Verify checksum equivalence and summarize
+        if: always()
+        run: node .github/research/compare-perf.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: perf-01-02-comparison
+          path: research-results/
