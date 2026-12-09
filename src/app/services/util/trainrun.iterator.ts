@@ -293,7 +293,19 @@ export class TrainrunIterator {
   protected currentElement: TrainrunSectionNodePair;
   protected pointerElement: TrainrunSectionNodePair | undefined;
 
-  protected visitedNodes: TrainrunSectionNodePair[] = [];
+  private readonly visitedNodes = new Set<string>();
+
+  private visitedKey(node: Node, section: TrainrunSection): string {
+    return `${node.getId()}:${section.getId()}`;
+  }
+
+  protected hasVisited(node: Node, section: TrainrunSection): boolean {
+    return this.visitedNodes.has(this.visitedKey(node, section));
+  }
+
+  protected recordVisit(pair: TrainrunSectionNodePair): void {
+    this.visitedNodes.add(this.visitedKey(pair.node, pair.trainrunSection));
+  }
 
   /**
    * Throws an exception if `startNode` isn't part of `startTrainrunSection`.
@@ -308,7 +320,7 @@ export class TrainrunIterator {
       this.startTrainrunSection,
     );
     this.currentElement = this.pointerElement;
-    this.visitedNodes.push(this.currentElement);
+    this.recordVisit(this.currentElement);
   }
 
   public current(): TrainrunSectionNodePair {
@@ -348,13 +360,7 @@ export class TrainrunIterator {
     const node = this.currentElement.node.getOppositeNode(trainrunSection)!;
     this.pointerElement = new TrainrunSectionNodePair(node, trainrunSection);
 
-    if (
-      this.visitedNodes.find(
-        (element) =>
-          element.node.getId() === node.getId() &&
-          element.trainrunSection.getId() === trainrunSection.getId(),
-      ) !== undefined
-    ) {
+    if (this.hasVisited(node, trainrunSection)) {
       // The trainrun has a loop -> early break the avoid unfinitiy iterating
       this.currentElement = this.pointerElement;
       this.pointerElement = undefined;
@@ -365,7 +371,7 @@ export class TrainrunIterator {
       );
       return this.currentElement;
     }
-    this.visitedNodes.push(this.currentElement);
+    this.recordVisit(this.currentElement);
 
     return this.currentElement;
   }
@@ -395,13 +401,7 @@ export class BackwardTrainrunIterator extends TrainrunIterator {
     const node = currentElement.node.getOppositeNode(trainrunSection)!;
     this.pointerElement = new TrainrunSectionNodePair(node, trainrunSection);
 
-    if (
-      this.visitedNodes.find(
-        (element) =>
-          element.node.getId() === node.getId() &&
-          element.trainrunSection.getId() === trainrunSection.getId(),
-      ) !== undefined
-    ) {
+    if (this.hasVisited(node, trainrunSection)) {
       // The trainrun has a loop -> early break the avoid unfinitiy iterating
       this.currentElement = this.pointerElement;
       this.pointerElement = undefined;
@@ -412,7 +412,7 @@ export class BackwardTrainrunIterator extends TrainrunIterator {
       );
       return this.currentElement;
     }
-    this.visitedNodes.push(this.currentElement);
+    this.recordVisit(this.currentElement);
     this.currentElement = currentElement;
     return this.currentElement;
   }
