@@ -1,0 +1,53 @@
+name: Research - NGE 01 and 03 final QC
+on:
+  push:
+    branches:
+      - research/nge-01-03-rebaseline-20261209
+    paths:
+      - .github/workflows/research-nge-01-03-qc.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research-source
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: ede0ececd861da88d112b12d5269397310a21324
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: upstream/.nvmrc
+          cache: npm
+          cache-dependency-path: upstream/package-lock.json
+      - name: Install and verify baseline
+        working-directory: upstream
+        run: |
+          test "$(git rev-parse HEAD)" = ede0ececd861da88d112b12d5269397310a21324
+          npm ci
+      - name: Baseline original suite resource observation
+        working-directory: upstream
+        run: /usr/bin/time -v npm test -- --code-coverage=false --reporters=progress
+      - name: Apply and verify candidate
+        working-directory: upstream
+        run: |
+          git apply --check ../research-source/research/nge-01-03-fix.patch
+          git apply ../research-source/research/nge-01-03-fix.patch
+          git diff --check
+      - name: Candidate original suite resource observation
+        working-directory: upstream
+        run: /usr/bin/time -v npm test -- --code-coverage=false --reporters=progress
+      - name: Compare graph invariants and actual renderer with baseline
+        working-directory: upstream
+        run: |
+          git show HEAD:src/app/view/util/origin-destination-graph.ts > src/app/view/util/origin-destination-graph.baseline.ts
+          cp ../research-source/research/nge-01-03-qc.spec.ts src/app/services/analytics/
+          npm test -- --include=src/app/services/analytics/nge-01-03-qc.spec.ts --code-coverage=false --reporters=progress
