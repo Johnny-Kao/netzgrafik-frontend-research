@@ -1,0 +1,71 @@
+name: Staging PERF-01 - test-only QC
+on:
+  push:
+    branches: [research/perf-01-staging-t3]
+    paths: [.github/workflows/staging-perf-01-test-qc.yml]
+permissions:
+  contents: read
+env:
+  BASE: ede0ececd861da88d112b12d5269397310a21324
+  PRIOR: 4533b2840c4ccf4394da560f7b048299f63108d4
+  STAGING: f89b33cd7453fa5fde7c708f37b6702fad053a32
+  PRODUCTION: ad2a6cc678a0a6a4c149e13e5bdef1eb89146b49
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: f89b33cd7453fa5fde7c708f37b6702fad053a32
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact HEAD, immutable production commit, and test-only diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          test "$(git rev-parse HEAD~1)" = "$PRODUCTION"
+          test "$(git rev-parse HEAD~2)" = "$BASE"
+          test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf '%s\n' src/app/models/node.model.spec.ts src/app/models/node.model.ts)"
+          test "$(git diff --name-only "$PRODUCTION"..HEAD)" = src/app/models/node.model.spec.ts
+          git diff --check "$BASE"..HEAD
+          git diff --exit-code "$PRODUCTION"..HEAD -- . ':(exclude)src/app/models/node.model.spec.ts'
+          git log -2 --oneline
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Native RED and GREEN
+        shell: bash
+        run: |
+          set -euo pipefail
+          git restore --source="$BASE" --worktree src/app/models/node.model.ts
+          set +e
+          npm test -- --include=src/app/models/node.model.spec.ts --code-coverage=false --reporters=progress > "$RUNNER_TEMP/red.log" 2>&1
+          rc=$?
+          set -e
+          git restore --source="$STAGING" --worktree src/app/models/node.model.ts
+          tail -n 40 "$RUNNER_TEMP/red.log"
+          test "$rc" -ne 0
+          grep -F 'preserves direction precedence and finds the port once per lookup FAILED' "$RUNNER_TEMP/red.log"
+          grep -F 'TOTAL: 1 FAILED, 3 SUCCESS' "$RUNNER_TEMP/red.log"
+          test -z "$(git status --porcelain)"
+          npm test -- --include=src/app/models/node.model.spec.ts --code-coverage=false --reporters=progress | tee "$RUNNER_TEMP/green.log"
+          grep -F 'TOTAL: 4 SUCCESS' "$RUNNER_TEMP/green.log"
+      - name: Full native suite on revised Staging HEAD
+        run: npm test
+      - name: Format, lint, null checks
+        run: |
+          npm run format:check
+          npm run lint
+          npm run lint:null
+      - name: Upstream commitlint
+        run: |
+          npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from "$BASE" --to "$STAGING" --verbose
+      - name: Evidence scope
+        run: |
+          echo "Only test file changed. Production commit, build inputs, lockfile, and benchmark inputs unchanged. Prior exact-production T3 48273670414 remains applicable to build and performance evidence." >> "$GITHUB_STEP_SUMMARY"
