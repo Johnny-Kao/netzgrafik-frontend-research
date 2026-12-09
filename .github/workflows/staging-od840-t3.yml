@@ -109,12 +109,13 @@ jobs:
           graph=src/app/view/util/origin-destination-graph.ts
           service=src/app/services/analytics/origin-destination/components/origin-destination.service.ts
           component=src/app/services/analytics/origin-destination/components/origin-destination.component.ts
-          git restore --source="$BASE" --worktree "$graph" "$service" "$component"
+          spec=src/app/view/util/origin-destination-graph.spec.ts
+          git restore --source="$BASE" --worktree "$graph" "$service" "$component" "$spec"
           set +e
           npm test -- --include=src/app/view/util/od840-red-green.spec.ts --code-coverage=false > ../results/red.log 2>&1
           rc=$?
           set -e
-          git restore --source="$STAGING" --worktree "$graph" "$service" "$component"
+          git restore --source="$STAGING" --worktree "$graph" "$service" "$component" "$spec"
           tail -n 30 ../results/red.log
           test "$rc" -ne 0
           grep -F 'selects the fastest original issue 840 journey FAILED' ../results/red.log
