@@ -45,7 +45,7 @@ jobs:
       - name: Candidate original suite resource observation
         working-directory: upstream
         run: /usr/bin/time -v npm test -- --code-coverage=false --reporters=progress
-      - name: Compare graph invariants and actual renderer with baseline
+      - name: Compare graph invariants and actual transfer renderer with baseline
         working-directory: upstream
         run: |
           git show HEAD:src/app/view/util/origin-destination-graph.ts > src/app/view/util/origin-destination-graph.baseline.ts
