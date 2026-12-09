@@ -293,18 +293,42 @@ export class TrainrunIterator {
   protected currentElement: TrainrunSectionNodePair;
   protected pointerElement: TrainrunSectionNodePair | undefined;
 
-  private readonly visitedNodes = new Set<string>();
+  // Most trainruns are short. Keep the inexpensive linear representation for
+  // small traversals, then index visited pairs for longer ones.
+  private static readonly VISITED_INDEX_THRESHOLD = 32;
+  private visitedPairs: TrainrunSectionNodePair[] = [];
+  private visitedNodes?: Set<string>;
 
   private visitedKey(node: Node, section: TrainrunSection): string {
     return `${node.getId()}:${section.getId()}`;
   }
 
   protected hasVisited(node: Node, section: TrainrunSection): boolean {
-    return this.visitedNodes.has(this.visitedKey(node, section));
+    if (this.visitedNodes !== undefined) {
+      return this.visitedNodes.has(this.visitedKey(node, section));
+    }
+    const nodeId = node.getId();
+    const sectionId = section.getId();
+    for (const pair of this.visitedPairs) {
+      if (pair.node.getId() === nodeId && pair.trainrunSection.getId() === sectionId) {
+        return true;
+      }
+    }
+    return false;
   }
 
   protected recordVisit(pair: TrainrunSectionNodePair): void {
-    this.visitedNodes.add(this.visitedKey(pair.node, pair.trainrunSection));
+    if (this.visitedNodes !== undefined) {
+      this.visitedNodes.add(this.visitedKey(pair.node, pair.trainrunSection));
+      return;
+    }
+    this.visitedPairs.push(pair);
+    if (this.visitedPairs.length === TrainrunIterator.VISITED_INDEX_THRESHOLD) {
+      this.visitedNodes = new Set(
+        this.visitedPairs.map((visited) => this.visitedKey(visited.node, visited.trainrunSection)),
+      );
+      this.visitedPairs = [];
+    }
   }
 
   /**
