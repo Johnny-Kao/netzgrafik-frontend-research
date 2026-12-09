@@ -1,0 +1,48 @@
+name: Filter symmetry 1250 research
+on:
+  push:
+    branches: [research/filter-symmetry-1250]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.variant == 'baseline' && '34ce5f7d8ae02e5f0714b7180fb9379622d572e9' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm clean-install
+      - run: npm test
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm clean-install
+      - name: Native fixture comparison without coverage instrumentation
+        run: |
+          set -o pipefail
+          node --version
+          google-chrome --version
+          /usr/bin/time -v npm test -- --include=src/app/services/ui/filter.service.spec.ts --code-coverage=false
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:null
+      - run: npm run build:standalone
