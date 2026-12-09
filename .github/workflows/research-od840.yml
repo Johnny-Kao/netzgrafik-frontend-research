@@ -1,0 +1,39 @@
+name: OD objectives research
+on:
+  push:
+    branches: [research/od-objectives-840]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [baseline, candidate]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.revision == 'baseline' && '34ce5f7d8ae02e5f0714b7180fb9379622d572e9' || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - run: npm clean-install
+      - run: npm test
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - run: npm clean-install
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:null
+      - run: npm run build:standalone
