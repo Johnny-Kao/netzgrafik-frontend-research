@@ -1,0 +1,41 @@
+name: Research - NGE 01 and 03 upstream rebaseline
+on:
+  push:
+    branches:
+      - research/nge-01-03-rebaseline-20261209
+    paths:
+      - .github/workflows/research-nge-01-03-rebaseline.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research-source
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: ede0ececd861da88d112b12d5269397310a21324
+          path: upstream
+          persist-credentials: false
+      - name: Verify pinned baseline and reuse exact native regression
+        run: |
+          test "$(git -C upstream rev-parse HEAD)" = ede0ececd861da88d112b12d5269397310a21324
+          cp research-source/src/app/services/analytics/analytics-contracts.research.spec.ts upstream/src/app/services/analytics/
+          git -C upstream diff --exit-code
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: upstream/.nvmrc
+          cache: npm
+          cache-dependency-path: upstream/package-lock.json
+      - name: Install native dependencies
+        working-directory: upstream
+        run: npm ci
+      - name: Run original eight regression and control tests
+        working-directory: upstream
+        run: npm test -- --include=src/app/services/analytics/analytics-contracts.research.spec.ts --code-coverage=false --reporters=progress
