@@ -41,7 +41,7 @@ function station(size: number) {
   });
   const transitions: Transition[] = [];
   for (let i = 0; i < size; i += 2) {
-    const transition = new Transition();
+    const transition = new Transition(node);
     transition.setPort1Id(ports[i].getId());
     transition.setPort2Id(ports[i + 1].getId());
     transitions.push(transition);
