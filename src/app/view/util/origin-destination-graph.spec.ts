@@ -17,8 +17,11 @@ import {Direction} from "../../data-structures/business.data.structures";
 import {
   buildEdges,
   computeNeighbors,
+  computeOptimalPaths,
   computeShortestPaths,
+  Edge,
   topoSort,
+  Vertex,
 } from "./origin-destination-graph";
 
 describe("Origin-destination graph", () => {
@@ -131,5 +134,166 @@ describe("Origin-destination graph", () => {
 
     expect(shortestPaths(0, 0).get(2)?.[2]).toEqual([0, 1]);
     expect(shortestPaths(2, 0).get(0)?.[2]).toEqual([1, 0]);
+  });
+
+  it("preserves reachability and reports consistent metrics for the existing network in all modes", () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const nodes = nodeService.getNodes();
+    const penalty = 5;
+    const [edges, successors, expansion] = buildEdges(
+      nodes,
+      nodes,
+      trainrunService.getTrainruns(),
+      penalty,
+      trainrunService,
+      16 * 60,
+    );
+    const neighbors = computeNeighbors(edges);
+    const vertices = topoSort(neighbors);
+    nodes.forEach((node) => {
+      const from = node.getId();
+      const total = computeOptimalPaths(
+        from,
+        neighbors,
+        vertices,
+        successors,
+        "totalCost",
+        expansion,
+      );
+      const fastest = computeOptimalPaths(
+        from,
+        neighbors,
+        vertices,
+        successors,
+        "travelTime",
+        expansion,
+      );
+      const fewest = computeOptimalPaths(
+        from,
+        neighbors,
+        vertices,
+        successors,
+        "transfers",
+        expansion,
+      );
+      expect([...fastest.keys()]).toEqual([...total.keys()]);
+      expect([...fewest.keys()]).toEqual([...total.keys()]);
+      total.forEach((path, destination) => {
+        const fast = fastest.get(destination);
+        const few = fewest.get(destination);
+        expect(path[0]).toBeLessThanOrEqual(fast[0] + 1e-8);
+        expect(path[0]).toBeLessThanOrEqual(few[0] + 1e-8);
+        expect(fast[3]).toBeLessThanOrEqual(path[3] + 1e-8);
+        expect(fast[3]).toBeLessThanOrEqual(few[3] + 1e-8);
+        expect(few[1]).toBeLessThanOrEqual(path[1]);
+        expect(few[1]).toBeLessThanOrEqual(fast[1]);
+        [path, fast, few].forEach(([cost, transfers, , travelTime]) => {
+          expect(cost).toBeCloseTo(travelTime + penalty * transfers, 8);
+        });
+      });
+    });
+  });
+
+  it("optimizes each criterion independently while preserving all metrics", () => {
+    const start = new Vertex(0, true);
+    const end = new Vertex(9, false);
+    const edges: Edge[] = [];
+    const addJourney = (legs: [number, number][], firstId: number) => {
+      let previous = start;
+      let time = 0;
+      legs.forEach(([ride, wait], index) => {
+        const id = firstId + index;
+        const departure = new Vertex(index === 0 ? 0 : index, true, time + wait, id, id);
+        time += wait + ride;
+        const arrival = new Vertex(index === legs.length - 1 ? 9 : index + 1, false, time, id, id);
+        edges.push(new Edge(previous, departure, index === 0 ? 0 : wait + 5));
+        edges.push(new Edge(departure, arrival, ride));
+        previous = arrival;
+      });
+      edges.push(new Edge(previous, end, 0));
+    };
+    addJourney([[20, 0]], 10);
+    addJourney(
+      [
+        [3, 0],
+        [3, 2],
+      ],
+      20,
+    );
+    addJourney(
+      [
+        [1, 0],
+        [1, 1],
+        [2, 1],
+      ],
+      30,
+    );
+
+    const neighbors = computeNeighbors(edges);
+    const vertices = topoSort(neighbors);
+    const successors = new Map<number, number>();
+    expect(computeOptimalPaths(0, neighbors, vertices, successors, "totalCost").get(9)).toEqual([
+      13,
+      1,
+      [20, 21],
+      8,
+    ]);
+    expect(computeOptimalPaths(0, neighbors, vertices, successors, "travelTime").get(9)).toEqual([
+      16,
+      2,
+      [30, 31, 32],
+      6,
+    ]);
+    expect(computeOptimalPaths(0, neighbors, vertices, successors, "transfers").get(9)).toEqual([
+      20,
+      0,
+      [10],
+      20,
+    ]);
+    expect(computeShortestPaths(0, neighbors, vertices, successors).get(9)).toEqual([
+      13,
+      1,
+      [20, 21],
+    ]);
+  });
+
+  it("uses elapsed time to break equal-transfer ties and transfers to break equal-time ties", () => {
+    const start = new Vertex(0, true);
+    const end = new Vertex(9, false);
+    const directDeparture = new Vertex(0, true, 0, 1, 1);
+    const directArrival = new Vertex(9, false, 6, 1, 1);
+    const slowerDeparture = new Vertex(0, true, 0, 2, 2);
+    const slowerArrival = new Vertex(9, false, 10, 2, 2);
+    const firstDeparture = new Vertex(0, true, 0, 3, 3);
+    const firstArrival = new Vertex(4, false, 2, 3, 3);
+    const secondDeparture = new Vertex(4, true, 3, 4, 4);
+    const secondArrival = new Vertex(9, false, 6, 4, 4);
+    const neighbors = computeNeighbors([
+      new Edge(start, slowerDeparture, 0),
+      new Edge(slowerDeparture, slowerArrival, 10),
+      new Edge(slowerArrival, end, 0),
+      new Edge(start, firstDeparture, 0),
+      new Edge(firstDeparture, firstArrival, 2),
+      new Edge(firstArrival, secondDeparture, 6),
+      new Edge(secondDeparture, secondArrival, 3),
+      new Edge(secondArrival, end, 0),
+      new Edge(start, directDeparture, 0),
+      new Edge(directDeparture, directArrival, 6),
+      new Edge(directArrival, end, 0),
+    ]);
+    const vertices = topoSort(neighbors);
+    const successors = new Map<number, number>();
+    expect(computeOptimalPaths(0, neighbors, vertices, successors, "transfers").get(9)).toEqual([
+      6,
+      0,
+      [1],
+      6,
+    ]);
+    expect(computeOptimalPaths(0, neighbors, vertices, successors, "travelTime").get(9)).toEqual([
+      6,
+      0,
+      [1],
+      6,
+    ]);
   });
 });
