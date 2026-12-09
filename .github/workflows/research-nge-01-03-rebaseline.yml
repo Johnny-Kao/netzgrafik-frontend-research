@@ -1,4 +1,4 @@
-name: Research - NGE 01 and 03 upstream rebaseline
+name: Research - NGE 01 and 03 candidate validation
 on:
   push:
     branches:
@@ -36,6 +36,24 @@ jobs:
       - name: Install native dependencies
         working-directory: upstream
         run: npm ci
-      - name: Run original eight regression and control tests
+      - name: Apply minimal candidate patch to exact upstream
+        working-directory: upstream
+        run: |
+          git apply --check ../research-source/research/nge-01-03-fix.patch
+          git apply ../research-source/research/nge-01-03-fix.patch
+          git diff --check
+          git diff --stat
+      - name: Run focused native regression and edge cases
         working-directory: upstream
         run: npm test -- --include=src/app/services/analytics/analytics-contracts.research.spec.ts --code-coverage=false --reporters=progress
+      - name: Full native test suite and resource observation
+        working-directory: upstream
+        run: /usr/bin/time -v npm test -- --code-coverage=false --reporters=progress
+      - name: Check production formatting
+        working-directory: upstream
+        run: npx oxfmt --check src/app/view/util/origin-destination-graph.ts src/app/services/analytics/analytics.service.ts
+      - name: Lint and null checks
+        working-directory: upstream
+        run: |
+          npm run lint
+          npm run lint:null
