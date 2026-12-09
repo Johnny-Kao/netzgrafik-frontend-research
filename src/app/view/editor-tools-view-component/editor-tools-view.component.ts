@@ -113,41 +113,42 @@ export class EditorToolsViewComponent {
   onExportContainerAsSVG() {
     // option 2: serialize the SVG natively
     this.levelOfDetailService.disableLevelOfDetailRendering();
-    this.viewportCullService.onViewportChangeUpdateRendering(false);
+    try {
+      this.viewportCullService.onViewportChangeUpdateRendering(false);
+      const containerInfo = this.getContainerToExport();
 
-    const containerInfo = this.getContainerToExport();
+      // SVG scaling does not affect resolution since SVGs are rendered as vector graphics.
+      // To ensure a good initial scale, we define the target width as 2000 pixels.
+      const scaleToTargetWidth = 2000 / containerInfo.exportParameter.width;
+      containerInfo.exportParameter.scale = scaleToTargetWidth;
 
-    // SVG scaling does not affect resolution since SVGs are rendered as vector graphics.
-    // To ensure a good initial scale, we define the target width as 2000 pixels.
-    const scaleToTargetWidth = 2000 / containerInfo.exportParameter.width;
-    containerInfo.exportParameter.scale = scaleToTargetWidth;
+      const clone = this.prepareStyleForExport(containerInfo);
+      this.embedFontsIntoSvgClone(clone);
 
-    const clone = this.prepareStyleForExport(containerInfo);
-    this.embedFontsIntoSvgClone(clone);
+      const svgString = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([svgString], {type: "image/svg+xml;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
 
-    const svgString = new XMLSerializer().serializeToString(clone);
-    const blob = new Blob([svgString], {type: "image/svg+xml;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-    document.body.appendChild(a);
-    a.href = url;
-    a.download = this.getFilenameToExport() + ".svg";
-    a.click();
-    URL.revokeObjectURL(url);
-    a.remove();
-    this.levelOfDetailService.enableLevelOfDetailRendering();
+      const a = document.createElement("a");
+      document.body.appendChild(a);
+      a.href = url;
+      a.download = this.getFilenameToExport() + ".svg";
+      a.click();
+      URL.revokeObjectURL(url);
+      a.remove();
+    } finally {
+      this.levelOfDetailService.enableLevelOfDetailRendering();
+      this.viewportCullService.onViewportChangeUpdateRendering(true);
+    }
   }
 
   async onExportContainerAsPNG() {
     // option 1: rasterize the SVG to PNG natively via canvas
     // Inspired by https://stackoverflow.com/a/74026755
     this.levelOfDetailService.disableLevelOfDetailRendering();
-    this.viewportCullService.onViewportChangeUpdateRendering(false);
-
-    const containerInfo = this.getContainerToExport();
-
     try {
+      this.viewportCullService.onViewportChangeUpdateRendering(false);
+      const containerInfo = this.getContainerToExport();
       const blob = await this.svgElementToPngBlob(containerInfo);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -162,6 +163,7 @@ export class EditorToolsViewComponent {
       this.logger.error(msg, error);
     } finally {
       this.levelOfDetailService.enableLevelOfDetailRendering();
+      this.viewportCullService.onViewportChangeUpdateRendering(true);
     }
   }
 
