@@ -453,7 +453,7 @@ describe("TrainrunsectionHelper", () => {
 
     describe("single section on non-stop node", () => {
       let ts: TrainrunSection;
-      beforeAll(() => {
+      beforeEach(() => {
         dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
         ts = trainrunSectionService.getTrainrunSectionFromId(4); // S1234 OL - ZUE
       });
