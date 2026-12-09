@@ -14,6 +14,21 @@ import {NetzgrafikUnitTestingReconnectTrainrunSection} from "../../../integratio
 import {FilterService} from "../../services/ui/filter.service";
 import {NetzgrafikColoringService} from "../../services/data/netzgrafikColoring.service";
 import {Direction} from "../../data-structures/business.data.structures";
+import {NetzgrafikDto} from "../../data-structures/business.data.structures";
+import demo from "../../sample-netzgrafik/netzgrafik_demo_standalone_github.json";
+import issue840 from "../../../integration-testing/test-data/issue840-networkGraphic.json";
+import {computeBaselinePaths} from "./od840-baseline.research";
+import {OriginDestinationService} from "../../services/analytics/origin-destination/components/origin-destination.service";
+import {OriginDestinationComponent} from "../../services/analytics/origin-destination/components/origin-destination.component";
+import {UiInteractionService} from "../../services/ui/ui.interaction.service";
+import {UndoService} from "../../services/data/undo.service";
+import {SVGMouseController} from "./svg.mouse.controller";
+import {TestBed} from "@angular/core/testing";
+import {FormsModule} from "@angular/forms";
+import {SbbRadioButtonModule} from "@sbb-esta/angular/radio-button";
+import {TranslatePipe} from "../../core/i18n/translate.pipe";
+import {I18nService} from "../../core/i18n/i18n.service";
+import {NEVER} from "rxjs";
 import {
   buildEdges,
   computeNeighbors,
@@ -29,6 +44,7 @@ describe("Origin-destination graph", () => {
   let nodeService: NodeService;
   let trainrunService: TrainrunService;
   let trainrunSectionService: TrainrunSectionService;
+  let filterService: FilterService;
 
   beforeEach(() => {
     const baseDataService = new BaseDataService();
@@ -36,7 +52,7 @@ describe("Origin-destination graph", () => {
     const logService = new LogService(new LogPublishersService());
     const labelGroupService = new LabelGroupService();
     const labelService = new LabelService(labelGroupService);
-    const filterService = new FilterService(labelService, labelGroupService);
+    filterService = new FilterService(labelService, labelGroupService);
     trainrunService = new TrainrunService(logService, labelService, filterService);
     trainrunSectionService = new TrainrunSectionService(trainrunService, filterService);
     nodeService = new NodeService(
@@ -134,6 +150,170 @@ describe("Origin-destination graph", () => {
 
     expect(shortestPaths(0, 0).get(2)?.[2]).toEqual([0, 1]);
     expect(shortestPaths(2, 0).get(0)?.[2]).toEqual([1, 0]);
+  });
+
+  it("reproduces and resolves the original issue 840 attachment", () => {
+    dataService.loadNetzgrafikDto(JSON.parse(JSON.stringify(issue840)) as NetzgrafikDto);
+    const service = new OriginDestinationService(nodeService, dataService, trainrunService);
+    const getJourney = (mode: "totalCost" | "travelTime" | "transfers") =>
+      service
+        .originDestinationData(mode)
+        .find((row) => row.origin === "ZF" && row.destination === "GD");
+    const total = getJourney("totalCost");
+    const fastest = getJourney("travelTime");
+    const fewest = getJourney("transfers");
+    console.log("OD840_ORIGINAL", JSON.stringify({total, fastest, fewest}));
+    expect(total.found).toBeTrue();
+    expect(total.travelTime).toBe(6);
+    expect(total.transfers).toBe(0);
+    expect(fastest.travelTime).toBe(5);
+    expect(fastest.transfers).toBe(1);
+    expect(fewest.transfers).toBe(0);
+    expect(fewest.travelTime).toBe(6);
+  });
+
+  it("compares all objectives and the unmodified upstream solver on the 51-node demo", () => {
+    dataService.loadNetzgrafikDto(JSON.parse(JSON.stringify(demo)) as NetzgrafikDto);
+    const nodes = nodeService.getNodes();
+    const trainruns = trainrunService.getTrainruns();
+    const [edges, successors, expansion] = buildEdges(
+      nodes,
+      nodes,
+      trainruns,
+      5,
+      trainrunService,
+      24 * 60,
+    );
+    const neighbors = computeNeighbors(edges);
+    const vertices = topoSort(neighbors);
+    const origins = nodes.map((node) => node.getId());
+    const baseline = () =>
+      origins.map((id) => computeBaselinePaths(id, neighbors, vertices, successors, expansion));
+    const run = (mode: "totalCost" | "travelTime" | "transfers") =>
+      origins.map((id) =>
+        computeOptimalPaths(id, neighbors, vertices, successors, mode, expansion),
+      );
+    const old = baseline();
+    const total = run("totalCost");
+    const fast = run("travelTime");
+    const few = run("transfers");
+    let pairs = 0;
+    let faster = 0;
+    let fewer = 0;
+    old.forEach((paths, index) => {
+      expect([...total[index].keys()]).toEqual([...paths.keys()]);
+      expect([...fast[index].keys()]).toEqual([...paths.keys()]);
+      expect([...few[index].keys()]).toEqual([...paths.keys()]);
+      paths.forEach((original, destination) => {
+        const a = total[index].get(destination);
+        const b = fast[index].get(destination);
+        const c = few[index].get(destination);
+        expect(a.slice(0, 3)).toEqual(original);
+        expect(b[3]).toBeLessThanOrEqual(a[3] + 1e-8);
+        expect(b[3]).toBeLessThanOrEqual(c[3] + 1e-8);
+        expect(c[1]).toBeLessThanOrEqual(a[1]);
+        expect(c[1]).toBeLessThanOrEqual(b[1]);
+        expect(a[0]).toBeLessThanOrEqual(b[0] + 1e-8);
+        expect(a[0]).toBeLessThanOrEqual(c[0] + 1e-8);
+        [a, b, c].forEach(([cost, transfers, , time]) => {
+          expect(cost).toBeCloseTo(time + 5 * transfers, 8);
+        });
+        pairs++;
+        faster += Number(b[3] < a[3] - 1e-8);
+        fewer += Number(c[1] < a[1]);
+      });
+    });
+    const cases = [
+      {name: "baseline", solve: baseline},
+      {name: "totalCost", solve: () => run("totalCost")},
+      {name: "travelTime", solve: () => run("travelTime")},
+      {name: "transfers", solve: () => run("transfers")},
+    ];
+    const timings = cases.map(() => [] as number[]);
+    for (let round = 0; round < 5; round++) {
+      for (let offset = 0; offset < cases.length; offset++) {
+        const index = (round + offset) % cases.length;
+        const start = performance.now();
+        cases[index].solve();
+        timings[index].push(performance.now() - start);
+      }
+    }
+    console.log(
+      "OD840_BENCH",
+      JSON.stringify({
+        nodes: nodes.length,
+        trainruns: trainruns.length,
+        edges: edges.length,
+        vertices: vertices.length,
+        pairs,
+        faster,
+        fewer,
+        timings: Object.fromEntries(cases.map(({name}, i) => [name, timings[i]])),
+      }),
+    );
+    expect(pairs).toBeGreaterThan(0);
+  }, 120000);
+
+  it("uses the actual radio controls to recompute the matrix and independently change its colors", async () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const service = new OriginDestinationService(nodeService, dataService, trainrunService);
+    const compute = spyOn(service, "originDestinationData").and.callThrough();
+    // The mouse/zoom controller is outside the scope of the objective-selector test.
+    spyOn(SVGMouseController.prototype, "init");
+    spyOn(SVGMouseController.prototype, "getViewboxProperties");
+    await TestBed.configureTestingModule({
+      declarations: [OriginDestinationComponent, TranslatePipe],
+      imports: [FormsModule, SbbRadioButtonModule],
+      providers: [
+        {provide: OriginDestinationService, useValue: service},
+        {
+          provide: UiInteractionService,
+          useValue: {
+            zoomInObservable: NEVER,
+            zoomOutObservable: NEVER,
+            zoomResetObservable: NEVER,
+            zoomFactorChanged: () => {},
+          },
+        },
+        {provide: UndoService, useValue: {}},
+        {provide: FilterService, useValue: filterService},
+        {provide: NodeService, useValue: nodeService},
+        {provide: TrainrunService, useValue: trainrunService},
+        {provide: TrainrunSectionService, useValue: trainrunSectionService},
+        {provide: I18nService, useValue: {translate: (key: string) => key}},
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(OriginDestinationComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    expect(compute).toHaveBeenCalledWith("totalCost");
+    const verifyCells = (mode: "totalCost" | "travelTime" | "transfers") => {
+      const rows = compute.calls.mostRecent().returnValue;
+      const textCells = Array.from(host.querySelectorAll("#zoom-group > text"));
+      expect(textCells.length).toBeGreaterThan(0);
+      expect(textCells.slice(0, rows.length).map((cell) => cell.textContent)).toEqual(
+        rows.map((row) => (row.found ? String(row[mode]) : "")),
+      );
+    };
+    verifyCells("totalCost");
+    for (const mode of ["travelTime", "transfers", "totalCost"] as const) {
+      const input = host.querySelector<HTMLInputElement>(`sbb-radio-button[value="${mode}"] input`);
+      expect(input).not.toBeNull();
+      input.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(compute.calls.mostRecent().args).toEqual([mode]);
+      verifyCells(mode);
+    }
+    const before = compute.calls.count();
+    host.querySelector<HTMLInputElement>('input[name="colorBy"][value="travelTime"]').click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.colorBy).toBe("travelTime");
+    expect(compute.calls.count()).toBe(before);
+    verifyCells("totalCost");
+    fixture.destroy();
   });
 
   it("preserves reachability and reports consistent metrics for the existing network in all modes", () => {

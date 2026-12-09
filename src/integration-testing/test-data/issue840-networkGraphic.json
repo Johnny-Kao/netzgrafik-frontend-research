@@ -1,0 +1,600 @@
+{
+  "nodes": [
+    {
+      "id": 4,
+      "betriebspunktName": "ZF",
+      "fullName": "Zofingen",
+      "positionX": 832,
+      "positionY": 448,
+      "ports": [
+        {"id": 104, "trainrunSectionId": 48, "positionIndex": 0, "positionAlignment": 1},
+        {"id": 113, "trainrunSectionId": 52, "positionIndex": 0, "positionAlignment": 3}
+      ],
+      "transitions": [],
+      "connections": [],
+      "resourceId": 5,
+      "perronkanten": 5,
+      "connectionTime": 3,
+      "trainrunCategoryHaltezeiten": {
+        "HaltezeitA": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitB": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitC": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitD": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitIPV": {"no_halt": false, "haltezeit": 3},
+        "HaltezeitUncategorized": {"no_halt": true, "haltezeit": 0}
+      },
+      "symmetryAxis": null,
+      "warnings": null,
+      "labelIds": []
+    },
+    {
+      "id": 6,
+      "betriebspunktName": "SS",
+      "fullName": "Sursee",
+      "positionX": 672,
+      "positionY": 960,
+      "ports": [
+        {"id": 105, "trainrunSectionId": 48, "positionIndex": 0, "positionAlignment": 0},
+        {"id": 106, "trainrunSectionId": 49, "positionIndex": 0, "positionAlignment": 3}
+      ],
+      "transitions": [{"id": 33, "port1Id": 105, "port2Id": 106, "isNonStopTransit": false}],
+      "connections": [],
+      "resourceId": 7,
+      "perronkanten": 5,
+      "connectionTime": 6,
+      "trainrunCategoryHaltezeiten": {
+        "HaltezeitA": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitB": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitC": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitD": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitIPV": {"no_halt": false, "haltezeit": 3},
+        "HaltezeitUncategorized": {"no_halt": true, "haltezeit": 0}
+      },
+      "symmetryAxis": null,
+      "warnings": null,
+      "labelIds": []
+    },
+    {
+      "id": 9,
+      "betriebspunktName": "BAA",
+      "fullName": "Baar",
+      "positionX": 1536,
+      "positionY": 448,
+      "ports": [
+        {"id": 110, "trainrunSectionId": 51, "positionIndex": 0, "positionAlignment": 1},
+        {"id": 112, "trainrunSectionId": 52, "positionIndex": 0, "positionAlignment": 2}
+      ],
+      "transitions": [],
+      "connections": [{"id": 8, "port1Id": 112, "port2Id": 110}],
+      "resourceId": 10,
+      "perronkanten": 5,
+      "connectionTime": 2,
+      "trainrunCategoryHaltezeiten": {
+        "HaltezeitA": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitB": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitC": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitD": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitIPV": {"no_halt": false, "haltezeit": 3},
+        "HaltezeitUncategorized": {"no_halt": true, "haltezeit": 0}
+      },
+      "symmetryAxis": null,
+      "warnings": null,
+      "labelIds": []
+    },
+    {
+      "id": 10,
+      "betriebspunktName": "GD",
+      "fullName": "Goldau",
+      "positionX": 1728,
+      "positionY": 960,
+      "ports": [
+        {"id": 111, "trainrunSectionId": 51, "positionIndex": 0, "positionAlignment": 0},
+        {"id": 107, "trainrunSectionId": 49, "positionIndex": 0, "positionAlignment": 2}
+      ],
+      "transitions": [],
+      "connections": [],
+      "resourceId": 11,
+      "perronkanten": 5,
+      "connectionTime": 5,
+      "trainrunCategoryHaltezeiten": {
+        "HaltezeitA": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitB": {"no_halt": false, "haltezeit": 2},
+        "HaltezeitC": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitD": {"no_halt": false, "haltezeit": 1},
+        "HaltezeitIPV": {"no_halt": false, "haltezeit": 3},
+        "HaltezeitUncategorized": {"no_halt": true, "haltezeit": 0}
+      },
+      "symmetryAxis": null,
+      "warnings": null,
+      "labelIds": []
+    }
+  ],
+  "trainrunSections": [
+    {
+      "id": 48,
+      "sourceNodeId": 4,
+      "sourcePortId": 104,
+      "targetNodeId": 6,
+      "targetPortId": 105,
+      "travelTime": {
+        "time": 1,
+        "consecutiveTime": 1,
+        "lock": true,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceDeparture": {
+        "time": 0,
+        "consecutiveTime": 0,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceArrival": {
+        "time": 0,
+        "consecutiveTime": 60,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetDeparture": {
+        "time": 59,
+        "consecutiveTime": 59,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetArrival": {
+        "time": 1,
+        "consecutiveTime": 1,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "numberOfStops": 0,
+      "trainrunId": 16,
+      "resourceId": 0,
+      "specificTrainrunSectionFrequencyId": null,
+      "path": {
+        "path": [
+          {"x": 848, "y": 514},
+          {"x": 848, "y": 578},
+          {"x": 688, "y": 894},
+          {"x": 688, "y": 958}
+        ],
+        "textPositions": {
+          "0": {"x": 836, "y": 532},
+          "1": {"x": 860, "y": 560},
+          "2": {"x": 700, "y": 940},
+          "3": {"x": 676, "y": 912},
+          "4": {"x": 756, "y": 736},
+          "5": {"x": 756, "y": 736},
+          "6": {"x": 780, "y": 736}
+        }
+      },
+      "warnings": null
+    },
+    {
+      "id": 49,
+      "sourceNodeId": 6,
+      "sourcePortId": 106,
+      "targetNodeId": 10,
+      "targetPortId": 107,
+      "travelTime": {
+        "time": 3,
+        "consecutiveTime": 1,
+        "lock": true,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceDeparture": {
+        "time": 3,
+        "consecutiveTime": 3,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceArrival": {
+        "time": 57,
+        "consecutiveTime": 57,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetDeparture": {
+        "time": 54,
+        "consecutiveTime": 54,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetArrival": {
+        "time": 6,
+        "consecutiveTime": 6,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "numberOfStops": 0,
+      "trainrunId": 16,
+      "resourceId": 0,
+      "specificTrainrunSectionFrequencyId": null,
+      "path": {
+        "path": [
+          {"x": 770, "y": 976},
+          {"x": 834, "y": 976},
+          {"x": 1662, "y": 976},
+          {"x": 1726, "y": 976}
+        ],
+        "textPositions": {
+          "0": {"x": 788, "y": 988},
+          "1": {"x": 816, "y": 964},
+          "2": {"x": 1708, "y": 964},
+          "3": {"x": 1680, "y": 988},
+          "4": {"x": 1248, "y": 964},
+          "5": {"x": 1248, "y": 964},
+          "6": {"x": 1248, "y": 988}
+        }
+      },
+      "warnings": null
+    },
+    {
+      "id": 51,
+      "sourceNodeId": 9,
+      "sourcePortId": 110,
+      "targetNodeId": 10,
+      "targetPortId": 111,
+      "travelTime": {
+        "time": 1,
+        "consecutiveTime": 1,
+        "lock": true,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceDeparture": {
+        "time": 4,
+        "consecutiveTime": 4,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceArrival": {
+        "time": 56,
+        "consecutiveTime": 56,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetDeparture": {
+        "time": 55,
+        "consecutiveTime": 55,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetArrival": {
+        "time": 5,
+        "consecutiveTime": 5,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "numberOfStops": 0,
+      "trainrunId": 17,
+      "resourceId": 0,
+      "specificTrainrunSectionFrequencyId": null,
+      "path": {
+        "path": [
+          {"x": 1552, "y": 514},
+          {"x": 1552, "y": 578},
+          {"x": 1744, "y": 894},
+          {"x": 1744, "y": 958}
+        ],
+        "textPositions": {
+          "0": {"x": 1540, "y": 532},
+          "1": {"x": 1564, "y": 560},
+          "2": {"x": 1756, "y": 940},
+          "3": {"x": 1732, "y": 912},
+          "4": {"x": 1660, "y": 736},
+          "5": {"x": 1660, "y": 736},
+          "6": {"x": 1636, "y": 736}
+        }
+      },
+      "warnings": null
+    },
+    {
+      "id": 52,
+      "sourceNodeId": 9,
+      "sourcePortId": 112,
+      "targetNodeId": 4,
+      "targetPortId": 113,
+      "travelTime": {
+        "time": 1,
+        "consecutiveTime": 1,
+        "lock": true,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceDeparture": {
+        "time": 59,
+        "consecutiveTime": 59,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "sourceArrival": {
+        "time": 1,
+        "consecutiveTime": 1,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetDeparture": {
+        "time": 0,
+        "consecutiveTime": 0,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "targetArrival": {
+        "time": 0,
+        "consecutiveTime": 60,
+        "lock": false,
+        "warning": null,
+        "timeFormatter": null
+      },
+      "numberOfStops": 0,
+      "trainrunId": 18,
+      "resourceId": 0,
+      "specificTrainrunSectionFrequencyId": null,
+      "path": {
+        "path": [
+          {"x": 1534, "y": 464},
+          {"x": 1470, "y": 464},
+          {"x": 994, "y": 464},
+          {"x": 930, "y": 464}
+        ],
+        "textPositions": {
+          "0": {"x": 1516, "y": 452},
+          "1": {"x": 1488, "y": 476},
+          "2": {"x": 948, "y": 476},
+          "3": {"x": 976, "y": 452},
+          "4": {"x": 1232, "y": 452},
+          "5": {"x": 1232, "y": 452},
+          "6": {"x": 1232, "y": 476}
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "trainruns": [
+    {
+      "id": 16,
+      "name": "X",
+      "categoryId": 1,
+      "frequencyId": 3,
+      "trainrunTimeCategoryId": 0,
+      "labelIds": [],
+      "direction": "round_trip"
+    },
+    {
+      "id": 17,
+      "name": "X",
+      "categoryId": 4,
+      "frequencyId": 3,
+      "trainrunTimeCategoryId": 0,
+      "labelIds": [],
+      "direction": "round_trip"
+    },
+    {
+      "id": 18,
+      "name": "X",
+      "categoryId": 3,
+      "frequencyId": 3,
+      "trainrunTimeCategoryId": 0,
+      "labelIds": [],
+      "direction": "round_trip"
+    }
+  ],
+  "resources": [
+    {"id": 5, "capacity": 2},
+    {"id": 7, "capacity": 2},
+    {"id": 10, "capacity": 2},
+    {"id": 11, "capacity": 2}
+  ],
+  "metadata": {
+    "netzgrafikColors": [
+      {
+        "id": 2,
+        "colorRef": "NORMAL",
+        "color": "#767676",
+        "colorFocus": "#000000",
+        "colorMuted": "#DCDCDC",
+        "colorRelated": "#767676",
+        "colorDarkMode": "#767676",
+        "colorDarkModeFocus": "#DCDCDC",
+        "colorDarkModeMuted": "#000000",
+        "colorDarkModeRelated": "#767676"
+      }
+    ],
+    "analyticsSettings": {"originDestinationSettings": {"connectionPenalty": 5}},
+    "trainrunCategories": [
+      {
+        "id": 0,
+        "name": "International",
+        "order": 0,
+        "colorRef": "EC",
+        "shortName": "EC",
+        "fachCategory": "HaltezeitIPV",
+        "sectionHeadway": 2,
+        "nodeHeadwayStop": 2,
+        "nodeHeadwayNonStop": 2,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 1,
+        "name": "InterCity",
+        "order": 1,
+        "colorRef": "IC",
+        "shortName": "IC",
+        "fachCategory": "HaltezeitA",
+        "sectionHeadway": 2,
+        "nodeHeadwayStop": 2,
+        "nodeHeadwayNonStop": 2,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 2,
+        "name": "InterRegio",
+        "order": 2,
+        "colorRef": "IR",
+        "shortName": "IR",
+        "fachCategory": "HaltezeitB",
+        "sectionHeadway": 2,
+        "nodeHeadwayStop": 2,
+        "nodeHeadwayNonStop": 2,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 3,
+        "name": "RegioExpress",
+        "order": 3,
+        "colorRef": "RE",
+        "shortName": "RE",
+        "fachCategory": "HaltezeitC",
+        "sectionHeadway": 2,
+        "nodeHeadwayStop": 2,
+        "nodeHeadwayNonStop": 2,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 4,
+        "name": "RegioUndSBahnverkehr",
+        "order": 4,
+        "colorRef": "S",
+        "shortName": "S",
+        "fachCategory": "HaltezeitD",
+        "sectionHeadway": 2,
+        "nodeHeadwayStop": 2,
+        "nodeHeadwayNonStop": 2,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 5,
+        "name": "GüterExpress",
+        "order": 5,
+        "colorRef": "GEX",
+        "shortName": "GEX",
+        "fachCategory": "HaltezeitUncategorized",
+        "sectionHeadway": 3,
+        "nodeHeadwayStop": 3,
+        "nodeHeadwayNonStop": 3,
+        "minimalTurnaroundTime": 4
+      },
+      {
+        "id": 6,
+        "name": "Güterverkehr",
+        "order": 6,
+        "colorRef": "G",
+        "shortName": "G",
+        "fachCategory": "HaltezeitUncategorized",
+        "sectionHeadway": 3,
+        "nodeHeadwayStop": 3,
+        "nodeHeadwayNonStop": 3,
+        "minimalTurnaroundTime": 4
+      }
+    ],
+    "trainrunFrequencies": [
+      {
+        "id": 0,
+        "name": "verkehrt viertelstündlich",
+        "order": 0,
+        "offset": 0,
+        "frequency": 15,
+        "shortName": "15",
+        "linePatternRef": "15"
+      },
+      {
+        "id": 1,
+        "name": "verkehrt im 20 Minuten Takt",
+        "order": 0,
+        "offset": 0,
+        "frequency": 20,
+        "shortName": "20",
+        "linePatternRef": "20"
+      },
+      {
+        "id": 2,
+        "name": "verkehrt halbstündlich",
+        "order": 0,
+        "offset": 0,
+        "frequency": 30,
+        "shortName": "30",
+        "linePatternRef": "30"
+      },
+      {
+        "id": 3,
+        "name": "verkehrt stündlich",
+        "order": 0,
+        "offset": 0,
+        "frequency": 60,
+        "shortName": "60",
+        "linePatternRef": "60"
+      },
+      {
+        "id": 4,
+        "name": "verkehrt zweistündlich (gerade)",
+        "order": 0,
+        "offset": 0,
+        "frequency": 120,
+        "shortName": "120",
+        "linePatternRef": "120"
+      },
+      {
+        "id": 5,
+        "name": "verkehrt zweistündlich (ungerade)",
+        "order": 0,
+        "offset": 60,
+        "frequency": 120,
+        "shortName": "120+",
+        "linePatternRef": "120"
+      }
+    ],
+    "trainrunTimeCategories": [
+      {
+        "id": 0,
+        "name": "verkehrt uneingeschränkt",
+        "order": 0,
+        "weekday": [1, 2, 3, 4, 5, 6, 7],
+        "shortName": "7/24",
+        "linePatternRef": "7/24",
+        "dayTimeInterval": []
+      },
+      {
+        "id": 1,
+        "name": "verkehrt zur Hauptverkehrszeit",
+        "order": 0,
+        "weekday": [1, 2, 3, 4, 5, 6, 7],
+        "shortName": "HVZ",
+        "linePatternRef": "HVZ",
+        "dayTimeInterval": [
+          {"to": 420, "from": 360},
+          {"to": 1140, "from": 960}
+        ]
+      },
+      {
+        "id": 2,
+        "name": "verkehrt zeitweise",
+        "order": 0,
+        "weekday": [],
+        "shortName": "zeitweise",
+        "linePatternRef": "ZEITWEISE",
+        "dayTimeInterval": []
+      }
+    ]
+  },
+  "freeFloatingTexts": [],
+  "labels": [],
+  "labelGroups": [],
+  "filterData": {"filterSettings": []}
+}
