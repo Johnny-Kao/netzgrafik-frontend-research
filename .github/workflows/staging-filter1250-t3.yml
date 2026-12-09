@@ -1,0 +1,117 @@
+name: Filter symmetry 1250 staging T3
+on:
+  push:
+    branches: [research/filter1250-staging-t3]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+  STAGE: 7e15bd0df2b27e307b007ccebcc90b56f2430cd8
+  RESEARCH_SOURCE: 59d18512da0d06ddded83e481054b09f35bc0a69
+jobs:
+  t3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Exact staging checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-tags --single-branch --branch staging/filter-symmetry-1250 https://github.com/Johnny-Kao/netzgrafik-editor-frontend.git "$RUNNER_TEMP/staging1250"
+          cd "$RUNNER_TEMP/staging1250"
+          test "$(git rev-parse HEAD)" = "$STAGE"
+          test "$(git merge-base "$BASE" HEAD)" = "$BASE"
+          test "$(git rev-list --count "$BASE"..HEAD)" = 2
+          test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf 'src/app/services/ui/filter.service.spec.ts\nsrc/app/services/ui/filter.service.ts')"
+          test "$(git hash-object src/app/services/ui/filter.service.ts)" = 64de37e50622375db8630019e6bd1186b904bf63
+          git log -2 --format=fuller
+          git diff --check "$BASE"..HEAD
+          npm clean-install
+      - name: Consolidated native CI, RED GREEN and same-runner comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/filter1250-t3"
+          mkdir -p "$results"
+          cd "$RUNNER_TEMP/staging1250"
+          source=src/app/services/ui/filter.service.ts
+          spec=src/app/services/ui/filter.service.spec.ts
+          failures=0
+          runcheck() {
+            local name="$1"
+            shift
+            local rc=0
+            echo "::group::$name"
+            "$@" > "$results/$name.log" 2>&1 || rc=$?
+            tail -n 22 "$results/$name.log"
+            printf '%s\t%s\n' "$name" "$rc" >> "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then failures=$((failures+1)); fi
+            echo "::endgroup::"
+          }
+          restore_candidate() {
+            git restore --source="$STAGE" --worktree "$source" "$spec"
+          }
+          trap restore_candidate EXIT
+          node --version
+          google-chrome --version
+          git rev-parse HEAD
+          runcheck native npm test
+          runcheck format npm run format:check
+          runcheck lint npm run lint
+          runcheck null npm run lint:null
+          runcheck build npm run build
+          runcheck build-standalone npm run build:standalone
+          runcheck build-standalonedemo npm run build:standalonedemo
+          runcheck docker docker build --tag filter1250-t3:local .
+          # Demonstrate the two new lookup-count regression tests fail on the original source.
+          git restore --source="$BASE" --worktree "$source"
+          red_rc=0
+          npm test -- --include="$spec" --code-coverage=false > "$results/red.log" 2>&1 || red_rc=$?
+          tail -n 36 "$results/red.log"
+          if [ "$red_rc" -ne 0 ] && grep -q 'Executed 37 of 37 (2 FAILED)' "$results/red.log" && grep -q 'skips section lookups when both or neither symmetry classes are visible FAILED' "$results/red.log" && grep -q 'skips symmetry lookups for trainruns rejected by another filter FAILED' "$results/red.log"; then
+            printf 'expected-red\t0\n' >> "$results/status.tsv"
+          else
+            printf 'expected-red\t1\n' >> "$results/status.tsv"
+            failures=$((failures+1))
+          fi
+          restore_candidate
+          runcheck green npm test -- --include="$spec" --code-coverage=false
+          # Research-only harness copied into a disposable checkout, never the public staging branch.
+          mkdir -p perf/rendering/datasets
+          cp "$GITHUB_WORKSPACE/perf/rendering/datasets/reticulaire.json" perf/rendering/datasets/
+          cp "$GITHUB_WORKSPACE/$spec" "$spec"
+          runcheck downstream-equivalence npm test -- --include="$spec" --code-coverage=false
+          restore_candidate
+          cp "$GITHUB_WORKSPACE/src/benchmarks/filter1250-exact.benchmark.spec.ts" src/benchmarks/
+          for variant in baseline-1 candidate-1 candidate-2 baseline-2; do
+            if [[ "$variant" == baseline-* ]]; then
+              git restore --source="$BASE" --worktree "$source"
+            else
+              restore_candidate
+            fi
+            git hash-object "$source" > "$results/$variant.blob"
+            runcheck "$variant" /usr/bin/time -v -o "$results/$variant.resource" npm run benchmark -- --include=src/benchmarks/filter1250-exact.benchmark.spec.ts
+          done
+          restore_candidate
+          runcheck compare python3 "$GITHUB_WORKSPACE/research/filter1250-summary.py" "$results"
+          rm perf/rendering/datasets/reticulaire.json src/benchmarks/filter1250-exact.benchmark.spec.ts
+          # Official workflow's commitlint tool installation, after all code tests.
+          runcheck commitlint-install npm install --no-save --package-lock=false @commitlint/config-conventional @commitlint/cli
+          runcheck commitlint npx --no-install commitlint --from "$BASE" --to "$STAGE" --verbose
+          runcheck clean git diff --exit-code "$STAGE" --
+          cat "$results/status.tsv"
+          if [ "$failures" -ne 0 ]; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: filter1250-staging-t3
+          path: ${{ runner.temp }}/filter1250-t3/
