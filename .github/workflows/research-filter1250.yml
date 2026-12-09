@@ -1,48 +1,82 @@
-name: Filter symmetry 1250 research
+name: Filter symmetry 1250 consolidated research
 on:
   push:
     branches: [research/filter-symmetry-1250]
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
 jobs:
-  native:
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [baseline, candidate]
+  consolidated:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ matrix.variant == 'baseline' && '34ce5f7d8ae02e5f0714b7180fb9379622d572e9' || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm clean-install
-      - run: npm test
-  benchmark:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm clean-install
-      - name: Native fixture comparison without coverage instrumentation
+      - name: All directories, lifecycle, downstream equivalence, static checks and matched benchmarks
+        shell: bash
         run: |
-          set -o pipefail
+          set -uo pipefail
+          results="$RUNNER_TEMP/filter1250"
+          mkdir -p "$results"
+          source=src/app/services/ui/filter.service.ts
+          spec=src/app/services/ui/filter.service.spec.ts
+          head=$(git rev-parse HEAD)
+          failures=0
+          runcheck() {
+            local name="$1"
+            shift
+            echo "::group::$name"
+            "$@" > "$results/$name.log" 2>&1
+            local rc=$?
+            tail -n 22 "$results/$name.log"
+            printf '%s\t%s\n' "$name" "$rc" >> "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then failures=$((failures+1)); fi
+            echo "::endgroup::"
+          }
+          restore_candidate() {
+            git restore --source="$head" --worktree "$source" "$spec"
+          }
+          trap restore_candidate EXIT
+          git log -3 --oneline
+          git diff --exit-code
           node --version
           google-chrome --version
-          /usr/bin/time -v npm test -- --include=src/app/services/ui/filter.service.spec.ts --code-coverage=false
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm run lint:null
-      - run: npm run build:standalone
+          # Candidate native suite includes all original test directories and new differential checks.
+          runcheck candidate-native npm test
+          runcheck format npm run format:check
+          runcheck lint npm run lint
+          runcheck null npm run lint:null
+          runcheck build npm run build:standalone
+          # Original source AND original tests, on the same dependency install.
+          git restore --source="$BASE" --worktree "$source" "$spec"
+          runcheck baseline-native npm test
+          restore_candidate
+          # Same runner, same harness, alternating production blobs. No spy or copied solver in timed path.
+          for variant in baseline-1 candidate-1 candidate-2 baseline-2; do
+            if [[ "$variant" == baseline-* ]]; then
+              git restore --source="$BASE" --worktree "$source"
+            else
+              restore_candidate
+            fi
+            git hash-object "$source" > "$results/$variant.blob"
+            runcheck "$variant" /usr/bin/time -v -o "$results/$variant.resource" npm run benchmark -- --include=src/benchmarks/filter1250-exact.benchmark.spec.ts
+          done
+          restore_candidate
+          runcheck compare python3 research/filter1250-summary.py "$results"
+          runcheck clean git diff --exit-code
+          cat "$results/status.tsv"
+          if [ "$failures" -ne 0 ]; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: filter1250-consolidated
+          path: ${{ runner.temp }}/filter1250/
