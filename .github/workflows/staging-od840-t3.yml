@@ -1,0 +1,187 @@
+name: Staging T3 - OD objectives 840
+on:
+  push:
+    branches: [research/od-objectives-840]
+    paths: [.github/workflows/staging-od840-t3.yml, research/od840-red-green.spec.ts]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+  STAGING: aa51a7548cbb182ae8c79943679f69a61a023cff
+  PRODUCTION: 72d09569df7afe792e9839341c46818ee5b45e60
+  RESEARCH: 4dd9f343dcec25d7df04ad907df69209e684e3bc
+  RELATED_PR: 60c1c3dba323fce19f3bace913bb895762cf23a7
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: aa51a7548cbb182ae8c79943679f69a61a023cff
+          path: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact head and clean selected delta
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          test "$(git rev-parse HEAD~1)" = "$PRODUCTION"
+          test "$(git rev-parse HEAD~2)" = "$BASE"
+          test "$(git rev-list --count "$BASE"..HEAD)" = 2
+          test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf '%s\n' src/app/services/analytics/origin-destination/components/origin-destination.component.ts src/app/services/analytics/origin-destination/components/origin-destination.service.ts src/app/view/util/origin-destination-graph.spec.ts src/app/view/util/origin-destination-graph.ts)"
+          for file in src/app/services/analytics/origin-destination/components/origin-destination.component.ts src/app/services/analytics/origin-destination/components/origin-destination.service.ts src/app/view/util/origin-destination-graph.ts; do
+            test "$(git rev-parse "HEAD:$file")" = "$(git -C ../research rev-parse "$RESEARCH:$file")"
+          done
+          git diff --check "$BASE"..HEAD
+          test -z "$(git status --porcelain)"
+          git log -2 --format='%h %an %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - run: npm clean-install
+        working-directory: staging
+      - name: Exact head focused and full native tests
+        working-directory: staging
+        run: |
+          npm test -- --include=src/app/view/util/origin-destination-graph.spec.ts
+          npm test
+      - name: Formatting, lint, null checks
+        working-directory: staging
+        run: |
+          npm run format:check
+          npm run lint
+          npm run lint:null
+      - name: All upstream build variants
+        working-directory: staging
+        run: |
+          npm run build
+          npm run build:standalone
+          npm run build:standalonedemo
+      - name: Upstream commitlint
+        working-directory: staging
+        run: |
+          npm install --no-save @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from "$BASE" --to "$STAGING" --verbose
+  differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: aa51a7548cbb182ae8c79943679f69a61a023cff
+          path: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - run: npm clean-install
+        working-directory: staging
+      - name: Original attachment RED and GREEN
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          mkdir -p ../results
+          cp ../research/research/od840-red-green.spec.ts src/app/view/util/od840-red-green.spec.ts
+          cp ../research/src/integration-testing/test-data/issue840-networkGraphic.json src/integration-testing/test-data/
+          graph=src/app/view/util/origin-destination-graph.ts
+          service=src/app/services/analytics/origin-destination/components/origin-destination.service.ts
+          component=src/app/services/analytics/origin-destination/components/origin-destination.component.ts
+          git restore --source="$BASE" --worktree "$graph" "$service" "$component"
+          set +e
+          npm test -- --include=src/app/view/util/od840-red-green.spec.ts --code-coverage=false > ../results/red.log 2>&1
+          rc=$?
+          set -e
+          git restore --source="$STAGING" --worktree "$graph" "$service" "$component"
+          tail -n 30 ../results/red.log
+          test "$rc" -ne 0
+          grep -F 'selects the fastest original issue 840 journey FAILED' ../results/red.log
+          grep -F 'Expected 6 to be 5' ../results/red.log
+          grep -F 'Expected 0 to be 1' ../results/red.log
+          npm test -- --include=src/app/view/util/od840-red-green.spec.ts --code-coverage=false | tee ../results/green.log
+          git diff --exit-code
+      - name: Exact-head 51-node differential benchmark
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ../research/src/app/view/util/origin-destination-graph.spec.ts src/app/view/util/od840-differential.spec.ts
+          cp ../research/src/app/view/util/od840-baseline.research.ts src/app/view/util/
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          git diff --exit-code
+          node --version
+          google-chrome --version
+          lscpu | grep -E '^(CPU\(s\)|Model name):' || true
+          /usr/bin/time -v -o ../results/differential-resource.txt npm test -- --include=src/app/view/util/od840-differential.spec.ts --code-coverage=false > ../results/differential.log 2>&1
+          grep -E 'OD840_BENCH|OD840_ORIGINAL|Executed .* SUCCESS' ../results/differential.log
+          cat ../results/differential-resource.txt
+          git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: od840-differential
+          path: results/
+  related-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: aa51a7548cbb182ae8c79943679f69a61a023cff
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge-tree compatibility with PR 1607
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags https://github.com/OpenRailAssociation/netzgrafik-editor-frontend.git refs/pull/1607/head
+          test "$(git rev-parse FETCH_HEAD)" = "$RELATED_PR"
+          tree=$(git merge-tree --write-tree HEAD "$RELATED_PR")
+          echo "Combined tree: $tree"
+          git read-tree --reset -u "$tree"
+          test "$(git write-tree)" = "$tree"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm clean-install
+      - run: npm test -- --include=src/app/view/util/origin-destination-graph.spec.ts
+      - run: npm test
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: aa51a7548cbb182ae8c79943679f69a61a023cff
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "$STAGING"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
