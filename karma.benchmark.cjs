@@ -4,6 +4,7 @@ module.exports = function (config) {
   base(config);
   config.set({
     reporters: ["progress"],
+    client: {clearContext: false, jasmine: {random: false}},
     browserNoActivityTimeout: 600000,
     browserDisconnectTimeout: 600000,
     browserDisconnectTolerance: 3,

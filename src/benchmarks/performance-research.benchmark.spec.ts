@@ -98,7 +98,7 @@ function chain(length: number) {
 }
 
 describe("Performance research microbenchmarks", () => {
-  it("replays production model operations on the upstream rendering dataset", () => {
+  it("replays production model operations on the upstream rendering dataset", async () => {
     const log = new LogService(new LogPublishersService());
     const groups = new LabelGroupService();
     const labels = new LabelService(groups);
@@ -148,6 +148,25 @@ describe("Performance research microbenchmarks", () => {
         return sum;
       },
       20,
+    );
+    const outputs = pairs.map(({node, section}) => [
+      node.getId(),
+      section.getId(),
+      node.getTransition(section.getId())?.getId() ?? null,
+      node.getNextTrainrunSection(section)?.getId() ?? null,
+      node.getPreviousTrainrunSection(section)?.getId() ?? null,
+      Array.from(new TrainrunIterator(log, node, section), (pair) => [
+        pair.node.getId(),
+        pair.trainrunSection.getId(),
+      ]),
+    ]);
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(JSON.stringify(outputs)),
+    );
+    console.log(
+      "PERF_IDENTITY " +
+        Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join(""),
     );
   });
   it("measures actual Node methods at sparse and dense stations", () => {

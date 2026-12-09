@@ -1,0 +1,141 @@
+name: Staging T3 - PERF-01
+on:
+  push:
+    branches: [research/perf-01-staging-t3]
+    paths: [.github/workflows/staging-perf-01-t3.yml, .github/research/perf-01-t3-summary.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: ede0ececd861da88d112b12d5269397310a21324
+  STAGING: 4533b2840c4ccf4394da560f7b048299f63108d4
+  PRODUCTION: ad2a6cc678a0a6a4c149e13e5bdef1eb89146b49
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 4533b2840c4ccf4394da560f7b048299f63108d4
+          path: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact Staging provenance and selected delta
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          test "$(git rev-parse HEAD~1)" = "$PRODUCTION"
+          test "$(git rev-parse HEAD~2)" = "$BASE"
+          test "$(git rev-list --count "$BASE"..HEAD)" = 2
+          test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf '%s\n' src/app/models/node.model.spec.ts src/app/models/node.model.ts)"
+          git diff --check "$BASE"..HEAD
+          for f in src/app/models/node.model.ts src/app/models/node.model.spec.ts; do
+            test "$(git rev-parse "HEAD:$f")" = "$(git -C ../research rev-parse "258fe482f089b4ddc1fc400ef3acb3d85ccc68da:$f")"
+          done
+          test -z "$(git status --porcelain)"
+          git log -2 --oneline
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - run: npm ci
+        working-directory: staging
+      - name: Baseline RED, exact Staging GREEN
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          git restore --source="$BASE" --worktree src/app/models/node.model.ts
+          set +e
+          npm test -- --include=src/app/models/node.model.spec.ts --code-coverage=false --reporters=progress > ../results/red.log 2>&1
+          rc=$?
+          set -e
+          git restore --source="$STAGING" --worktree src/app/models/node.model.ts
+          tail -n 35 ../results/red.log
+          test "$rc" -ne 0
+          grep -F 'preserves direction precedence and finds the port once per lookup FAILED' ../results/red.log
+          grep -E 'Executed 2 of 2 \(1 FAILED\)|TOTAL: 1 FAILED, 1 SUCCESS' ../results/red.log
+          test -z "$(git status --porcelain)"
+          npm test -- --include=src/app/models/node.model.spec.ts --code-coverage=false --reporters=progress | tee ../results/green.log
+      - name: Exact-head full native tests
+        working-directory: staging
+        run: npm test
+      - name: Project formatter, lint and partial null checks
+        working-directory: staging
+        run: |
+          npm run format:check
+          npm run lint
+          npm run lint:null
+      - name: All upstream build variants
+        working-directory: staging
+        run: |
+          npm run build
+          npm run build:standalone
+          npm run build:standalonedemo
+      - name: Repeat same-runner baseline vs exact Staging production code
+        working-directory: staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p perf/rendering/datasets
+          cp ../research/perf/rendering/datasets/reticulaire.json perf/rendering/datasets/
+          cp ../research/src/benchmarks/performance-research.benchmark.spec.ts src/benchmarks/
+          cp ../research/karma.benchmark.cjs karma.benchmark.cjs
+          sha256sum perf/rendering/datasets/reticulaire.json src/benchmarks/performance-research.benchmark.spec.ts
+          node --version
+          google-chrome --version
+          lscpu | grep -E '^(CPU\(s\)|Model name):' || true
+          trap 'git restore --source="$STAGING" --worktree src/app/models/node.model.ts karma.benchmark.cjs' EXIT
+          for trial in baseline-1 staging-1 staging-2 baseline-2 baseline-3 staging-3; do
+            if [[ "$trial" == baseline-* ]]; then
+              git restore --source="$BASE" --worktree src/app/models/node.model.ts
+            else
+              git restore --source="$STAGING" --worktree src/app/models/node.model.ts
+            fi
+            echo "::group::$trial"
+            git hash-object src/app/models/node.model.ts
+            /usr/bin/time -v -o "../results/$trial-resource.txt" npm run benchmark -- --include=src/benchmarks/performance-research.benchmark.spec.ts > "../results/$trial.log" 2>&1
+            grep -E 'PERF_RESEARCH|PERF_IDENTITY|TOTAL:' "../results/$trial.log"
+            echo "::endgroup::"
+          done
+          git restore --source="$STAGING" --worktree src/app/models/node.model.ts karma.benchmark.cjs
+          test "$(git rev-parse HEAD)" = "$STAGING"
+          git diff --exit-code
+      - name: Compare outputs, timings, and process resource proxies
+        run: node research/.github/research/perf-01-t3-summary.mjs
+      - name: Upstream commitlint
+        working-directory: staging
+        run: |
+          npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from "$BASE" --to "$STAGING" --verbose
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: perf-01-t3-native
+          path: results/
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 4533b2840c4ccf4394da560f7b048299f63108d4
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "$STAGING"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
