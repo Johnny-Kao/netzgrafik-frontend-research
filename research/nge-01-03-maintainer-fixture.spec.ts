@@ -85,7 +85,8 @@ describe("Maintainer reticulaire fixture: OD graph and departure invariants", ()
         const previous=old.get(to);
         expect(previous).toBeDefined();
         if (!previous) continue;
-        expect([cost,transfers]).toEqual(previous.slice(0,2));
+        expect(cost).toBe(previous[0]);
+        expect(transfers).toBe(previous[1]);
         expect([...ids].sort((a,b)=>a-b)).toEqual([...previous[2]].sort((a,b)=>a-b));
         const badOld=invalid(from,to,previous[2]),badNew=invalid(from,to,ids);
         if (badOld) oldDiscontinuities++;
