@@ -15,6 +15,9 @@ import {NetzgrafikUnitTesting} from "../../../integration-testing/netzgrafik.uni
 import {FilterService} from "./filter.service";
 import {NetzgrafikColoringService} from "../data/netzgrafikColoring.service";
 import {FilterSetting} from "../../models/filterSettings.model";
+import {Trainrun} from "../../models/trainrun.model";
+import {NetzgrafikDto} from "../../data-structures/business.data.structures";
+import dense from "../../../../perf/rendering/datasets/reticulaire.json";
 
 describe("FilterService", () => {
   let dataService: DataService;
@@ -83,6 +86,137 @@ describe("FilterService", () => {
     trainrunSections.forEach((ts: TrainrunSection) =>
       expect(filterService.filterTrainrun(ts.getTrainrun())).toBe(true),
     );
+  });
+
+  it("compares the old and new filter on the upstream rendering dataset", () => {
+    dataService.loadNetzgrafikDto(JSON.parse(JSON.stringify(dense)) as NetzgrafikDto);
+    const trains = trainrunService.getTrainruns();
+    // Model-level replay of the trainrun filtering invoked for each section.
+    const calls = dataService.getTrainrunSections().map((section) => section.getTrainrun());
+    const old = (trainrun: Trainrun): boolean => {
+      if (filterService.isTemporaryDisableFilteringOfItemsInViewEnabled()) return true;
+      const labels = filterService["checkFilterTrainrunLabels"](trainrun.getLabelIds());
+      const sections = dataService.getTrainrunSectionsByTrainrunId(trainrun.getId());
+      const hasAsymmetricalSection = sections.some((section) => !section.isSymmetric());
+      return (
+        labels &&
+        filterService.isFilterTrainrunFrequencyEnabled(trainrun.getTrainrunFrequency()) &&
+        filterService.isFilterTrainrunCategoryEnabled(trainrun.getTrainrunCategory()) &&
+        filterService.isFilterTrainrunTimeCategoryEnabled(trainrun.getTrainrunTimeCategory()) &&
+        filterService.isFilterDirectionEnabled(trainrun.getDirection()) &&
+        filterService.isFilterSymmetryEnabled(!hasAsymmetricalSection)
+      );
+    };
+    const candidate = (trainrun: Trainrun) => filterService.filterTrainrun(trainrun);
+    const modes = [
+      {name: "both", symmetric: true, asymmetric: true},
+      {name: "symmetric", symmetric: true, asymmetric: false},
+      {name: "asymmetric", symmetric: false, asymmetric: true},
+      {name: "neither", symmetric: false, asymmetric: false},
+    ];
+    const batch = (fn: (trainrun: Trainrun) => boolean) => {
+      let count = 0;
+      for (let i = 0; i < 500; i++) {
+        for (const train of calls) count += Number(fn(train));
+      }
+      return count;
+    };
+    const measure = (fn: (trainrun: Trainrun) => boolean) => {
+      const start = performance.now();
+      const count = batch(fn);
+      return {ms: performance.now() - start, count};
+    };
+    for (const mode of modes) {
+      filterService.resetFilterSymmetry();
+      if (!mode.symmetric) filterService.disableFilterSymmetry(true);
+      if (!mode.asymmetric) filterService.disableFilterSymmetry(false);
+      expect(trains.map(candidate)).toEqual(trains.map(old));
+      expect(calls.map(candidate)).toEqual(calls.map(old));
+      batch(old);
+      batch(candidate);
+      const baselineMs: number[] = [];
+      const candidateMs: number[] = [];
+      for (let trial = 0; trial < 7; trial++) {
+        const first = measure(trial % 2 === 0 ? old : candidate);
+        const second = measure(trial % 2 === 0 ? candidate : old);
+        expect(first.count).toBe(second.count);
+        baselineMs.push(trial % 2 === 0 ? first.ms : second.ms);
+        candidateMs.push(trial % 2 === 0 ? second.ms : first.ms);
+      }
+      console.log(
+        "FILTER1250_BENCH",
+        JSON.stringify({
+          mode: mode.name,
+          trains: trains.length,
+          sections: calls.length,
+          baselineMs,
+          candidateMs,
+        }),
+      );
+    }
+    const lookup = spyOn(dataService, "getTrainrunSectionsByTrainrunId").and.callThrough();
+    for (const mode of modes) {
+      filterService.resetFilterSymmetry();
+      if (!mode.symmetric) filterService.disableFilterSymmetry(true);
+      if (!mode.asymmetric) filterService.disableFilterSymmetry(false);
+      lookup.calls.reset();
+      calls.forEach(old);
+      const baselineLookups = lookup.calls.count();
+      lookup.calls.reset();
+      calls.forEach(candidate);
+      const candidateLookups = lookup.calls.count();
+      expect(baselineLookups).toBe(calls.length);
+      expect(candidateLookups).toBe(mode.symmetric === mode.asymmetric ? 0 : calls.length);
+      console.log(
+        "FILTER1250_LOOKUPS",
+        JSON.stringify({mode: mode.name, baselineLookups, candidateLookups}),
+      );
+    }
+  });
+
+  it("skips section lookups when both or neither symmetry classes are visible", () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const trains = trainrunService.getTrainruns();
+    const lookup = spyOn(dataService, "getTrainrunSectionsByTrainrunId").and.callThrough();
+    trains.forEach((train) => expect(filterService.filterTrainrun(train)).toBeTrue());
+    expect(lookup).not.toHaveBeenCalled();
+
+    filterService.disableFilterSymmetry(true);
+    filterService.disableFilterSymmetry(false);
+    lookup.calls.reset();
+    trains.forEach((train) => expect(filterService.filterTrainrun(train)).toBeFalse());
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
+  it("skips symmetry lookups for trainruns rejected by another filter", () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const train = trainrunService.getTrainruns()[0];
+    filterService.disableFilterTrainrunCategory(train.getTrainrunCategory());
+    filterService.disableFilterSymmetry(false);
+    const lookup = spyOn(dataService, "getTrainrunSectionsByTrainrunId").and.callThrough();
+    expect(filterService.filterTrainrun(train)).toBeFalse();
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
+  it("uses live section symmetry when exactly one class is visible", () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const train = trainrunSections[0].getTrainrun();
+    const sections = dataService.getTrainrunSectionsByTrainrunId(train.getId());
+    sections.forEach((section) => section.resetSymmetry());
+    filterService.disableFilterSymmetry(false);
+    expect(filterService.filterTrainrun(train)).toBeTrue();
+    sections[sections.length - 1].setSourceSymmetry(false);
+    expect(filterService.filterTrainrun(train)).toBeFalse();
+    filterService.enableFilterSymmetry(false);
+    filterService.disableFilterSymmetry(true);
+    expect(filterService.filterTrainrun(train)).toBeTrue();
+    sections[sections.length - 1].resetSymmetry();
+    expect(filterService.filterTrainrun(train)).toBeFalse();
+    sections[0].setTargetSymmetry(false);
+    expect(filterService.filterTrainrun(train)).toBeTrue();
+    filterService.toggleTemporaryDisableFilteringOfItemsInView();
+    sections[0].resetSymmetry();
+    expect(filterService.filterTrainrun(train)).toBeTrue();
   });
 
   it("Filter Trainrun Category", () => {
