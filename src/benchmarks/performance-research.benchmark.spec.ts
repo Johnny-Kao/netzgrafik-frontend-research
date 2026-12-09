@@ -6,6 +6,20 @@ import {TrainrunIterator} from "../app/services/util/trainrun.iterator";
 import {LogService} from "../app/logger/log.service";
 import {EditorToolsViewComponent} from "../app/view/editor-tools-view-component/editor-tools-view.component";
 import demo from "../app/sample-netzgrafik/netzgrafik_demo_standalone_github.json";
+import dense from "../../perf/rendering/datasets/reticulaire.json";
+import {DataService} from "../app/services/data/data.service";
+import {NodeService} from "../app/services/data/node.service";
+import {ResourceService} from "../app/services/data/resource.service";
+import {TrainrunService} from "../app/services/data/trainrun.service";
+import {TrainrunSectionService} from "../app/services/data/trainrunsection.service";
+import {BaseDataService} from "../app/services/data/basedata.service";
+import {NoteService} from "../app/services/data/note.service";
+import {LogPublishersService} from "../app/logger/log.publishers.service";
+import {LabelGroupService} from "../app/services/data/labelgroup.service";
+import {LabelService} from "../app/services/data/label.service";
+import {FilterService} from "../app/services/ui/filter.service";
+import {NetzgrafikColoringService} from "../app/services/data/netzgrafikColoring.service";
+import {NetzgrafikDto} from "../app/data-structures/business.data.structures";
 
 function measure(name: string, action: () => number, repetitions: number) {
   let checksum = 0;
@@ -84,6 +98,58 @@ function chain(length: number) {
 }
 
 describe("Performance research microbenchmarks", () => {
+  it("replays production model operations on the upstream rendering dataset", () => {
+    const log = new LogService(new LogPublishersService());
+    const groups = new LabelGroupService();
+    const labels = new LabelService(groups);
+    const filters = new FilterService(labels, groups);
+    const trains = new TrainrunService(log, labels, filters);
+    const sections = new TrainrunSectionService(trains, filters);
+    const nodes = new NodeService(new ResourceService(), trains, sections, labels, filters);
+    const data = new DataService(
+      new ResourceService(),
+      nodes,
+      sections,
+      trains,
+      new BaseDataService(),
+      new NoteService(labels, filters),
+      labels,
+      groups,
+      filters,
+      new NetzgrafikColoringService(),
+    );
+    data.loadNetzgrafikDto(structuredClone(dense) as NetzgrafikDto);
+    const pairs = nodes.nodesStore.nodes.flatMap((node) =>
+      node.getPorts().map((port) => ({node, section: port.getTrainrunSection()})),
+    );
+    expect(pairs.length).toBe(1224);
+    measure(
+      "real-dataset-node-lookups",
+      () => {
+        let sum = 0;
+        for (const {node, section} of pairs) {
+          sum += node.getTransition(section.getId()) ? 1 : 0;
+          sum += node.getNextTrainrunSection(section)?.getId() ?? 0;
+          sum += node.getPreviousTrainrunSection(section)?.getId() ?? 0;
+        }
+        return sum;
+      },
+      100,
+    );
+    measure(
+      "real-dataset-iterator-traversals",
+      () => {
+        let sum = 0;
+        for (const {node, section} of pairs) {
+          for (const pair of new TrainrunIterator(log, node, section)) {
+            sum += pair.trainrunSection.getId();
+          }
+        }
+        return sum;
+      },
+      20,
+    );
+  });
   it("measures actual Node methods at sparse and dense stations", () => {
     for (const size of [10, 50, 230]) measure("station-" + size, station(size), 30);
   });
