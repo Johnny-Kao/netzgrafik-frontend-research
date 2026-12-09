@@ -113,14 +113,14 @@ describe("Research QC: baseline/candidate invariants and native renderer", () =>
     const tags = ["SourceDeparture","TargetDeparture","SourceArrival","TargetArrival"];
     const elements = new Map<string, SVGTextElement>();
     try {
-      for (const id of [3,4]) for (const tag of tags) {
+      for (const id of [3,4,6]) for (const tag of tags) {
         const el = document.createElementNS("http://www.w3.org/2000/svg","text");
         el.id = String(id);
         el.classList.add("edge_text",tag);
         root.appendChild(el);
         elements.set(id+":"+tag,el);
       }
-      spyOn(trainrunService,"getVisibleTrainruns").and.returnValue([trainrunService.getTrainrunFromId(2)]);
+      const visible = spyOn(trainrunService,"getVisibleTrainruns").and.returnValue([trainrunService.getTrainrunFromId(2)]);
       for (const [from,to,first,departure,arrival] of [[0,2,3,"SourceDeparture","TargetArrival"],[2,0,4,"TargetDeparture","SourceArrival"]] as const) {
         analytics.calculateShortestDistanceNodesFromStartingTrainrunSection(first,from);
         const result = analytics.findAllShortestDistanceNodesSubject.value.find(x=>x.node.getId()===to);
@@ -131,16 +131,29 @@ describe("Research QC: baseline/candidate invariants and native renderer", () =>
           expect(elements.get(id+":"+tag)?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED)).withContext(from+" -> "+to+" "+id+":"+tag).toBe(tag===departure||tag===arrival);
         }
       }
+      // With a preceding transfer, incorrect expansion order can propagate
+      // the wrong endpoint to a different trainrun in the actual renderer.
       const nodes = nodeService.getNodes();
-      const [edges,successors,expansion] = baseline.buildEdges(nodes,nodes,[trainrunService.getTrainrunFromId(2)],0,trainrunService,16*60);
+      const trainruns = [trainrunService.getTrainrunFromId(2),trainrunService.getTrainrunFromId(3)];
+      visible.and.returnValue(trainruns);
+      analytics.calculateShortestDistanceNodesFromStartingTrainrunSection(6,4);
+      const transfer = analytics.findAllShortestDistanceNodesSubject.value.find(x=>x.node.getId()===0);
+      expect(transfer?.path.map(s=>s.getId())).toEqual([6,4,3]);
+      if (transfer) {
+        D3Utils.shortestDistanceRenderer([transfer]);
+        expect(elements.get("6:SourceDeparture")?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED)).toBeTrue();
+        expect(elements.get("6:TargetDeparture")?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED)).toBeFalse();
+      }
+      const [edges,successors,expansion] = baseline.buildEdges(nodes,nodes,trainruns,0,trainrunService,16*60);
       const neighbors = baseline.computeNeighbors(edges);
-      const oldReverse = baseline.computeShortestPaths(2,neighbors,baseline.topoSort(neighbors),successors,expansion).get(0);
-      expect(oldReverse).toBeDefined();
-      if (oldReverse) {
-        const sdn = new ShortestDistanceNode(nodeService.getNodeFromId(0),oldReverse[0]);
-        sdn.setPath(oldReverse[2].map(id=>sectionService.getTrainrunSectionFromId(id)));
+      const oldTransfer = baseline.computeShortestPaths(4,neighbors,baseline.topoSort(neighbors),successors,expansion).get(0);
+      expect(oldTransfer?.[2]).toEqual([6,3,4]);
+      if (oldTransfer) {
+        const sdn = new ShortestDistanceNode(nodeService.getNodeFromId(0),oldTransfer[0]);
+        sdn.setPath(oldTransfer[2].map(id=>sectionService.getTrainrunSectionFromId(id)));
         D3Utils.shortestDistanceRenderer([sdn]);
-        expect([3,4].every(id=>elements.get(id+":TargetDeparture")?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED))).toBeFalse();
+        expect(elements.get("6:SourceDeparture")?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED)).toBeFalse();
+        expect(elements.get("6:TargetDeparture")?.classList.contains(StaticDomTags.TAG_ANALYTICS_TRAINRUNSECTION_TEXT_FOCUSED)).toBeTrue();
       }
     } finally {
       root.remove();
