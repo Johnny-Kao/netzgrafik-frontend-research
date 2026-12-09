@@ -1,0 +1,48 @@
+name: Staging T3 - maintainer fixture retry
+on:
+  push:
+    branches:
+      - research/nge-01-03-rebaseline-20261209
+    paths:
+      - .github/workflows/staging-nge-01-03-fixture.yml
+      - research/nge-01-03-maintainer-fixture.spec.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research-source
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 60c1c3dba323fce19f3bace913bb895762cf23a7
+          path: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - name: Verify exact staging identity and install
+        working-directory: staging
+        run: |
+          test "$(git rev-parse HEAD)" = 60c1c3dba323fce19f3bace913bb895762cf23a7
+          test "$(git rev-parse HEAD~2)" = ede0ececd861da88d112b12d5269397310a21324
+          git diff --check HEAD~2..HEAD
+          git apply --reverse --check ../research-source/research/nge-01-03-fix.patch
+          npm ci
+      - name: Run exact maintainer fixture differential and first-hop tests
+        working-directory: staging
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://github.com/user-attachments/files/35878792/reticulaire.2.json' -o src/integration-testing/test-data/reticulaire-maintainer.json
+          echo '5fad52d657d250bc9c5a4284865ee1bd4286ad2645abd77bee6f227db8bf0df1  src/integration-testing/test-data/reticulaire-maintainer.json' | sha256sum -c
+          git show ede0ececd861da88d112b12d5269397310a21324:src/app/view/util/origin-destination-graph.ts > src/app/view/util/origin-destination-graph.baseline.ts
+          cp ../research-source/research/nge-01-03-maintainer-fixture.spec.ts src/app/services/analytics/
+          npm test -- --include=src/app/services/analytics/nge-01-03-maintainer-fixture.spec.ts --code-coverage=false --reporters=progress
