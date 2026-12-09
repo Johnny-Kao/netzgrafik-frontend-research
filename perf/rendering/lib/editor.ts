@@ -13,7 +13,7 @@ const CONTAINER = "#graphContainer";
  * frame.
  */
 export const openEditor = async (page: Page, url: string) => {
-  await page.goto(url);
+  await page.goto(url, {waitUntil: "domcontentloaded"});
   await page.waitForSelector(`${CONTAINER} > g`);
   await waitForRender(page);
 };
