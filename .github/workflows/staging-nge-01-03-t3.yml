@@ -1,0 +1,109 @@
+name: Staging T3 - NGE-01 and NGE-03
+on:
+  push:
+    branches:
+      - research/nge-01-03-rebaseline-20261209
+    paths:
+      - .github/workflows/staging-nge-01-03-t3.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research-source
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 60c1c3dba323fce19f3bace913bb895762cf23a7
+          path: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact head, two commits, approved delta
+        working-directory: staging
+        run: |
+          test "$(git rev-parse HEAD)" = 60c1c3dba323fce19f3bace913bb895762cf23a7
+          test "$(git rev-parse HEAD~1)" = 52ea715a06a8fa844da2c9cfe011e4d80bc15121
+          test "$(git rev-parse HEAD~2)" = ede0ececd861da88d112b12d5269397310a21324
+          test "$(git diff --name-only HEAD~2..HEAD | wc -l | tr -d ' ')" = 3
+          git diff --check HEAD~2..HEAD
+          git apply --reverse --check ../research-source/research/nge-01-03-fix.patch
+          git diff --stat HEAD~2..HEAD
+          git log -2 --oneline
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - name: Install exact dependencies
+        working-directory: staging
+        run: npm ci
+      - name: Native RED on test-only commit
+        working-directory: staging
+        shell: bash
+        run: |
+          git checkout --detach 52ea715a06a8fa844da2c9cfe011e4d80bc15121
+          set +e
+          npm test -- --include=src/app/services/analytics/analytics-non-stop.spec.ts --code-coverage=false --reporters=progress 2>&1 | tee "$RUNNER_TEMP/nge-red.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          git checkout --detach 60c1c3dba323fce19f3bace913bb895762cf23a7
+          test "$rc" -ne 0
+          grep -F 'constrains the first hop to the physical departure section in either direction FAILED' "$RUNNER_TEMP/nge-red.log"
+          grep -F 'reconstructs non-stop sections in travel order in both directions FAILED' "$RUNNER_TEMP/nge-red.log"
+          grep -E 'TOTAL: [0-9]+ FAILED, [0-9]+ SUCCESS' "$RUNNER_TEMP/nge-red.log"
+      - name: Full native suite on exact staging HEAD
+        working-directory: staging
+        run: npm test
+      - name: Full upstream formatter
+        working-directory: staging
+        run: npm run format:check
+      - name: Upstream lint
+        working-directory: staging
+        run: npm run lint
+      - name: Upstream partial null checks
+        working-directory: staging
+        run: npm run lint:null
+      - name: Backend-connected build
+        working-directory: staging
+        run: npm run build
+      - name: Standalone build and declarations
+        working-directory: staging
+        run: npm run build:standalone
+      - name: Standalone demo build
+        working-directory: staging
+        run: npm run build:standalonedemo
+      - name: Upstream commitlint
+        working-directory: staging
+        run: |
+          npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from ede0ececd861da88d112b12d5269397310a21324 --to 60c1c3dba323fce19f3bace913bb895762cf23a7 --verbose
+      - name: Maintainer's Genf-Lausanne fixture
+        working-directory: staging
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://github.com/user-attachments/files/35878792/reticulaire.2.json' -o src/integration-testing/test-data/reticulaire-maintainer.json
+          sha256sum src/integration-testing/test-data/reticulaire-maintainer.json
+          node -e 'const d=JSON.parse(require("fs").readFileSync("src/integration-testing/test-data/reticulaire-maintainer.json","utf8")); if(!Array.isArray(d.nodes)||!Array.isArray(d.trainrunSections)||!Array.isArray(d.trainruns)) throw Error("Not a NetzgrafikDto"); console.log({nodes:d.nodes.length,sections:d.trainrunSections.length,trainruns:d.trainruns.length})'
+          git show ede0ececd861da88d112b12d5269397310a21324:src/app/view/util/origin-destination-graph.ts > src/app/view/util/origin-destination-graph.baseline.ts
+          cp ../research-source/research/nge-01-03-maintainer-fixture.spec.ts src/app/services/analytics/
+          npm test -- --include=src/app/services/analytics/nge-01-03-maintainer-fixture.spec.ts --code-coverage=false --reporters=progress
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 60c1c3dba323fce19f3bace913bb895762cf23a7
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 60c1c3dba323fce19f3bace913bb895762cf23a7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
