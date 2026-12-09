@@ -1,3 +1,4 @@
+import {Direction} from "../../data-structures/business.data.structures";
 import {DataService} from "../data/data.service";
 import {NodeService} from "../data/node.service";
 import {ResourceService} from "../data/resource.service";
@@ -94,5 +95,49 @@ describe("Research: OD graph contracts on the native Netzgrafik fixture", () => 
     sectionService.deleteTrainrunSection(4);
     expect(paths(0).has(3)).toBeFalse();
     expect(paths(3).has(0)).toBeFalse();
+  });
+
+  it("NGE-01: a representative ID is not the physical departure section", () => {
+    spyOn(trainrunService, "getVisibleTrainruns").and.returnValue([trainrunService.getTrainrunFromId(2)]);
+    expect(reachable(4, 0, 2)).toBeFalse();
+    expect(reachable(3, 2, 0)).toBeFalse();
+  });
+
+  it("NGE-03: preserves section order across a non-stop chain and a later stop", () => {
+    const forward = paths(0).get(3);
+    const reverse = paths(3).get(0);
+    expect(forward?.[2]).toEqual([3, 4, 5]);
+    expect(reverse?.[2]).toEqual([5, 4, 3]);
+    expect(forward?.[1]).toBe(0);
+    expect(reverse?.[1]).toBe(0);
+  });
+
+  it("NGE-01/03: expands three sections in travel order with two non-stop nodes", () => {
+    nodeService.getNodeFromId(2).getTransitions()[0].setIsNonStopTransit(true);
+    expect(paths(0).get(3)?.[2]).toEqual([3, 4, 5]);
+    expect(paths(3).get(0)?.[2]).toEqual([5, 4, 3]);
+    expect(paths(0).get(3)?.[1]).toBe(0);
+    expect(paths(3).get(0)?.[1]).toBe(0);
+    expect(paths(0).has(1)).toBeFalse();
+    expect(paths(0).has(2)).toBeFalse();
+    expect(paths(1).has(3)).toBeFalse();
+    expect(paths(2).has(3)).toBeFalse();
+    spyOn(trainrunService, "getVisibleTrainruns").and.returnValue([trainrunService.getTrainrunFromId(2)]);
+    expect(reachable(3, 0, 3)).toBeTrue();
+    expect(reachable(5, 3, 0)).toBeTrue();
+    expect(reachable(4, 0, 3)).toBeFalse();
+    expect(reachable(4, 3, 0)).toBeFalse();
+  });
+
+  it("NGE-03: a one-way non-stop chain is reconstructed in travel order", () => {
+    const dto = NetzgrafikUnitTesting.getUnitTestNetzgrafik();
+    dto.trainruns.find((trainrun) => trainrun.id === 2).direction = Direction.ONE_WAY;
+    dataService.loadNetzgrafikDto(dto);
+    expect(paths(0).get(2)?.[2]).toEqual([3, 4]);
+    expect(paths(0).get(3)?.[2]).toEqual([3, 4, 5]);
+    expect(paths(2).has(0)).toBeFalse();
+    spyOn(trainrunService, "getVisibleTrainruns").and.returnValue([trainrunService.getTrainrunFromId(2)]);
+    expect(reachable(3, 0, 2)).toBeTrue();
+    expect(reachable(4, 2, 0)).toBeFalse();
   });
 });
