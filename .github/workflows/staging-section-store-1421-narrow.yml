@@ -1,0 +1,143 @@
+name: Staging T3 independent section store 1421
+on:
+  push:
+    branches: [research/section-store-1421]
+    paths:
+      - '.github/workflows/staging-section-store-1421-narrow.yml'
+      - 'research/section-store-t3-narrow-compare.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: staging-section-store-1421-narrow
+  cancel-in-progress: false
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PARENT_SHA: 7e15bd0df2b27e307b007ccebcc90b56f2430cd8
+      STAGING_SHA: 2c7994cf480f276d886bd64193ee8c33cb8eb372
+      BASE_SHA: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+      PR1522_SHA: 74ca7bc67576b3a4ce33e8129d1de41d62af3b8f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: research
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 2c7994cf480f276d886bd64193ee8c33cb8eb372
+          fetch-depth: 0
+          persist-credentials: false
+          path: narrow
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: narrow/.nvmrc
+          cache: npm
+          cache-dependency-path: narrow/package-lock.json
+      - name: Prepare exact Staging source and pinned fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd narrow
+          test "$(git rev-parse HEAD)" = "$STAGING_SHA"
+          test "$(git rev-list --count "$PARENT_SHA"..HEAD)" = 2
+          git merge-base --is-ancestor "$BASE_SHA" "$PARENT_SHA"
+          git diff --check "$BASE_SHA" HEAD
+          test -z "$(git status --porcelain)"
+          git diff "$PARENT_SHA" HEAD -- src/app | cmp - ../research/research/section-store-narrow.patch
+          git diff --exit-code "$PARENT_SHA" HEAD -- src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts src/app/view/editor-main-view/data-views/trainrunsections.view.ts src/app/view/editor-main-view/data-views/data.view.spec.ts
+          npm clean-install
+          npm install --prefix "$RUNNER_TEMP/browser-tooling" --no-save --package-lock=false karma-firefox-launcher
+          git worktree add --detach "$GITHUB_WORKSPACE/indexed" "$PARENT_SHA"
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/indexed/node_modules"
+          cd "$GITHUB_WORKSPACE/research"
+          ln -s "$GITHUB_WORKSPACE/narrow/node_modules" node_modules
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          python3 research/section-store-resource-fixture.py src/benchmarks/section-store-1421-maintainer.json src/benchmarks/section-store-1421-large.json
+          python3 research/section-store-final.py filter1615
+          python3 research/section-store-narrow-probes.py
+      - name: Native and resource comparisons in mirrored order
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/section1421-narrow-t3"
+          mkdir -p "$results"
+          touch "$results/status.tsv"
+          research="$GITHUB_WORKSPACE/research"
+          export FIREFOX_LAUNCHER="$RUNNER_TEMP/browser-tooling/node_modules/karma-firefox-launcher"
+          export CHROME_BIN="$(command -v google-chrome)"
+          { node --version; google-chrome --version; firefox --version; lscpu; echo "$PARENT_SHA $STAGING_SHA $PR1522_SHA"; } > "$results/environment.txt"
+          run() {
+            local m="$1" phase="$2"; shift 2
+            local rc=0
+            (cd "$GITHUB_WORKSPACE/$m" && "$@") > "$results/$m-$phase.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\n' "$m" "$phase" "$rc" | tee -a "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then tail -40 "$results/$m-$phase.log"; fi
+          }
+          run narrow native npm test -- --watch=false
+          run narrow build npm run build
+          run narrow standalone npm run build:standalone
+          run narrow demo npm run build:standalonedemo
+          run narrow docker docker build --tag netzgrafik-1421-narrow-t3:local .
+          git -C "$GITHUB_WORKSPACE/narrow" diff --exit-code
+          ui=src/app/view/editor-main-view/data-views/section-store-final.research.spec.ts
+          probe=src/app/view/editor-main-view/data-views/section-store-call-frequency.research.spec.ts
+          resource=src/app/view/editor-main-view/data-views/section-store-resource.research.spec.ts
+          for m in indexed narrow; do
+            dir="$GITHUB_WORKSPACE/$m"
+            git -C "$dir" diff --check
+            git -C "$dir" diff -- src/app > "$results/$m.patch"
+            run "$m" format npm run format:check
+            cp "$research/karma.section-store-round2.cjs" "$dir/"
+            cat > "$dir/karma.section-store-firefox.cjs" <<'EOF'
+          const base = require("./karma.conf.cjs");
+          module.exports = function(config) {
+            base(config);
+            config.set({
+              plugins: [...config.plugins, require(process.env.FIREFOX_LAUNCHER)],
+              client: {clearContext: false, jasmine: {random: false}},
+              browserNoActivityTimeout: 120000,
+              browsers: ["FirefoxHeadless"],
+            });
+          };
+          EOF
+            run "$m" chrome-native npm test -- --watch=false --karma-config=karma.section-store-round2.cjs
+            run "$m" firefox-native npm test -- --watch=false --code-coverage=false --browsers=FirefoxHeadless --karma-config=karma.section-store-firefox.cjs
+            run "$m" null npm run lint:null
+            run "$m" lint npm run lint
+            for f in "$ui" "$probe" "$resource" src/benchmarks/section-store-1421-maintainer.json src/benchmarks/section-store-1421-large.json; do
+              mkdir -p "$dir/$(dirname "$f")"
+              cp "$research/$f" "$dir/$f"
+            done
+          done
+          for m in indexed narrow narrow indexed; do
+            dir="$GITHUB_WORKSPACE/$m"
+            pass=1
+            if [ -f "$results/$m-chrome-ui-1.log" ]; then pass=2; fi
+            run "$m" "chrome-ui-$pass" npm test -- --include="$ui" --include="$probe" --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            if [ "$pass" = 1 ]; then
+              run "$m" firefox-ui-1 npm test -- --include="$ui" --include="$probe" --watch=false --code-coverage=false --browsers=FirefoxHeadless --karma-config=karma.section-store-firefox.cjs
+            fi
+            run "$m" "resource-$pass" node "$research/research/section-store-resource-cdp.cjs" "$dir" "$results/$m-resource-$pass"
+            git -C "$dir" diff -- src/app | cmp - "$results/$m.patch"
+          done
+          run narrow commitlint-install npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          run narrow commitlint npx commitlint --from "$BASE_SHA" --to "$STAGING_SHA" --verbose
+          git -C "$GITHUB_WORKSPACE/narrow" restore --source="$STAGING_SHA" -- package.json package-lock.json
+          git -C "$GITHUB_WORKSPACE/narrow" diff --exit-code
+          git -C "$GITHUB_WORKSPACE/narrow" diff "$PARENT_SHA" "$STAGING_SHA" -- src/app > "$results/staging.patch"
+          cmp "$results/staging.patch" "$research/research/section-store-narrow.patch"
+          echo "$STAGING_SHA" > "$results/staging-head.txt"
+          cd "$research"
+          python3 research/section-store-t3-narrow-compare.py "$results" | tee "$results/summary.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: section-store-1421-narrow-t3
+          path: ${{ runner.temp }}/section1421-narrow-t3
+          if-no-files-found: warn
