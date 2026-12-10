@@ -1,0 +1,156 @@
+name: Staging T3 section store 1421
+on:
+  push:
+    branches: [research/section-store-1421]
+    paths:
+      - '.github/workflows/staging-section-store-1421.yml'
+      - 'research/section-store-staging*.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: staging-section-store-1421
+  cancel-in-progress: false
+jobs:
+  t3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      STAGING_SHA: 717f04d1646f7755be99d0755d70428fedcb2d7a
+      PARENT_SHA: 7e15bd0df2b27e307b007ccebcc90b56f2430cd8
+      BASE_SHA: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: research-checkout
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 717f04d1646f7755be99d0755d70428fedcb2d7a
+          fetch-depth: 0
+          persist-credentials: false
+          path: staging
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: staging/.nvmrc
+          cache: npm
+          cache-dependency-path: staging/package-lock.json
+      - name: Pinned source and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd staging
+          test "$(git rev-parse HEAD)" = "$STAGING_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" "$PARENT_SHA"
+          git merge-base --is-ancestor "$PARENT_SHA" "$STAGING_SHA"
+          git diff --check "$BASE_SHA" HEAD
+          test -z "$(git status --porcelain)"
+          npm clean-install
+          git worktree add --detach "$RUNNER_TEMP/indexed" "$PARENT_SHA"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/indexed/node_modules"
+      - name: Upstream-native T3 and mirrored real browser probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/t3-1421"
+          mkdir -p "$results"
+          touch "$results/status.tsv"
+          research="$GITHUB_WORKSPACE/research-checkout"
+          stage="$GITHUB_WORKSPACE/staging"
+          indexed="$RUNNER_TEMP/indexed"
+          { node --version; npm --version; google-chrome --version; firefox --version; lscpu; git -C "$stage" log --format='%H %s' "$BASE_SHA..HEAD"; } > "$results/environment.txt"
+          run() {
+            local mode="$1" phase="$2" dir="$3"; shift 3
+            local rc=0
+            (cd "$dir" && /usr/bin/time -v -o "$results/$mode-$phase.time" "$@") > "$results/$mode-$phase.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\n' "$mode" "$phase" "$rc" | tee -a "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then tail -60 "$results/$mode-$phase.log"; fi
+          }
+          run staging native "$stage" npm test
+          run staging format "$stage" npm run format:check
+          run staging lint "$stage" npm run lint
+          run staging null "$stage" npm run lint:null
+          run staging build "$stage" npm run build
+          run staging standalone "$stage" npm run build:standalone
+          run staging demo "$stage" npm run build:standalonedemo
+          run staging docker "$stage" docker build --tag netzgrafik-1421-t3:local .
+          git -C "$stage" diff --exit-code
+          # Install optional browser tooling outside the checked-out submission source.
+          npm install --prefix "$RUNNER_TEMP/browser-tooling" --no-save --package-lock=false karma-firefox-launcher
+          export FIREFOX_LAUNCHER="$RUNNER_TEMP/browser-tooling/node_modules/karma-firefox-launcher"
+          ln -s "$stage/node_modules" "$research/node_modules"
+          cd "$research"
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          modes=(filter1615 staging)
+          dirs=("$indexed" "$stage")
+          ui=src/app/view/editor-main-view/data-views/section-store-final.research.spec.ts
+          probe=src/app/view/editor-main-view/data-views/section-store-call-frequency.research.spec.ts
+          bench=src/benchmarks/section-store-final.benchmark.spec.ts
+          for i in 0 1; do
+            mode="${modes[$i]}"
+            dir="${dirs[$i]}"
+            gen=filter1615
+            if [ "$mode" = staging ]; then gen=selection; fi
+            python3 research/section-store-selection.py "$gen"
+            if [ "$mode" = staging ]; then
+              python3 research/section-store-staging-proof.py "$stage" | tee "$results/source-proof.txt"
+            else
+              git diff -- src/app | cmp - <(git -C "$indexed" diff "$BASE_SHA" HEAD -- src/app)
+            fi
+            python3 research/section-store-selection-probe.py "$gen"
+            python3 research/section-store-final-ui.py
+            # Generated harnesses are copied only to disposable CI checkouts.
+            # They are never committed to the submission branch.
+            for f in "$ui" "$probe" "$bench" src/benchmarks/section-store-1421-maintainer.json karma.section-store-round2.cjs karma.section-store-round2-benchmark.cjs; do
+              mkdir -p "$dir/$(dirname "$f")"
+              cp "$f" "$dir/$f"
+            done
+            cat > "$dir/karma.section-store-firefox.cjs" <<'EOF'
+          const base = require("./karma.conf.cjs");
+          module.exports = function(config) {
+            base(config);
+            config.set({
+              plugins: [...config.plugins, require(process.env.FIREFOX_LAUNCHER)],
+              client: {clearContext: false, jasmine: {random: false}},
+              browserNoActivityTimeout: 120000,
+              browsers: ["FirefoxHeadless"],
+            });
+          };
+          EOF
+            # Run the full suites without the external research-only specs.
+            run "$mode" chrome-native "$dir" npm test -- --watch=false --karma-config=karma.section-store-round2.cjs --exclude="$ui" --exclude="$probe" --exclude='src/benchmarks/**'
+            run "$mode" firefox-native "$dir" npm test -- --watch=false --code-coverage=false --browsers=FirefoxHeadless --karma-config=karma.section-store-firefox.cjs --exclude="$ui" --exclude="$probe" --exclude='src/benchmarks/**'
+          done
+          for i in 0 1 1 0; do
+            mode="${modes[$i]}"; dir="${dirs[$i]}"
+            pass=1
+            if [ -e "$results/$mode-bench-1.log" ]; then pass=2; fi
+            test "$(git -C "$dir" rev-parse HEAD)" = "$(if [ "$mode" = staging ]; then echo "$STAGING_SHA"; else echo "$PARENT_SHA"; fi)"
+            git -C "$dir" diff --exit-code
+            run "$mode" "bench-$pass" "$dir" npm run benchmark -- --include="$bench" --karma-config=karma.section-store-round2-benchmark.cjs
+            run "$mode" "chrome-ui-$pass" "$dir" npm test -- --include="$ui" --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            run "$mode" "chrome-probe-$pass" "$dir" npm test -- --include="$probe" --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            if [ "$pass" = 1 ]; then
+              run "$mode" firefox-ui-1 "$dir" npm test -- --include="$ui" --watch=false --code-coverage=false --browsers=FirefoxHeadless --karma-config=karma.section-store-firefox.cjs
+              run "$mode" firefox-probe-1 "$dir" npm test -- --include="$probe" --watch=false --code-coverage=false --browsers=FirefoxHeadless --karma-config=karma.section-store-firefox.cjs
+            fi
+            git -C "$dir" diff --exit-code
+          done
+          # Match the upstream conventional-commit check, after source/build/benchmark checks.
+          run staging commitlint-install "$stage" npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          run staging commitlint "$stage" npx commitlint --from "$BASE_SHA" --to "$STAGING_SHA" --verbose
+          git -C "$stage" restore --source="$STAGING_SHA" -- package.json package-lock.json
+          git -C "$stage" diff --exit-code
+          git -C "$stage" diff --numstat "$PARENT_SHA" "$STAGING_SHA" > "$results/staging-loc.tsv"
+          git -C "$stage" diff "$PARENT_SHA" "$STAGING_SHA" > "$results/staging.patch"
+          echo "$STAGING_SHA" > "$results/staging-head.txt"
+          python3 research/section-store-staging-compare.py "$results" | tee "$results/summary.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: section-store-1421-t3
+          path: ${{ runner.temp }}/t3-1421
+          if-no-files-found: warn
