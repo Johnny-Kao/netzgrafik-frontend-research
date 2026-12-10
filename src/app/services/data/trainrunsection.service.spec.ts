@@ -162,6 +162,364 @@ describe("TrainrunSectionService", () => {
     expect(transA_AB2.getId()).toBe(transA_EA2.getId());
   });
 
+  describe("Research #885 transition repair comparison", () => {
+    type RepairMode = "main" | "section" | "historical-896";
+
+    function graph(edges: [string, string][]) {
+      dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+      trainrunSectionService.deleteAllVisibleTrainrunSections();
+      nodeService.deleteAllVisibleNodes();
+      noteService.deleteAllVisibleNotes();
+      const stations = new Map<string, Node>();
+      for (const name of new Set(edges.flat())) {
+        const i = stations.size;
+        stations.set(name, nodeService.addNodeWithPosition(i * 20, i * 10, name));
+      }
+      const sections = edges.map(([from, to]) =>
+        trainrunSectionService.createTrainrunSection(
+          stations.get(from).getId(),
+          stations.get(to).getId(),
+        ),
+      );
+      const trainrun = sections[0].getTrainrun();
+      expect(sections.every((ts) => ts.getTrainrunId() === trainrun.getId())).toBeTrue();
+      return {stations, sections, trainrun};
+    }
+
+    function clearTransitions(node: Node) {
+      [...node.getTransitions()].forEach((t) => node.removeTransitionFromId(t));
+    }
+
+    // Historical #896 repair body, isolated from its surrounding collapsed-node workflow.
+    // This is a research comparator, not a claim that the entire #654 branch was executed.
+    function repair(mode: RepairMode, section: TrainrunSection) {
+      const trainrun = section.getTrainrun();
+      if (mode === "main") {
+        trainrunSectionService.checkMissingTransitionsAfterDeletion(trainrun);
+        return;
+      }
+      const remaining = trainrunSectionService.getAllTrainrunSectionsForTrainrun(trainrun.getId());
+      if (mode === "section") {
+        remaining.forEach((ts) =>
+          nodeService.checkAndFixMissingTransitions(
+            ts.getSourceNodeId(),
+            ts.getTargetNodeId(),
+            ts.getId(),
+            false,
+          ),
+        );
+        return;
+      }
+      const nodesSeen = new Map<number, Node>();
+      remaining.forEach((ts) => {
+        nodesSeen.set(ts.getSourceNode().getId(), ts.getSourceNode());
+        nodesSeen.set(ts.getTargetNode().getId(), ts.getTargetNode());
+      });
+      nodesSeen.forEach((node) => {
+        const freePorts = node.getFreePortsForTrainrun(trainrun.getId());
+        if (freePorts.length !== 2) return;
+        const ts1 = freePorts[0].getTrainrunSection();
+        const ts2 = freePorts[1].getTrainrunSection();
+        if (trainrunService.isStartEqualsEndNode(ts1.getId())) return;
+        nodeService.addTransitionToNodeForTrainrunSections(node.getId(), ts1, ts2);
+      });
+    }
+
+    const modes: RepairMode[] = ["main", "section", "historical-896"];
+    modes.forEach((mode) => {
+      it(mode + " preserves an intact circular route terminal", () => {
+        const {stations, sections, trainrun} = graph([
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "D"],
+          ["D", "A"],
+        ]);
+        const a = stations.get("A");
+        expect(a.getFreePortsForTrainrun(trainrun.getId()).length).toBe(2);
+        repair(mode, sections[0]);
+        expect(a.getTransitions().length).toBe(0);
+        ["B", "C", "D"].forEach((n) => expect(stations.get(n).getTransitions().length).toBe(1));
+      });
+
+      it(mode + " restores the terminal after breaking a circular route (#369)", () => {
+        const {stations, sections, trainrun} = graph([
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "D"],
+          ["D", "E"],
+          ["E", "A"],
+        ]);
+        trainrunSectionService.deleteTrainrunSection(sections[1].getId());
+        const a = stations.get("A");
+        // Recreate the missing transition in the surviving topology, independently of the delete entry point.
+        clearTransitions(a);
+        expect(a.getFreePortsForTrainrun(trainrun.getId()).length).toBe(2);
+        repair(mode, sections[0]);
+        expect(a.getTransition(sections[0].getId())).toBeDefined();
+        expect(a.getTransition(sections[0].getId())).toBe(a.getTransition(sections[4].getId()));
+        expect(stations.get("B").getTransitions().length).toBe(0);
+        expect(stations.get("C").getTransitions().length).toBe(0);
+      });
+
+      it(mode + " repairs an ordinary missing connection", () => {
+        const {stations, sections, trainrun} = graph([
+          ["A", "B"],
+          ["B", "C"],
+        ]);
+        const b = stations.get("B");
+        clearTransitions(b);
+        expect(b.getFreePortsForTrainrun(trainrun.getId()).length).toBe(2);
+        repair(mode, sections[0]);
+        expect(b.getTransition(sections[0].getId())).toBeDefined();
+        expect(b.getTransition(sections[0].getId())).toBe(b.getTransition(sections[1].getId()));
+      });
+
+      [3, 4].forEach((count) => {
+        it(mode + " characterizes " + count + " free ports at a shared station", () => {
+          const edges: [string, string][] = [
+            ["A", "B"],
+            ["A", "C"],
+            ["A", "D"],
+            ["A", "E"],
+          ];
+          const {stations, sections, trainrun} = graph(edges.slice(0, count));
+          const a = stations.get("A");
+          // Structural stress fixture: deliberately remove transitions through the native model.
+          // It does not establish reachability through ordinary UI actions.
+          clearTransitions(a);
+          expect(a.getFreePortsForTrainrun(trainrun.getId()).length).toBe(count);
+          repair(mode, sections[0]);
+          const actual = a.getTransitions().length;
+          const expected =
+            mode === "historical-896"
+              ? 0
+              : mode === "section" && count === 4
+                ? 0
+                : Math.floor(count / 2);
+          console.log("RESEARCH_885", JSON.stringify({mode, count, actual, expected}));
+          expect(actual).toBe(expected);
+        });
+      });
+    });
+
+    it("compares all deletion positions in native route fixtures", () => {
+      const fixtures: {name: string; edges: [string, string][]}[] = [
+        {
+          name: "chain",
+          edges: [
+            ["A", "B"],
+            ["B", "C"],
+            ["C", "D"],
+          ],
+        },
+        {
+          name: "ring",
+          edges: [
+            ["A", "B"],
+            ["B", "C"],
+            ["C", "D"],
+            ["D", "A"],
+          ],
+        },
+        {
+          name: "two-rings",
+          edges: [
+            ["A", "B"],
+            ["B", "C"],
+            ["C", "A"],
+            ["A", "D"],
+            ["D", "E"],
+            ["E", "A"],
+          ],
+        },
+        {
+          name: "star",
+          edges: [
+            ["A", "B"],
+            ["A", "C"],
+            ["A", "D"],
+            ["A", "E"],
+            ["A", "F"],
+          ],
+        },
+        {
+          name: "disconnected",
+          edges: [
+            ["A", "B"],
+            ["B", "C"],
+            ["D", "E"],
+            ["E", "F"],
+          ],
+        },
+        {
+          name: "ring-and-chain",
+          edges: [
+            ["A", "B"],
+            ["B", "C"],
+            ["C", "A"],
+            ["D", "E"],
+            ["E", "F"],
+          ],
+        },
+      ];
+      const original =
+        trainrunSectionService.checkMissingTransitionsAfterDeletion.bind(trainrunSectionService);
+      const repairSpy = spyOn(trainrunSectionService, "checkMissingTransitionsAfterDeletion");
+      const summaries: {
+        fixture: string;
+        removed: number;
+        maxFree: number;
+        sectionEqual: boolean;
+        historicalEqual: boolean;
+      }[] = [];
+      fixtures.forEach(({name, edges}) => {
+        edges.forEach((_, removed) => {
+          const results = modes.map((mode) => {
+            repairSpy.and.callThrough();
+            const {stations, sections, trainrun} = graph(edges);
+            let maxFree = 0;
+            let immediate = 0;
+            repairSpy.and.callFake((tr) => {
+              const remaining = trainrunSectionService.getAllTrainrunSectionsForTrainrun(
+                tr.getId(),
+              );
+              const nodes = new Set(
+                remaining.flatMap((ts) => [ts.getSourceNode(), ts.getTargetNode()]),
+              );
+              nodes.forEach((node) => {
+                maxFree = Math.max(maxFree, node.getFreePortsForTrainrun(tr.getId()).length);
+              });
+              if (mode === "main") original(tr);
+              else if (remaining.length > 0) repair(mode, remaining[0]);
+              immediate = [...nodes].reduce((sum, node) => sum + node.getTransitions().length, 0);
+            });
+            trainrunSectionService.deleteTrainrunSection(sections[removed].getId());
+            repairSpy.and.callThrough();
+            const sectionIndex = new Map(sections.map((s, i) => [s.getId(), i]));
+            const transitions = [...stations].map(([label, node]) => ({
+              label,
+              pairs: node
+                .getTransitions()
+                .map((t) => {
+                  const pair = [t.getPortId1(), t.getPortId2()]
+                    .map((id) => sectionIndex.get(node.getPort(id).getTrainrunSectionId()))
+                    .sort((a, b) => a - b);
+                  expect(pair.every((i) => i !== undefined && i !== removed)).toBeTrue();
+                  return pair.join("-");
+                })
+                .sort(),
+            }));
+            expect(
+              trainrunSectionService.getAllTrainrunSectionsForTrainrun(trainrun.getId()).length,
+            ).toBe(edges.length - 1);
+            return {mode, maxFree, immediate, transitions: JSON.stringify(transitions)};
+          });
+          console.log(
+            "RESEARCH_885_NATIVE_SNAPSHOT",
+            JSON.stringify({fixture: name, removed, transitions: results[0].transitions}),
+          );
+          const sectionEqual = results[0].transitions === results[1].transitions;
+          const historicalEqual = results[0].transitions === results[2].transitions;
+          summaries.push({
+            fixture: name,
+            removed,
+            maxFree: results[0].maxFree,
+            sectionEqual,
+            historicalEqual,
+          });
+          if (name === "chain" || name === "ring") {
+            expect(sectionEqual).toBeTrue();
+            expect(historicalEqual).toBeTrue();
+          }
+          if (
+            !sectionEqual ||
+            !historicalEqual ||
+            results.some((r) => r.immediate !== results[0].immediate)
+          )
+            console.log("RESEARCH_885_DELETE_DIFF", JSON.stringify({name, removed, results}));
+        });
+      });
+      console.log("RESEARCH_885_DELETE_MATRIX", JSON.stringify(summaries));
+      expect(summaries.length).toBe(27);
+    });
+
+    it("compares historical merge workflows including disconnected sections (#767)", () => {
+      const original =
+        trainrunSectionService.checkMissingTransitionsAfterDeletion.bind(trainrunSectionService);
+      const repairSpy = spyOn(trainrunSectionService, "checkMissingTransitionsAfterDeletion");
+      for (const scenario of [1, 2, 3]) {
+        const results = modes.map((mode) => {
+          repairSpy.and.callThrough();
+          dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+          if (scenario === 1) {
+            const n = nodeService.getNodeFromId(1);
+            trainrunService.splitTrainrunIntoTwoParts(n.getTransition(0));
+          } else {
+            trainrunSectionService.deleteTrainrunSection(4);
+            if (scenario === 3) {
+              const ts7 = trainrunSectionService.getTrainrunSectionFromId(7);
+              // Match the existing upstream merge-with-hole regression workflow.
+              trainrunService.setTrainrunAsSelected(ts7.getId());
+              trainrunSectionService.createTrainrunSection(0, 1);
+              trainrunSectionService.createTrainrunSection(1, 3);
+              trainrunService.unselectAllTrainruns();
+            }
+          }
+          let calls = 0;
+          repairSpy.and.callFake((tr) => {
+            calls++;
+            const remaining = trainrunSectionService.getAllTrainrunSectionsForTrainrun(tr.getId());
+            if (mode === "main") original(tr);
+            else if (remaining.length) repair(mode, remaining[0]);
+          });
+          const node = nodeService.getNodeFromId(scenario === 1 ? 1 : 2);
+          const [first, second] = scenario === 1 ? [0, 1] : scenario === 2 ? [7, 5] : [5, 7];
+          trainrunService.combineTwoTrainruns(
+            node,
+            node.getPortOfTrainrunSection(first),
+            node.getPortOfTrainrunSection(second),
+          );
+          repairSpy.and.callThrough();
+          expect(calls).toBeGreaterThan(0);
+          const sections = trainrunSectionService.getTrainrunSections();
+          const sectionIndex = new Map(sections.map((s, i) => [s.getId(), i]));
+          const trainrunIndex = new Map<number, number>();
+          sections.forEach((s, i) => {
+            if (!trainrunIndex.has(s.getTrainrunId())) trainrunIndex.set(s.getTrainrunId(), i);
+          });
+          const groups = sections.map((s) => trainrunIndex.get(s.getTrainrunId()));
+          const pairs = nodeService.getNodes().map((n) => ({
+            node: n.getId(),
+            transitions: n
+              .getTransitions()
+              .map((t) => {
+                const pair = [t.getPortId1(), t.getPortId2()]
+                  .map((id) => sectionIndex.get(n.getPort(id).getTrainrunSectionId()))
+                  .sort((a, b) => a - b);
+                return [
+                  pair.join("-"),
+                  trainrunIndex.get(t.getTrainrun().getId()),
+                  t.getIsNonStopTransit(),
+                ].join(":");
+              })
+              .sort(),
+          }));
+          return JSON.stringify({groups, pairs});
+        });
+        console.log(
+          "RESEARCH_885_MERGE",
+          JSON.stringify({
+            scenario,
+            sectionEqual: results[0] === results[1],
+            historicalEqual: results[0] === results[2],
+          }),
+        );
+        expect(results[1]).toBe(results[0]);
+        expect(results[2]).toBe(results[0]);
+      }
+    });
+  });
+
   describe("setTimeStructureToTrainrunSections", () => {
     const testCases = [
       {

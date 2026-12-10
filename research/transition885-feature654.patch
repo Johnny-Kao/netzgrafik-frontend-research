@@ -1,0 +1,117 @@
+diff --git a/src/app/services/data/trainrunsection.service.spec.ts b/src/app/services/data/trainrunsection.service.spec.ts
+index bf90ee5..1f83b73 100644
+--- a/src/app/services/data/trainrunsection.service.spec.ts
++++ b/src/app/services/data/trainrunsection.service.spec.ts
+@@ -152,6 +152,112 @@ describe("TrainrunSectionService", () => {
+     expect(transA_AB2.getId()).toBe(transA_EA2.getId());
+   });
+ 
++  it("Research #885 exact feature branch native deletion snapshots", () => {
++    const fixtures: {name: string; edges: [string, string][]}[] = [
++      {
++        name: "chain",
++        edges: [
++          ["A", "B"],
++          ["B", "C"],
++          ["C", "D"],
++        ],
++      },
++      {
++        name: "ring",
++        edges: [
++          ["A", "B"],
++          ["B", "C"],
++          ["C", "D"],
++          ["D", "A"],
++        ],
++      },
++      {
++        name: "two-rings",
++        edges: [
++          ["A", "B"],
++          ["B", "C"],
++          ["C", "A"],
++          ["A", "D"],
++          ["D", "E"],
++          ["E", "A"],
++        ],
++      },
++      {
++        name: "star",
++        edges: [
++          ["A", "B"],
++          ["A", "C"],
++          ["A", "D"],
++          ["A", "E"],
++          ["A", "F"],
++        ],
++      },
++      {
++        name: "disconnected",
++        edges: [
++          ["A", "B"],
++          ["B", "C"],
++          ["D", "E"],
++          ["E", "F"],
++        ],
++      },
++      {
++        name: "ring-and-chain",
++        edges: [
++          ["A", "B"],
++          ["B", "C"],
++          ["C", "A"],
++          ["D", "E"],
++          ["E", "F"],
++        ],
++      },
++    ];
++    fixtures.forEach(({name, edges}) => {
++      edges.forEach((_, removed) => {
++        dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
++        trainrunSectionService.deleteAllVisibleTrainrunSections();
++        nodeService.deleteAllVisibleNodes();
++        noteService.deleteAllVisibleNotes();
++        const stations = new Map<string, Node>();
++        for (const label of new Set(edges.flat())) {
++          const i = stations.size;
++          stations.set(label, nodeService.addNodeWithPosition(i * 20, i * 10, label));
++        }
++        const sections = edges.map(([from, to]) =>
++          trainrunSectionService.createTrainrunSection(
++            stations.get(from).getId(),
++            stations.get(to).getId(),
++          ),
++        );
++        const trainrun = sections[0].getTrainrun();
++        expect(sections.every((ts) => ts.getTrainrunId() === trainrun.getId())).toBeTrue();
++        // Use #654's actual editor deletion entry point, which enables the global repair.
++        trainrunSectionService.deleteTrainrunSection(sections[removed].getId(), true, true);
++        const sectionIndex = new Map(sections.map((s, i) => [s.getId(), i]));
++        const transitions = [...stations].map(([label, node]) => ({
++          label,
++          pairs: node
++            .getTransitions()
++            .map((t) => {
++              const pair = [t.getPortId1(), t.getPortId2()]
++                .map((id) => sectionIndex.get(node.getPort(id).getTrainrunSectionId()))
++                .sort((a, b) => a - b);
++              expect(pair.every((i) => i !== undefined && i !== removed)).toBeTrue();
++              return pair.join("-");
++            })
++            .sort(),
++        }));
++        expect(
++          trainrunSectionService.getAllTrainrunSectionsForTrainrun(trainrun.getId()).length,
++        ).toBe(edges.length - 1);
++        console.log(
++          "RESEARCH_885_NATIVE_SNAPSHOT",
++          JSON.stringify({fixture: name, removed, transitions: JSON.stringify(transitions)}),
++        );
++      });
++    });
++  });
++
+   describe("setTimeStructureToTrainrunSections", () => {
+     const testCases = [
+       {
