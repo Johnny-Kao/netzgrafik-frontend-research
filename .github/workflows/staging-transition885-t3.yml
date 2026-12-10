@@ -1,0 +1,99 @@
+name: Transition repair 885 staging T3
+on:
+  push:
+    branches: [research/transition885-staging-t3]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+  STAGE: dff2b5483cbba7d87288fd7c2d3dffd6cdbdb452
+  RESEARCH: f1a34c7ce9c73672fef6425d3732359a9370f707
+  FEATURE: 279a681f73bd6cebb57f9c867f087d1cf3fbc608
+jobs:
+  t3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check exact staged production and install
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-tags --single-branch --branch staging/transition-repair-885 https://github.com/Johnny-Kao/netzgrafik-editor-frontend.git "$RUNNER_TEMP/stage885"
+          cd "$RUNNER_TEMP/stage885"
+          test "$(git rev-parse HEAD)" = "$STAGE"
+          test "$(git merge-base "$BASE" HEAD)" = "$BASE"
+          test "$(git rev-list --count "$BASE"..HEAD)" = 2
+          test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf 'src/app/services/data/node.service.ts\nsrc/app/services/data/trainrunsection.service.spec.ts\nsrc/app/services/data/trainrunsection.service.ts')"
+          test "$(git hash-object src/app/services/data/node.service.ts)" = 60ec723d0135494fafd358b5263a49afd2142b7b
+          test "$(git hash-object src/app/services/data/trainrunsection.service.ts)" = 05067ce411fbda037c3455a331f93da13620adf5
+          git log -2 --format=fuller
+          git diff --check "$BASE"..HEAD
+          npm clean-install
+      - name: Full native CI and exact baseline comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/transition885-t3"
+          mkdir -p "$results"
+          cd "$RUNNER_TEMP/stage885"
+          nodefile=src/app/services/data/node.service.ts
+          section=src/app/services/data/trainrunsection.service.ts
+          spec=src/app/services/data/trainrunsection.service.spec.ts
+          trainspec=src/app/services/data/trainrun.service.spec.ts
+          failures=0
+          runcheck() {
+            local name="$1"; shift
+            local rc=0
+            echo "::group::$name"
+            "$@" > "$results/$name.log" 2>&1 || rc=$?
+            tail -n 20 "$results/$name.log"
+            printf '%s\t%s\n' "$name" "$rc" >> "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then failures=$((failures+1)); fi
+            echo "::endgroup::"
+          }
+          restore_candidate() { git restore --source="$STAGE" --worktree "$nodefile" "$section" "$spec"; }
+          trap restore_candidate EXIT
+          runcheck native npm test
+          runcheck format npm run format:check
+          runcheck lint npm run lint
+          runcheck null npm run lint:null
+          runcheck build npm run build
+          runcheck build-standalone npm run build:standalone
+          runcheck build-standalonedemo npm run build:standalonedemo
+          runcheck docker docker build --tag transition885-t3:local .
+          git restore --source="$BASE" --worktree "$nodefile" "$section"
+          # Behavior-preserving refactor: the new regression cases must pass both versions.
+          runcheck baseline-regressions npm test -- --include="$spec" --include="$trainspec" --code-coverage=false
+          restore_candidate
+          runcheck candidate-regressions npm test -- --include="$spec" --include="$trainspec" --code-coverage=false
+          cp "$GITHUB_WORKSPACE/$spec" "$spec"
+          for variant in baseline-1 candidate-1 candidate-2 baseline-2; do
+            if [[ "$variant" == baseline-* ]]; then
+              git restore --source="$BASE" --worktree "$nodefile" "$section"
+            else
+              git restore --source="$STAGE" --worktree "$nodefile" "$section"
+            fi
+            git hash-object "$nodefile" "$section" > "$results/$variant.blobs"
+            runcheck "$variant" npm test -- --include="$spec" --include="$trainspec" --code-coverage=false
+          done
+          restore_candidate
+          runcheck compare python3 "$GITHUB_WORKSPACE/research/transition885-t3-compare.py" "$results"
+          runcheck commitlint-install npm install --no-save --package-lock=false @commitlint/config-conventional @commitlint/cli
+          runcheck commitlint npx --no-install commitlint --from "$BASE" --to "$STAGE" --verbose
+          runcheck clean git diff --exit-code "$STAGE" --
+          cat "$results/status.tsv"
+          if [ "$failures" -ne 0 ]; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: transition885-staging-t3
+          path: ${{ runner.temp }}/transition885-t3/
