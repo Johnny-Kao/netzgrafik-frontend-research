@@ -1,0 +1,76 @@
+name: Research 1421 single section store
+on:
+  push:
+    branches: [research/section-store-1421]
+    paths:
+      - 'research/section-store-1421-*.py'
+      - 'src/benchmarks/section-store-1421.benchmark.spec.ts'
+      - '.github/workflows/research-section-store-1421.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-section-store-1421
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Pin source and maintainer fixture
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 34ce5f7d8ae02e5f0714b7180fb9379622d572e9 HEAD
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          npm clean-install
+      - name: Native and mirrored benchmark comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/section1421"
+          mkdir -p "$results"
+          touch "$results/status.tsv"
+          node --version > "$results/environment.txt"
+          google-chrome --version >> "$results/environment.txt"
+          uname -a >> "$results/environment.txt"
+          lscpu >> "$results/environment.txt"
+          git rev-parse HEAD >> "$results/environment.txt"
+          modes=(baseline indexed-noop array binary-section binary-trainrun group-map section-map)
+          run() {
+            local mode="$1" phase="$2"; shift 2
+            local rc=0
+            /usr/bin/time -v -o "$results/$mode-$phase.time" "$@" > "$results/$mode-$phase.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\n' "$mode" "$phase" "$rc" | tee -a "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then tail -30 "$results/$mode-$phase.log"; fi
+          }
+          for mode in "${modes[@]}"; do
+            python3 research/section-store-1421-variant.py "$mode"
+            git diff -- src/app/services/data/trainrunsection.service.ts > "$results/$mode.patch"
+            git hash-object src/app/services/data/trainrunsection.service.ts > "$results/$mode.blob"
+            run "$mode" native npm test -- --watch=false --code-coverage=false
+            run "$mode" bench-1 npm run benchmark -- --include=src/benchmarks/section-store-1421.benchmark.spec.ts
+          done
+          for ((i=${#modes[@]}-1;i>=0;i--)); do
+            mode="${modes[$i]}"
+            python3 research/section-store-1421-variant.py "$mode"
+            test "$(git hash-object src/app/services/data/trainrunsection.service.ts)" = "$(cat "$results/$mode.blob")"
+            run "$mode" bench-2 npm run benchmark -- --include=src/benchmarks/section-store-1421.benchmark.spec.ts
+          done
+          python3 research/section-store-1421-variant.py baseline
+          git diff --exit-code -- src/app/services/data/trainrunsection.service.ts
+          python3 research/section-store-1421-compare.py "$results" | tee "$results/summary.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: section-store-1421-comparison
+          path: ${{ runner.temp }}/section1421
+          if-no-files-found: warn
