@@ -1,0 +1,28 @@
+baseline
+NATIVE_SNAPSHOT: 27 records, 0 differences
+MERGE: 3 records, 0 differences
+SEQUENCE: 96 records, 0 differences
+STRESS: 12 records, 0 differences
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 53 of 53 SUCCESS (0.208 secs / 0.184 secs)
+candidate
+NATIVE_SNAPSHOT: 27 records, 0 differences
+MERGE: 3 records, 0 differences
+SEQUENCE: 96 records, 0 differences
+STRESS: 12 records, 3 differences
+{"baseline": {"actual": 0, "count": 4, "mode": "section"}, "candidate": {"actual": 2, "count": 4, "mode": "section"}, "key": ["section", 4]}
+{"baseline": {"actual": 0, "count": 6, "mode": "section"}, "candidate": {"actual": 3, "count": 6, "mode": "section"}, "key": ["section", 6]}
+{"baseline": {"actual": 0, "count": 5, "mode": "section"}, "candidate": {"actual": 2, "count": 5, "mode": "section"}, "key": ["section", 5]}
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 53 of 53 SUCCESS (0.214 secs / 0.193 secs)
+conservative
+NATIVE_SNAPSHOT: 27 records, 0 differences
+MERGE: 3 records, 0 differences
+SEQUENCE: 96 records, 0 differences
+STRESS: 12 records, 0 differences
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 53 of 53 SUCCESS (0.208 secs / 0.183 secs)
+final
+NATIVE_SNAPSHOT: 27 records, 0 differences
+MERGE: 3 records, 0 differences
+SEQUENCE: 96 records, 0 differences
+STRESS: 12 records, 0 differences
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 53 of 53 SUCCESS (0.2 secs / 0.177 secs)
+FULL Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 693 of 693 SUCCESS (1.074 secs / 0.99 secs)

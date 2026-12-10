@@ -274,13 +274,15 @@ describe("TrainrunSectionService", () => {
         expect(b.getTransition(sections[0].getId())).toBe(b.getTransition(sections[1].getId()));
       });
 
-      [3, 4].forEach((count) => {
+      [3, 4, 5, 6].forEach((count) => {
         it(mode + " characterizes " + count + " free ports at a shared station", () => {
           const edges: [string, string][] = [
             ["A", "B"],
             ["A", "C"],
             ["A", "D"],
             ["A", "E"],
+            ["A", "F"],
+            ["A", "G"],
           ];
           const {stations, sections, trainrun} = graph(edges.slice(0, count));
           const a = stations.get("A");
@@ -290,14 +292,11 @@ describe("TrainrunSectionService", () => {
           expect(a.getFreePortsForTrainrun(trainrun.getId()).length).toBe(count);
           repair(mode, sections[0]);
           const actual = a.getTransitions().length;
-          const expected =
-            mode === "historical-896"
-              ? 0
-              : mode === "section" && count === 4
-                ? 0
-                : Math.floor(count / 2);
-          console.log("RESEARCH_885", JSON.stringify({mode, count, actual, expected}));
-          expect(actual).toBe(expected);
+          // Record rather than assert a domain policy for deliberately disconnected ports.
+          // The two exact production revisions are compared outside the test.
+          console.log("RESEARCH_885_STRESS", JSON.stringify({mode, count, actual}));
+          expect(actual).toBeLessThanOrEqual(Math.floor(count / 2));
+          if (mode === "historical-896") expect(actual).toBe(0);
         });
       });
     });
@@ -435,8 +434,9 @@ describe("TrainrunSectionService", () => {
             !sectionEqual ||
             !historicalEqual ||
             results.some((r) => r.immediate !== results[0].immediate)
-          )
+          ) {
             console.log("RESEARCH_885_DELETE_DIFF", JSON.stringify({name, removed, results}));
+          }
         });
       });
       console.log("RESEARCH_885_DELETE_MATRIX", JSON.stringify(summaries));
@@ -512,11 +512,108 @@ describe("TrainrunSectionService", () => {
             scenario,
             sectionEqual: results[0] === results[1],
             historicalEqual: results[0] === results[2],
+            snapshot: results[0],
           }),
         );
         expect(results[1]).toBe(results[0]);
         expect(results[2]).toBe(results[0]);
       }
+    });
+
+    it("records repeated native deletions and transition metadata", () => {
+      const fixtures: [string, string][][] = [
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "A"],
+          ["A", "D"],
+          ["D", "E"],
+          ["E", "A"],
+          ["A", "F"],
+          ["F", "G"],
+          ["G", "A"],
+        ],
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "D"],
+          ["D", "A"],
+          ["B", "E"],
+          ["E", "F"],
+          ["F", "B"],
+          ["C", "G"],
+          ["G", "H"],
+        ],
+        [
+          ["A", "B"],
+          ["A", "C"],
+          ["A", "D"],
+          ["A", "E"],
+          ["A", "F"],
+          ["A", "G"],
+        ],
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "A"],
+          ["D", "E"],
+          ["E", "F"],
+          ["F", "D"],
+          ["G", "H"],
+          ["H", "I"],
+        ],
+      ];
+      fixtures.forEach((edges, fixture) => {
+        for (const order of ["forward", "reverse", "alternating"]) {
+          const {stations, sections, trainrun} = graph(edges);
+          const remaining = sections.map((_, i) => i);
+          const sectionIndex = new Map(sections.map((s, i) => [s.getId(), i]));
+          let step = 0;
+          while (remaining.length > 0) {
+            const index =
+              order === "forward" || (order === "alternating" && step % 2 === 0)
+                ? 0
+                : remaining.length - 1;
+            const removed = remaining.splice(index, 1)[0];
+            trainrunSectionService.deleteTrainrunSection(sections[removed].getId());
+            const pairs = [...stations].map(([label, node]) => ({
+              label,
+              transitions: node
+                .getTransitions()
+                .map((t) => {
+                  const pair = [t.getPortId1(), t.getPortId2()]
+                    .map((id) => sectionIndex.get(node.getPort(id).getTrainrunSectionId()))
+                    .sort((a, b) => a - b);
+                  expect(pair.every((i) => remaining.includes(i))).toBeTrue();
+                  return [pair.join("-"), t.getIsNonStopTransit()].join(":");
+                })
+                .sort(),
+            }));
+            const actual = trainrunSectionService.getAllTrainrunSectionsForTrainrun(
+              trainrun.getId(),
+            );
+            expect(actual.length).toBe(remaining.length);
+            console.log(
+              "RESEARCH_885_SEQUENCE",
+              JSON.stringify({
+                fixture,
+                order,
+                step,
+                removed,
+                pairs,
+                times: actual.map((s) => [
+                  sectionIndex.get(s.getId()),
+                  s.getSourceDepartureConsecutiveTime(),
+                  s.getSourceArrivalConsecutiveTime(),
+                  s.getTargetDepartureConsecutiveTime(),
+                  s.getTargetArrivalConsecutiveTime(),
+                ]),
+              }),
+            );
+            step++;
+          }
+        }
+      });
     });
   });
 

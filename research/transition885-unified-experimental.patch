@@ -1,0 +1,75 @@
+diff --git a/src/app/services/data/node.service.ts b/src/app/services/data/node.service.ts
+index 4f4c4c3..b98e247 100644
+--- a/src/app/services/data/node.service.ts
++++ b/src/app/services/data/node.service.ts
+@@ -1083,15 +1083,8 @@ export class NodeService implements OnDestroy {
+     if (trainrun === undefined) {
+       return;
+     }
+-    // source node
+-    if (this.isConditionToAddTransitionFullfilled(sourceNode, trainrunSection)) {
+-      this.addTransition(sourceNode, trainrun);
+-    }
+-
+-    // target node
+-    if (this.isConditionToAddTransitionFullfilled(targetNode, trainrunSection)) {
+-      this.addTransition(targetNode, trainrun);
+-    }
++    this.addTransition(sourceNode, trainrun);
++    this.addTransition(targetNode, trainrun);
+     if (enforceUpdate) {
+       this.transitionsUpdated();
+     }
+diff --git a/src/app/services/data/trainrunsection.service.ts b/src/app/services/data/trainrunsection.service.ts
+index 02e80e1..ab1590c 100644
+--- a/src/app/services/data/trainrunsection.service.ts
++++ b/src/app/services/data/trainrunsection.service.ts
+@@ -1271,41 +1271,13 @@ export class TrainrunSectionService implements OnDestroy {
+   }
+ 
+   checkMissingTransitionsAfterDeletion(trainrun: Trainrun) {
+-    const trainrunSections = this.getAllTrainrunSectionsForTrainrun(trainrun.getId());
+-    trainrunSections.forEach((ts) => {
+-      const sourceNode = ts.getSourceNode();
+-      const targetNode = ts.getTargetNode();
+-
+-      const srcPortsWithoutTransitions = sourceNode
+-        .getPorts()
+-        .filter(
+-          (port) =>
+-            port.getTrainrunSection().getTrainrunId() === trainrun.getId() &&
+-            sourceNode.getTransitionFromPortId(port.getId()) === undefined,
+-        );
+-      const trgPortsWithoutTransitions = targetNode
+-        .getPorts()
+-        .filter(
+-          (port) =>
+-            port.getTrainrunSection().getTrainrunId() === trainrun.getId() &&
+-            targetNode.getTransitionFromPortId(port.getId()) === undefined,
+-        );
+-
+-      if (srcPortsWithoutTransitions.length > 1) {
+-        this.nodeService.addTransitionToNodes(
+-          sourceNode.getId(),
+-          targetNode.getId(),
+-          srcPortsWithoutTransitions[0].getTrainrunSection(),
+-        );
+-      }
+-
+-      if (trgPortsWithoutTransitions.length > 1) {
+-        this.nodeService.addTransitionToNodes(
+-          sourceNode.getId(),
+-          targetNode.getId(),
+-          trgPortsWithoutTransitions[0].getTrainrunSection(),
+-        );
+-      }
++    this.getAllTrainrunSectionsForTrainrun(trainrun.getId()).forEach((ts) => {
++      this.nodeService.checkAndFixMissingTransitions(
++        ts.getSourceNodeId(),
++        ts.getTargetNodeId(),
++        ts.getId(),
++        false,
++      );
+     });
+   }
+ 
