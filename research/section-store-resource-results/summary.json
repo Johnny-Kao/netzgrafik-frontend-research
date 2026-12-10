@@ -1,0 +1,342 @@
+{
+  "408/load": {
+    "indexed": {
+      "samples": 40,
+      "p50_ms": 62.45000001788139,
+      "p95_ms": 69.00999999940396,
+      "p99_ms": 74.01900000989437,
+      "cpu_ms_per_op": 68.286475,
+      "script_cpu_ms_per_op": 40.8848,
+      "retained_mib": 27.916122436523438,
+      "peak_sample_mib": 139.69717121124268,
+      "minor_gc": 71,
+      "major_gc": 7,
+      "edges": [
+        408,
+        408
+      ]
+    },
+    "staging": {
+      "samples": 40,
+      "p50_ms": 59.599999994039536,
+      "p95_ms": 68.08000000119209,
+      "p99_ms": 84.97200001657008,
+      "cpu_ms_per_op": 66.776475,
+      "script_cpu_ms_per_op": 39.23105,
+      "retained_mib": 28.018529891967773,
+      "peak_sample_mib": 115.80759334564209,
+      "minor_gc": 73,
+      "major_gc": 7,
+      "edges": [
+        408,
+        408
+      ]
+    }
+  },
+  "408/unselected-redraw": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 7.0,
+      "p95_ms": 10.925000032782545,
+      "p99_ms": 13.212000047564496,
+      "cpu_ms_per_op": 7.488344999999999,
+      "script_cpu_ms_per_op": 7.191490000000001,
+      "retained_mib": 28.460506439208984,
+      "peak_sample_mib": 79.58417224884033,
+      "minor_gc": 161,
+      "major_gc": 2,
+      "edges": [
+        408,
+        408
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 6.200000017881393,
+      "p95_ms": 10.00999999940395,
+      "p99_ms": 11.206999987959856,
+      "cpu_ms_per_op": 7.105529999999999,
+      "script_cpu_ms_per_op": 6.81375,
+      "retained_mib": 28.559364318847656,
+      "peak_sample_mib": 86.92729759216309,
+      "minor_gc": 174,
+      "major_gc": 2,
+      "edges": [
+        408,
+        408
+      ]
+    }
+  },
+  "408/selected-redraw": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 14.400000035762787,
+      "p95_ms": 17.36000001132486,
+      "p99_ms": 34.725000023841744,
+      "cpu_ms_per_op": 16.617964999999998,
+      "script_cpu_ms_per_op": 5.1574,
+      "retained_mib": 28.65578842163086,
+      "peak_sample_mib": 107.26879405975342,
+      "minor_gc": 153,
+      "major_gc": 2,
+      "edges": [
+        408,
+        408
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 14.199999988079071,
+      "p95_ms": 17.62500002384185,
+      "p99_ms": 20.947000035643534,
+      "cpu_ms_per_op": 16.63971,
+      "script_cpu_ms_per_op": 5.069024999999999,
+      "retained_mib": 28.690378189086914,
+      "peak_sample_mib": 115.39641761779785,
+      "minor_gc": 152,
+      "major_gc": 3,
+      "edges": [
+        408,
+        408
+      ]
+    }
+  },
+  "408/selected-symmetric": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 14.899999976158142,
+      "p95_ms": 16.94500003457068,
+      "p99_ms": 22.302000011801717,
+      "cpu_ms_per_op": 17.188230000000004,
+      "script_cpu_ms_per_op": 5.692619999999997,
+      "retained_mib": 28.737516403198242,
+      "peak_sample_mib": 106.62642574310303,
+      "minor_gc": 170,
+      "major_gc": 4,
+      "edges": [
+        408,
+        408
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 14.099999994039536,
+      "p95_ms": 16.110000020265577,
+      "p99_ms": 20.302000011801717,
+      "cpu_ms_per_op": 16.535389999999992,
+      "script_cpu_ms_per_op": 4.9619100000000005,
+      "retained_mib": 28.782560348510742,
+      "peak_sample_mib": 110.81577682495117,
+      "minor_gc": 152,
+      "major_gc": 3,
+      "edges": [
+        408,
+        408
+      ]
+    }
+  },
+  "408/pan": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 3.75,
+      "p95_ms": 6.804999956488608,
+      "p99_ms": 7.702999988198278,
+      "cpu_ms_per_op": 4.619745000000002,
+      "script_cpu_ms_per_op": 3.6178650000000023,
+      "retained_mib": 22.301673889160156,
+      "peak_sample_mib": 50.64116382598877,
+      "minor_gc": 88,
+      "major_gc": 2,
+      "edges": [
+        8,
+        8
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 2.199999988079071,
+      "p95_ms": 5.899999979138374,
+      "p99_ms": 7.302000011801717,
+      "cpu_ms_per_op": 3.3844850000000015,
+      "script_cpu_ms_per_op": 2.5861699999999983,
+      "retained_mib": 22.31795310974121,
+      "peak_sample_mib": 57.99634552001953,
+      "minor_gc": 87,
+      "major_gc": 3,
+      "edges": [
+        8,
+        8
+      ]
+    }
+  },
+  "1632/load": {
+    "indexed": {
+      "samples": 40,
+      "p50_ms": 299.34999999403954,
+      "p95_ms": 853.1649999976157,
+      "p99_ms": 908.7569999814033,
+      "cpu_ms_per_op": 422.737475,
+      "script_cpu_ms_per_op": 267.00744999999995,
+      "retained_mib": 55.30459403991699,
+      "peak_sample_mib": 320.95979404449463,
+      "minor_gc": 266,
+      "major_gc": 23,
+      "edges": [
+        1632,
+        1632
+      ]
+    },
+    "staging": {
+      "samples": 40,
+      "p50_ms": 262.65000000596046,
+      "p95_ms": 283.26000001132485,
+      "p99_ms": 312.13,
+      "cpu_ms_per_op": 290.549225,
+      "script_cpu_ms_per_op": 173.34257500000004,
+      "retained_mib": 55.22310829162598,
+      "peak_sample_mib": 190.83414268493652,
+      "minor_gc": 207,
+      "major_gc": 18,
+      "edges": [
+        1632,
+        1632
+      ]
+    }
+  },
+  "1632/unselected-redraw": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 17.75,
+      "p95_ms": 22.955000033974628,
+      "p99_ms": 33.58999999999992,
+      "cpu_ms_per_op": 23.049929999999986,
+      "script_cpu_ms_per_op": 22.92023,
+      "retained_mib": 56.366024017333984,
+      "peak_sample_mib": 272.99502658843994,
+      "minor_gc": 432,
+      "major_gc": 2,
+      "edges": [
+        1632,
+        1632
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 17.19999998807907,
+      "p95_ms": 18.204999989271162,
+      "p99_ms": 26.247999988198238,
+      "cpu_ms_per_op": 21.74008,
+      "script_cpu_ms_per_op": 21.59804,
+      "retained_mib": 56.28766632080078,
+      "peak_sample_mib": 279.2670650482178,
+      "minor_gc": 433,
+      "major_gc": 2,
+      "edges": [
+        1632,
+        1632
+      ]
+    }
+  },
+  "1632/selected-redraw": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 61.5,
+      "p95_ms": 68.82500001192092,
+      "p99_ms": 77.00399997591963,
+      "cpu_ms_per_op": 73.38703000000001,
+      "script_cpu_ms_per_op": 23.291949999999996,
+      "retained_mib": 56.399085998535156,
+      "peak_sample_mib": 247.2474603652954,
+      "minor_gc": 464,
+      "major_gc": 4,
+      "edges": [
+        1632,
+        1632
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 60.299999952316284,
+      "p95_ms": 61.30500001311302,
+      "p99_ms": 70.81900001168249,
+      "cpu_ms_per_op": 73.24833999999998,
+      "script_cpu_ms_per_op": 22.436480000000003,
+      "retained_mib": 56.40158271789551,
+      "peak_sample_mib": 231.5157766342163,
+      "minor_gc": 433,
+      "major_gc": 4,
+      "edges": [
+        1632,
+        1632
+      ]
+    }
+  },
+  "1632/selected-symmetric": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 64.30000001192093,
+      "p95_ms": 77.6100000232458,
+      "p99_ms": 99.10100002348423,
+      "cpu_ms_per_op": 76.68440000000001,
+      "script_cpu_ms_per_op": 25.940964999999988,
+      "retained_mib": 56.424800872802734,
+      "peak_sample_mib": 270.63891315460205,
+      "minor_gc": 511,
+      "major_gc": 4,
+      "edges": [
+        1632,
+        1632
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 60.60000002384186,
+      "p95_ms": 62.734999987483015,
+      "p99_ms": 72.24099998831745,
+      "cpu_ms_per_op": 73.44111500000002,
+      "script_cpu_ms_per_op": 22.827129999999993,
+      "retained_mib": 56.416194915771484,
+      "peak_sample_mib": 239.5457363128662,
+      "minor_gc": 433,
+      "major_gc": 4,
+      "edges": [
+        1632,
+        1632
+      ]
+    }
+  },
+  "1632/pan": {
+    "indexed": {
+      "samples": 200,
+      "p50_ms": 5.4000000059604645,
+      "p95_ms": 10.800000011920929,
+      "p99_ms": 13.315999953150735,
+      "cpu_ms_per_op": 7.158559999999986,
+      "script_cpu_ms_per_op": 6.6703449999999975,
+      "retained_mib": 29.89267349243164,
+      "peak_sample_mib": 77.40776348114014,
+      "minor_gc": 118,
+      "major_gc": 2,
+      "edges": [
+        8,
+        8
+      ]
+    },
+    "staging": {
+      "samples": 200,
+      "p50_ms": 4.5,
+      "p95_ms": 10.204999989271162,
+      "p99_ms": 11.307000011801714,
+      "cpu_ms_per_op": 6.413744999999977,
+      "script_cpu_ms_per_op": 5.953635000000004,
+      "retained_mib": 29.892438888549805,
+      "peak_sample_mib": 82.2806510925293,
+      "minor_gc": 118,
+      "major_gc": 2,
+      "edges": [
+        8,
+        8
+      ]
+    }
+  }
+}
