@@ -1,0 +1,62 @@
+name: Transition 885 performance isolation
+on:
+  push:
+    branches: [research/transition885-perf-isolation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm clean-install
+      - name: Five variants, mirrored order, native correctness and timing
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/transition885-isolation"
+          mkdir -p "$out"
+          node --version
+          google-chrome --version
+          git rev-parse HEAD
+          spec=src/app/services/data/trainrunsection.service.spec.ts
+          trainspec=src/app/services/data/trainrun.service.spec.ts
+          nodefile=src/app/services/data/node.service.ts
+          section=src/app/services/data/trainrunsection.service.ts
+          trap 'python3 research/transition885-perf-variant.py "$PWD" staged' EXIT
+          failures=0
+          for label in baseline-1 staged-1 fused-1 early-1 specialized-1 specialized-2 early-2 fused-2 staged-2 baseline-2; do
+            variant="${label%-*}"
+            python3 research/transition885-perf-variant.py "$PWD" "$variant"
+            ./node_modules/.bin/oxfmt "$nodefile" "$section"
+            git hash-object "$nodefile" "$section" > "$out/$label.blobs"
+            git diff 34ce5f7 -- "$nodefile" "$section" > "$out/$label.patch"
+            git diff --numstat 34ce5f7 -- "$nodefile" "$section"
+            rc=0
+            npm test -- --include="$spec" --include="$trainspec" --code-coverage=false --watch=false > "$out/$label.log" 2>&1 || rc=$?
+            printf '%s\t%s\n' "$label" "$rc" >> "$out/status.tsv"
+            grep -E 'Executed .*SUCCESS|FAILED' "$out/$label.log" | tail -4 || true
+            if [ "$rc" -ne 0 ]; then failures=$((failures+1)); fi
+          done
+          python3 research/transition885-perf-variant.py "$PWD" staged
+          rc=0
+          python3 research/transition885-perf-compare.py "$out" > "$out/compare.log" 2>&1 || rc=$?
+          cat "$out/compare.log"
+          printf 'compare\t%s\n' "$rc" >> "$out/status.tsv"
+          test "$rc" -eq 0
+          test "$failures" -eq 0
+          git diff --exit-code -- "$nodefile" "$section"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: transition885-perf-isolation
+          path: ${{ runner.temp }}/transition885-isolation/
