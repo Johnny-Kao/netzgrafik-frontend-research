@@ -1,14 +1,14 @@
-name: Transition repair 885 staging T3
+name: Transition repair 885 candidate C staging T3
 on:
   push:
-    branches: [research/transition885-staging-t3]
+    branches: [research/transition885-c-staging-t3]
   workflow_dispatch:
 permissions:
   contents: read
 env:
   BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
-  STAGE: dff2b5483cbba7d87288fd7c2d3dffd6cdbdb452
-  RESEARCH: f1a34c7ce9c73672fef6425d3732359a9370f707
+  STAGE: 098e85bbf9a4b9a9c4be34448df4ee6200c5820c
+  RESEARCH: 6f8fd894882e52391f70206d8e598d60b3fff4b3
   FEATURE: 279a681f73bd6cebb57f9c867f087d1cf3fbc608
 jobs:
   t3:
@@ -27,13 +27,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --no-tags --single-branch --branch staging/transition-repair-885 https://github.com/Johnny-Kao/netzgrafik-editor-frontend.git "$RUNNER_TEMP/stage885"
+          git clone --no-tags --single-branch --branch staging/transition-repair-885-c https://github.com/Johnny-Kao/netzgrafik-editor-frontend.git "$RUNNER_TEMP/stage885"
           cd "$RUNNER_TEMP/stage885"
           test "$(git rev-parse HEAD)" = "$STAGE"
           test "$(git merge-base "$BASE" HEAD)" = "$BASE"
           test "$(git rev-list --count "$BASE"..HEAD)" = 2
           test "$(git diff --name-only "$BASE"..HEAD)" = "$(printf 'src/app/services/data/node.service.ts\nsrc/app/services/data/trainrunsection.service.spec.ts\nsrc/app/services/data/trainrunsection.service.ts')"
-          test "$(git hash-object src/app/services/data/node.service.ts)" = 60ec723d0135494fafd358b5263a49afd2142b7b
+          test "$(git hash-object src/app/services/data/node.service.ts)" = d400c85e963c1f2ecd59d142f52d8a0244d14079
           test "$(git hash-object src/app/services/data/trainrunsection.service.ts)" = 05067ce411fbda037c3455a331f93da13620adf5
           git log -2 --format=fuller
           git diff --check "$BASE"..HEAD
