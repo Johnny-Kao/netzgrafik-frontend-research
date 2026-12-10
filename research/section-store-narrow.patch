@@ -1,0 +1,549 @@
+diff --git a/src/app/models/trainrunsection.model.spec.ts b/src/app/models/trainrunsection.model.spec.ts
+index 4c308f0..da4d066 100644
+--- a/src/app/models/trainrunsection.model.spec.ts
++++ b/src/app/models/trainrunsection.model.spec.ts
+@@ -1,4 +1,4 @@
+-import {TrainrunSection, _TRAINRUN_UPDATE_TOKEN} from "./trainrunsection.model";
++import {TrainrunSection} from "./trainrunsection.model";
+ import {Node} from "./node.model";
+ import {Trainrun} from "./trainrun.model";
+ import {PortAlignment, TimeLockDto} from "../data-structures/technical.data.structures";
+@@ -20,7 +20,7 @@ describe("TrainrunSection Model Test", () => {
+   it("setTrainrun", () => {
+     const ts = new TrainrunSection();
+     const trainrun = new Trainrun();
+-    ts.setTrainrun(trainrun, _TRAINRUN_UPDATE_TOKEN);
++    ts.setTrainrun(trainrun);
+     expect(ts.getTrainrunId()).toBe(trainrun.getId());
+     expect(ts.getTrainrun().getId()).toBe(trainrun.getId());
+   });
+@@ -513,8 +513,8 @@ describe("TrainrunSection Model Test", () => {
+     ts1.setSourceAndTargetNodeReference(node1, node2);
+     const ts2 = new TrainrunSection();
+     ts2.setSourceAndTargetNodeReference(node2, node3);
+-    ts1.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
+-    ts2.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
++    ts1.setTrainrun(tr);
++    ts2.setTrainrun(tr);
+ 
+     const port1 = node2.addPort(PortAlignment.Left, ts1);
+     const port2 = node2.addPort(PortAlignment.Right, ts2);
+@@ -552,8 +552,8 @@ describe("TrainrunSection Model Test", () => {
+     ts1.setSourceAndTargetNodeReference(node1, node2);
+     const ts2 = new TrainrunSection();
+     ts2.setSourceAndTargetNodeReference(node2, node3);
+-    ts1.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
+-    ts2.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
++    ts1.setTrainrun(tr);
++    ts2.setTrainrun(tr);
+ 
+     const port1 = node2.addPort(PortAlignment.Left, ts1);
+     const port2 = node2.addPort(PortAlignment.Right, ts2);
+@@ -583,8 +583,8 @@ describe("TrainrunSection Model Test", () => {
+     ts1.setSourceAndTargetNodeReference(node1, node2);
+     const ts2 = new TrainrunSection();
+     ts2.setSourceAndTargetNodeReference(node2, node3);
+-    ts1.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
+-    ts2.setTrainrun(tr, _TRAINRUN_UPDATE_TOKEN);
++    ts1.setTrainrun(tr);
++    ts2.setTrainrun(tr);
+ 
+     const port1 = node2.addPort(PortAlignment.Left, ts1);
+     const port2 = node2.addPort(PortAlignment.Right, ts2);
+diff --git a/src/app/models/trainrunsection.model.ts b/src/app/models/trainrunsection.model.ts
+index 163488a..7fbc9a1 100644
+--- a/src/app/models/trainrunsection.model.ts
++++ b/src/app/models/trainrunsection.model.ts
+@@ -26,10 +26,6 @@ const EMPTY_TEXT_POSITIONS: TrainrunSectionTextPositions = {
+   [TrainrunSectionText.TrainrunSectionNumberOfStops]: {x: 0, y: 0},
+ };
+ 
+-// --- Friend-Token / Object Capability Pattern ---
+-// Only TrainrunSectionService.updateTrainrunReference() should call setTrainrun().
+-// Importing this token signals intentional low-level access; prefer the service method.
+-export const _TRAINRUN_UPDATE_TOKEN: unique symbol = Symbol("TrainrunSectionUpdate");
+ type TrainrunSectionOptions = Omit<TrainrunSectionDto, "id"> &
+   Partial<Pick<TrainrunSectionDto, "id">>;
+ 
+@@ -253,7 +249,8 @@ export class TrainrunSection {
+     this.setTargetNode(targetNode);
+   }
+ 
+-  setTrainrun(trainrun: Trainrun, _token: typeof _TRAINRUN_UPDATE_TOKEN) {
++  /** Updates the trainrun reference and its serialized ID together. */
++  setTrainrun(trainrun: Trainrun) {
+     this.trainrun = trainrun;
+     this.trainrunId = trainrun.getId();
+   }
+diff --git a/src/app/services/data/trainrun.service.ts b/src/app/services/data/trainrun.service.ts
+index 1399813..63301f3 100644
+--- a/src/app/services/data/trainrun.service.ts
++++ b/src/app/services/data/trainrun.service.ts
+@@ -390,14 +390,14 @@ export class TrainrunService {
+     const trainrunSection2 = port2.getTrainrunSection();
+     const newTrainrun = this.duplicateTrainrun(trainrunSection2.getTrainrunId(), "-2");
+ 
+-    this.trainrunSectionService.updateTrainrunReference(trainrunSection2, newTrainrun);
++    trainrunSection2.setTrainrun(newTrainrun);
+     const iterator = this.getIterator(node, trainrunSection2);
+     for (const pair of iterator) {
+       const trans = pair.node.getTransition(pair.trainrunSection.getId());
+       if (trans) {
+         trans.setTrainrun(newTrainrun);
+       }
+-      this.trainrunSectionService.updateTrainrunReference(pair.trainrunSection, newTrainrun);
++      pair.trainrunSection.setTrainrun(newTrainrun);
+     }
+ 
+     this.nodeService.checkAndFixMissingTransitions(
+@@ -451,14 +451,14 @@ export class TrainrunService {
+ 
+     // update trainrun references (trainrunSections and transitions)
+     const trainrunSection = port2.getTrainrunSection();
+-    this.trainrunSectionService.updateTrainrunReference(trainrunSection, trainrun1);
++    trainrunSection.setTrainrun(trainrun1);
+     const iterator = this.getIterator(node, trainrunSection);
+     for (const pair of iterator) {
+       const trans = pair.node.getTransition(pair.trainrunSection.getId());
+       if (trans) {
+         trans.setTrainrun(trainrun1);
+       }
+-      this.trainrunSectionService.updateTrainrunReference(pair.trainrunSection, trainrun1);
++      pair.trainrunSection.setTrainrun(trainrun1);
+       pair.trainrunSection.shiftAllTimes(
+         frequencyOffset,
+         node.getId() === port2.getTrainrunSection().getSourceNodeId(),
+@@ -513,9 +513,7 @@ export class TrainrunService {
+     // trainrun1, which will "survive".
+     this.trainrunSectionService
+       .getAllTrainrunSectionsForTrainrun(trainrun2.getId())
+-      .forEach((ts: TrainrunSection) =>
+-        this.trainrunSectionService.updateTrainrunReference(ts, trainrun1),
+-      );
++      .forEach((ts: TrainrunSection) => ts.setTrainrun(trainrun1));
+ 
+     // select
+     trainrun1.select();
+diff --git a/src/app/services/data/trainrunsection.service.spec.ts b/src/app/services/data/trainrunsection.service.spec.ts
+index 4d5365f..65e7eb6 100644
+--- a/src/app/services/data/trainrunsection.service.spec.ts
++++ b/src/app/services/data/trainrunsection.service.spec.ts
+@@ -76,6 +76,39 @@ describe("TrainrunSectionService", () => {
+     expect(trainrunSections.length).toBe(8);
+   });
+ 
++  it("returns current trainrun membership in store order without sharing the result array", () => {
++    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
++    const section = trainrunSections[0];
++    const original = section.getTrainrun();
++    const target = trainrunSections
++      .find((s) => s.getTrainrunId() !== original.getId())
++      .getTrainrun();
++    const oldMembers = trainrunSectionService.getAllTrainrunSectionsForTrainrun(original.getId());
++    const targetMembers = trainrunSectionService.getAllTrainrunSectionsForTrainrun(target.getId());
++
++    section.setTrainrun(target);
++    expect(section.getDto().trainrunId).toBe(target.getId());
++    expect(trainrunSectionService.getAllTrainrunSectionsForTrainrun(original.getId())).toEqual(
++      oldMembers.filter((s) => s !== section),
++    );
++    expect(trainrunSectionService.getAllTrainrunSectionsForTrainrun(target.getId())).toEqual([
++      section,
++      ...targetMembers,
++    ]);
++    expect(oldMembers).toContain(section);
++    const result = trainrunSectionService.getAllTrainrunSectionsForTrainrun(target.getId());
++    result.pop();
++    expect(trainrunSectionService.getAllTrainrunSectionsForTrainrun(target.getId())).toEqual([
++      section,
++      ...targetMembers,
++    ]);
++
++    section.setTrainrun(original);
++    expect(trainrunSectionService.getAllTrainrunSectionsForTrainrun(original.getId())).toEqual(
++      oldMembers,
++    );
++  });
++
+   it("TrainrunSectionService.updateTrainrunSectionNumberOfStops", () => {
+     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+     const ts = trainrunSectionService.getTrainrunSectionFromId(1);
+diff --git a/src/app/services/data/trainrunsection.service.ts b/src/app/services/data/trainrunsection.service.ts
+index 02e80e1..a885998 100644
+--- a/src/app/services/data/trainrunsection.service.ts
++++ b/src/app/services/data/trainrunsection.service.ts
+@@ -1,4 +1,4 @@
+-import {TrainrunSection, _TRAINRUN_UPDATE_TOKEN} from "../../models/trainrunsection.model";
++import {TrainrunSection} from "../../models/trainrunsection.model";
+ import {
+   NodeDto,
+   TrainrunCategoryHaltezeit,
+@@ -46,8 +46,6 @@ export class TrainrunSectionService implements OnDestroy {
+   trainrunSectionsStore: {trainrunSections: TrainrunSection[]} = {
+     trainrunSections: [],
+   }; // store the data in memory
+-  // Secondary lookup index: keep in sync with store updates (load/rebuild, add/insert, delete).
+-  private sectionLookupByTrainrunId = new Map<number, TrainrunSection[]>();
+ 
+   readonly operation = new EventEmitter<Operation>();
+ 
+@@ -136,37 +134,13 @@ export class TrainrunSectionService implements OnDestroy {
+     this.destroyed.complete();
+   }
+ 
+-  private rebuildSectionIndex() {
+-    this.sectionLookupByTrainrunId.clear();
+-    for (const section of this.trainrunSectionsStore.trainrunSections) {
+-      this.addSectionToIndex(section);
+-    }
+-  }
+-
+-  private addSectionToIndex(section: TrainrunSection) {
+-    const trainrunId = section.getTrainrunId();
+-    if (!this.sectionLookupByTrainrunId.has(trainrunId)) {
+-      this.sectionLookupByTrainrunId.set(trainrunId, []);
+-    }
+-    this.sectionLookupByTrainrunId.get(trainrunId)!.push(section);
++  private addSection(section: TrainrunSection) {
++    this.trainrunSectionsStore.trainrunSections.push(section);
+   }
+ 
+-  private addSection(trainrunSection: TrainrunSection) {
+-    this.trainrunSectionsStore.trainrunSections.push(trainrunSection);
+-    this.addSectionToIndex(trainrunSection);
+-  }
+-
+-  private removeSection(trainrunSection: TrainrunSection) {
++  private removeSection(section: TrainrunSection) {
+     this.trainrunSectionsStore.trainrunSections =
+-      this.trainrunSectionsStore.trainrunSections.filter(
+-        (e) => e.getId() !== trainrunSection.getId(),
+-      );
+-    this.rebuildSectionIndex();
+-  }
+-
+-  updateTrainrunReference(trainrunSection: TrainrunSection, newTrainrun: Trainrun) {
+-    trainrunSection.setTrainrun(newTrainrun, _TRAINRUN_UPDATE_TOKEN);
+-    this.rebuildSectionIndex();
++      this.trainrunSectionsStore.trainrunSections.filter((s) => s.getId() !== section.getId());
+   }
+ 
+   propagateTimesForNewTrainrunSection(trainrunSection: TrainrunSection) {
+@@ -264,7 +238,6 @@ export class TrainrunSectionService implements OnDestroy {
+     this.trainrunSectionsStore.trainrunSections = trainrunSections.map(
+       (trainrunSectionDto) => new TrainrunSection(trainrunSectionDto),
+     );
+-    this.rebuildSectionIndex();
+ 
+     this.trainrunSectionsStore.trainrunSections.forEach((trainrunSection) => {
+       TrainrunSectionValidator.validateOneSection(trainrunSection);
+@@ -331,8 +304,7 @@ export class TrainrunSectionService implements OnDestroy {
+       ),
+     );
+     this.trainrunSectionsStore.trainrunSections.forEach((trainrunSection) =>
+-      this.updateTrainrunReference(
+-        trainrunSection,
++      trainrunSection.setTrainrun(
+         this.trainrunService.getTrainrunFromId(trainrunSection.getTrainrunId()),
+       ),
+     );
+@@ -643,7 +615,7 @@ export class TrainrunSectionService implements OnDestroy {
+     const trainrunSection: TrainrunSection = new TrainrunSection();
+     const initialTrainrunsLength = this.trainrunService.trainrunsStore.trainruns.length;
+ 
+-    this.updateTrainrunReference(trainrunSection, this.trainrunService.getSelectedOrNewTrainrun());
++    trainrunSection.setTrainrun(this.trainrunService.getSelectedOrNewTrainrun());
+ 
+     if (retrieveTravelTimeFromEdge) {
+       const travelTime = this.retrieveTravelTime(
+@@ -859,12 +831,11 @@ export class TrainrunSectionService implements OnDestroy {
+     return this.trainrunSectionsStore.trainrunSections;
+   }
+ 
++  /** Returns a fresh array of matching sections in store order. */
+   getAllTrainrunSectionsForTrainrun(trainrunID: number): TrainrunSection[] {
+-    const trainrunSections = this.sectionLookupByTrainrunId.get(trainrunID);
+-    if (trainrunSections === undefined) {
+-      return [];
+-    }
+-    return [...trainrunSections];
++    return this.trainrunSectionsStore.trainrunSections.filter(
++      (s) => s.getTrainrunId() === trainrunID,
++    );
+   }
+ 
+   deleteAllTrainrunSectionsOfTrainrun(trainrunId: number) {
+@@ -1177,10 +1148,7 @@ export class TrainrunSectionService implements OnDestroy {
+     newTrainrunId: number,
+   ): TrainrunSection {
+     const trainrunSection: TrainrunSection = new TrainrunSection();
+-    this.updateTrainrunReference(
+-      trainrunSection,
+-      this.trainrunService.getTrainrunFromId(newTrainrunId),
+-    );
++    trainrunSection.setTrainrun(this.trainrunService.getTrainrunFromId(newTrainrunId));
+     trainrunSection.setTravelTimeDto(
+       JSON.parse(JSON.stringify(existingTrainrunSection.getTravelTimeDto())),
+     );
+@@ -1398,7 +1366,7 @@ export class TrainrunSectionService implements OnDestroy {
+       ...trainrunSection,
+       id: undefined,
+     });
+-    this.updateTrainrunReference(newTrainrunSection, trainrun);
++    newTrainrunSection.setTrainrun(trainrun);
+ 
+     const sourceNodeId = nodeMap.get(trainrunSection.sourceNodeId);
+     const sourceNode = this.nodeService.getNodeFromId(sourceNodeId);
+diff --git a/src/app/services/ui/filter.service.spec.ts b/src/app/services/ui/filter.service.spec.ts
+index d3bb4de..3190e66 100644
+--- a/src/app/services/ui/filter.service.spec.ts
++++ b/src/app/services/ui/filter.service.spec.ts
+@@ -74,6 +74,61 @@ describe("FilterService", () => {
+     filterService.filter.subscribe(() => (gotFilterChangedSignal = true));
+   });
+ 
++  it("reads current symmetry without a retained index", () => {
++    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
++    filterService.resetFilterSymmetry();
++    filterService.disableFilterSymmetry(false);
++    const section = trainrunSections[0];
++    const trainrun = section.getTrainrun();
++    const members = trainrunSectionService.getAllTrainrunSectionsForTrainrun(trainrun.getId());
++    members.forEach((s) => {
++      s.setSourceSymmetry(true);
++      s.setTargetSymmetry(true);
++    });
++    expect(filterService.filterTrainrun(trainrun)).toBeTrue();
++    section.setSourceSymmetry(false);
++    expect(filterService.filterTrainrun(trainrun)).toBeFalse();
++    section.setSourceSymmetry(true);
++    expect(filterService.filterTrainrun(trainrun)).toBeTrue();
++  });
++
++  it("scopes the batch to synchronous rendering and refreshes after an exception", () => {
++    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
++    filterService.resetFilterSymmetry();
++    filterService.disableFilterSymmetry(false);
++    const section = trainrunSections[0];
++    const trainrun = section.getTrainrun();
++    trainrunSectionService.getAllTrainrunSectionsForTrainrun(trainrun.getId()).forEach((s) => {
++      s.setSourceSymmetry(true);
++      s.setTargetSymmetry(true);
++    });
++    const read = () => filterService.filterTrainrun(trainrun);
++    const lookup = spyOn(dataService, "getTrainrunSections").and.callThrough();
++    expect(
++      filterService.withTrainrunFilterBatch(() => [
++        read(),
++        read(),
++        filterService.withTrainrunFilterBatch(read),
++        read(),
++      ]),
++    ).toEqual([true, true, true, true]);
++    expect(lookup).toHaveBeenCalledTimes(2);
++    lookup.calls.reset();
++    expect(filterService.withTrainrunFilterBatch(() => [read(), read()])).toEqual([true, true]);
++    expect(lookup).toHaveBeenCalledTimes(1);
++    expect(() =>
++      filterService.withTrainrunFilterBatch(() => {
++        expect(read()).toBeTrue();
++        throw new Error("render failed");
++      }),
++    ).toThrowError("render failed");
++    section.setSourceSymmetry(false);
++    expect(read()).toBeFalse();
++    expect(filterService.withTrainrunFilterBatch(read)).toBeFalse();
++    section.setSourceSymmetry(true);
++    expect(filterService.withTrainrunFilterBatch(read)).toBeTrue();
++  });
++
+   it("Filter default all off", () => {
+     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+     expect(nodes.length).toBe(5);
+@@ -88,7 +143,7 @@ describe("FilterService", () => {
+   it("skips section lookups when both or neither symmetry classes are visible", () => {
+     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+     const trains = trainrunService.getTrainruns();
+-    const lookup = spyOn(dataService, "getTrainrunSectionsByTrainrunId").and.callThrough();
++    const lookup = spyOn(dataService, "getTrainrunSections").and.callThrough();
+     trains.forEach((train) => expect(filterService.filterTrainrun(train)).toBeTrue());
+     expect(lookup).not.toHaveBeenCalled();
+ 
+@@ -104,7 +159,7 @@ describe("FilterService", () => {
+     const train = trainrunService.getTrainruns()[0];
+     filterService.disableFilterTrainrunCategory(train.getTrainrunCategory());
+     filterService.disableFilterSymmetry(false);
+-    const lookup = spyOn(dataService, "getTrainrunSectionsByTrainrunId").and.callThrough();
++    const lookup = spyOn(dataService, "getTrainrunSections").and.callThrough();
+     expect(filterService.filterTrainrun(train)).toBeFalse();
+     expect(lookup).not.toHaveBeenCalled();
+   });
+diff --git a/src/app/services/ui/filter.service.ts b/src/app/services/ui/filter.service.ts
+index 64de37e..5f01316 100644
+--- a/src/app/services/ui/filter.service.ts
++++ b/src/app/services/ui/filter.service.ts
+@@ -35,6 +35,7 @@ export class FilterService implements OnDestroy {
+   private activeFilterSetting: FilterSetting = null;
+   private destroyed = new Subject<void>();
+   private dataService: DataService;
++  private symmetryBatch: Set<number> | null | undefined;
+ 
+   readonly operation = new EventEmitter<Operation>();
+ 
+@@ -410,13 +411,45 @@ export class FilterService implements OnDestroy {
+       return true;
+     }
+ 
+-    const trainrunSections = this.dataService.getTrainrunSectionsByTrainrunId(trainrun.getId());
+-    const hasAsymmetricalSection = trainrunSections.some(
+-      (trainrunSection: TrainrunSection) => !trainrunSection.isSymmetric(),
+-    );
++    const hasAsymmetricalSection = this.hasAsymmetricalSection(trainrun.getId());
+     return symmetry.includes(!hasAsymmetricalSection);
+   }
+ 
++  /**
++   * Runs a synchronous rendering batch whose trainrun membership and symmetry
++   * remain unchanged. The temporary lookup is discarded even if rendering throws.
++   */
++  withTrainrunFilterBatch<T>(render: () => T): T {
++    const previous = this.symmetryBatch;
++    this.symmetryBatch = null;
++    try {
++      return render();
++    } finally {
++      this.symmetryBatch = previous;
++    }
++  }
++
++  private hasAsymmetricalSection(trainrunId: number): boolean {
++    if (this.symmetryBatch !== undefined) {
++      if (this.symmetryBatch === null) {
++        const asymmetricTrainruns = new Set<number>();
++        for (const section of this.dataService.getTrainrunSections()) {
++          if (!section.isSymmetric()) {
++            asymmetricTrainruns.add(section.getTrainrunId());
++          }
++        }
++        this.symmetryBatch = asymmetricTrainruns;
++      }
++      return this.symmetryBatch.has(trainrunId);
++    }
++    for (const section of this.dataService.getTrainrunSections()) {
++      if (section.getTrainrunId() === trainrunId && !section.isSymmetric()) {
++        return true;
++      }
++    }
++    return false;
++  }
++
+   filterNote(note: Note): boolean {
+     if (this.isTemporaryDisableFilteringOfItemsInViewEnabled()) {
+       // disable filtering in view (render all objects)
+diff --git a/src/app/services/util/port-ordering.test-helpers.ts b/src/app/services/util/port-ordering.test-helpers.ts
+index c9fde65..d7acfcf 100644
+--- a/src/app/services/util/port-ordering.test-helpers.ts
++++ b/src/app/services/util/port-ordering.test-helpers.ts
+@@ -1,7 +1,7 @@
+ import {Node} from "../../models/node.model";
+ import {Trainrun} from "../../models/trainrun.model";
+ import {VisAVisPortPlacement} from "./node.port.placement";
+-import {TrainrunSection, _TRAINRUN_UPDATE_TOKEN} from "../../models/trainrunsection.model";
++import {TrainrunSection} from "../../models/trainrunsection.model";
+ import {PortAlignment} from "../../data-structures/technical.data.structures";
+ 
+ const ALIGNMENTS_MAP = {
+@@ -46,7 +46,7 @@ export function buildNetwork(def: {
+       const ts = new TrainrunSection();
+       ts.setSourceNode(sourceNode);
+       ts.setTargetNode(targetNode);
+-      ts.setTrainrun(trainrun, _TRAINRUN_UPDATE_TOKEN);
++      ts.setTrainrun(trainrun);
+ 
+       // Create ports with trainrun section
+       const sourcePortId = sourceNode.addPort(sourcePortPlacement, ts);
+diff --git a/src/app/view/editor-main-view/data-views/editor.view.ts b/src/app/view/editor-main-view/data-views/editor.view.ts
+index 06b3e90..f43d2d3 100644
+--- a/src/app/view/editor-main-view/data-views/editor.view.ts
++++ b/src/app/view/editor-main-view/data-views/editor.view.ts
+@@ -212,7 +212,6 @@ export class EditorView implements SVGMouseControllerObserver {
+       nodeService,
+       filterService,
+       versionControlService,
+-      trainrunSectionService,
+     );
+     this.multiSelectRenderer = new MultiSelectRenderer();
+     this.notesView = new NotesView(this);
+diff --git a/src/app/view/editor-main-view/data-views/trainrunsection.previewline.view.ts b/src/app/view/editor-main-view/data-views/trainrunsection.previewline.view.ts
+index a607504..2f00e96 100644
+--- a/src/app/view/editor-main-view/data-views/trainrunsection.previewline.view.ts
++++ b/src/app/view/editor-main-view/data-views/trainrunsection.previewline.view.ts
+@@ -9,7 +9,6 @@ import {SimpleTrainrunSectionRouter} from "../../../services/util/trainrunsectio
+ import {NodeService} from "../../../services/data/node.service";
+ import {FilterService} from "../../../services/ui/filter.service";
+ import {VersionControlService} from "../../../services/data/version-control.service";
+-import {TrainrunSectionService} from "../../../services/data/trainrunsection.service";
+ 
+ export enum PreviewLineMode {
+   NotDragging,
+@@ -58,7 +57,6 @@ export class TrainrunSectionPreviewLineView {
+     private nodeService: NodeService,
+     private filterService: FilterService,
+     private versionControlService: VersionControlService,
+-    private trainrunSectionService: TrainrunSectionService,
+   ) {}
+ 
+   static setGroup(nodeGroup: d3.Selection<SVGGElement, undefined, Element, undefined>) {
+@@ -98,10 +96,7 @@ export class TrainrunSectionPreviewLineView {
+   setExistingTrainrunSection(trainrunSection: TrainrunSection) {
+     this.mode = PreviewLineMode.DragExistingTrainrunSection;
+     this.existingTrainrunSection = new TrainrunSection(trainrunSection.getDto());
+-    this.trainrunSectionService.updateTrainrunReference(
+-      this.existingTrainrunSection,
+-      trainrunSection.getTrainrun(),
+-    );
++    this.existingTrainrunSection.setTrainrun(trainrunSection.getTrainrun());
+   }
+ 
+   startDragIntermediateStop(dragIntermediateStopInfo: DragIntermediateStopInfo) {
+diff --git a/src/app/view/editor-main-view/editor-main-view.component.ts b/src/app/view/editor-main-view/editor-main-view.component.ts
+index b3473fc..bc42d7a 100644
+--- a/src/app/view/editor-main-view/editor-main-view.component.ts
++++ b/src/app/view/editor-main-view/editor-main-view.component.ts
+@@ -534,24 +534,32 @@ export class EditorMainViewComponent implements AfterViewInit, OnDestroy {
+ 
+   private subscribeViewToServices() {
+     this.nodeService.nodes.pipe(takeUntil(this.destroyed)).subscribe((updatedNodes) => {
+-      this.editorView.nodesView.displayNodes(updatedNodes);
++      this.filterService.withTrainrunFilterBatch(() => {
++        this.editorView.nodesView.displayNodes(updatedNodes);
++      });
+       this.editorView.postDisplayRendering();
+     });
+ 
+     this.nodeService.transitions.pipe(takeUntil(this.destroyed)).subscribe((updatedTransitions) => {
+-      this.editorView.transitionsView.displayTransitions(updatedTransitions);
++      this.filterService.withTrainrunFilterBatch(() => {
++        this.editorView.transitionsView.displayTransitions(updatedTransitions);
++      });
+       this.editorView.postDisplayRendering();
+     });
+ 
+     this.nodeService.connections.pipe(takeUntil(this.destroyed)).subscribe((updatedConnections) => {
+-      this.editorView.connectionsView.displayConnections(updatedConnections);
++      this.filterService.withTrainrunFilterBatch(() => {
++        this.editorView.connectionsView.displayConnections(updatedConnections);
++      });
+       this.editorView.postDisplayRendering();
+     });
+ 
+     this.trainrunSectionService.trainrunSections
+       .pipe(takeUntil(this.destroyed))
+       .subscribe((updatedTrainrunSections) => {
+-        this.editorView.trainrunSectionsView.displayTrainrunSection(updatedTrainrunSections);
++        this.filterService.withTrainrunFilterBatch(() => {
++          this.editorView.trainrunSectionsView.displayTrainrunSection(updatedTrainrunSections);
++        });
+         this.editorView.postDisplayRendering();
+       });
+ 

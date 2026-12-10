@@ -1,0 +1,890 @@
+diff --git a/src/app/services/ui/viewport.cull.service.ts b/src/app/services/ui/viewport.cull.service.ts
+index 99df29b..8606558 100644
+--- a/src/app/services/ui/viewport.cull.service.ts
++++ b/src/app/services/ui/viewport.cull.service.ts
+@@ -45,6 +45,10 @@ export class ViewportCullService implements OnDestroy {
+     this.trainrunSectionService.trainrunSectionsUpdated();
+   }
+ 
++  enableViewportCheck() {
++    this.doCheckIsInViewport = true;
++  }
++
+   private checkIsElementPositionInViewport(
+     pos: Vec2D,
+     strSvgName: string,
+diff --git a/src/app/utils/microtask.spec.ts b/src/app/utils/microtask.spec.ts
+new file mode 100644
+index 0000000..045eb3a
+--- /dev/null
++++ b/src/app/utils/microtask.spec.ts
+@@ -0,0 +1,24 @@
++import {batchToMicrotask} from "./microtask";
++
++describe("batchToMicrotask", () => {
++  it("runs fn once at the end of the task when called multiple times at once", async () => {
++    let calls = 0;
++    const batched = batchToMicrotask(() => calls++);
++
++    batched();
++    batched();
++    batched();
++    const callsBeforeFlush = calls;
++    await Promise.resolve();
++    const callsAfterFirstFlush = calls;
++
++    batched();
++    await Promise.resolve();
++
++    expect({callsBeforeFlush, callsAfterFirstFlush, calls}).toEqual({
++      callsBeforeFlush: 0,
++      callsAfterFirstFlush: 1,
++      calls: 2,
++    });
++  });
++});
+diff --git a/src/app/utils/microtask.ts b/src/app/utils/microtask.ts
+new file mode 100644
+index 0000000..02b4ef8
+--- /dev/null
++++ b/src/app/utils/microtask.ts
+@@ -0,0 +1,12 @@
++// Returns a function that runs fn once at the end of the current task, however often it is called
++export function batchToMicrotask(fn: () => void): () => void {
++  let scheduled = false;
++  return () => {
++    if (scheduled) return;
++    scheduled = true;
++    queueMicrotask(() => {
++      scheduled = false;
++      fn();
++    });
++  };
++}
+diff --git a/src/app/view/editor-main-view/data-views/connections.view.ts b/src/app/view/editor-main-view/data-views/connections.view.ts
+index d7b48c5..97e99ba 100644
+--- a/src/app/view/editor-main-view/data-views/connections.view.ts
++++ b/src/app/view/editor-main-view/data-views/connections.view.ts
+@@ -255,7 +255,14 @@ export class ConnectionsView {
+     return filterNode && filterTrainrun1 && filterTrainrun2;
+   }
+ 
++  private lastConnections: Connection[] = [];
++
++  displayForViewport() {
++    this.displayConnections(this.lastConnections);
++  }
++
+   displayConnections(inputConnections: Connection[]) {
++    this.lastConnections = inputConnections;
+     const connections = inputConnections.filter((c) => this.filterConnectionsToDisplay(c));
+ 
+     const connectionsGroup = this.connectionsGroup
+diff --git a/src/app/view/editor-main-view/data-views/data.view.spec.ts b/src/app/view/editor-main-view/data-views/data.view.spec.ts
+index 8fb3f66..e6fdd2f 100644
+--- a/src/app/view/editor-main-view/data-views/data.view.spec.ts
++++ b/src/app/view/editor-main-view/data-views/data.view.spec.ts
+@@ -22,6 +22,10 @@ import {EditorMainViewComponent} from "../editor-main-view.component";
+ import {NodeViewObject} from "./nodeViewObject";
+ import {NoteViewObject} from "./noteViewObject";
+ import {TrainrunSectionViewObject} from "./trainrunSectionViewObject";
++import {
++  createTrainrunSectionKeyContext,
++  TrainrunSectionKeyContext,
++} from "./trainrunsection.key.context";
+ import {TransitionViewObject} from "./transitionViewObject";
+ import {StaticDomTags} from "./static.dom.tags";
+ import {LevelOfDetailService} from "../../../services/ui/level.of.detail.service";
+@@ -217,16 +221,25 @@ describe("Editor-DataView", () => {
+     const ts = trainrunSectionService.getTrainrunSectionFromId(3);
+     const cvo1 = new TrainrunSectionViewObject(editorView, ts);
+     expect(cvo1.key).toBe(
+-      "#3@1234_false_false_0_39_49_39_49_1_21_39_0_0_141_39_0_180_0_S_20_7/24_4_1_0_S_20_7/24_20_0_round_trip_false_true_false_false_false_false_true_false_false_false_leftHand_false_true_true_true_false_false_true_true_true_false_0_false_oblique_92_96_2_true_true_true_1_false_true_true_0_false_true_true(130,80)(194,80)(254,80)(318,80)",
++      "#3@1234_false_false_0_39_49_39_49_1_21_39_0_0_141_39_0_180_0_S_20_7/24_4_1_0_S_20_7/24_20_0_round_trip_false_true_false_false_false_true_false_false_false_leftHand_false_true_true_true_false_false_true_true_true_false_0_false_oblique_92_96_2_true_true_true_1_false_true_true_0_false_true_true(130,80)(194,80)(254,80)(318,80)",
+     );
+   });
+ 
++  it("TrainrunSectionViewObject - a shared key context gives the same keys", () => {
++    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
++    const sections = trainrunSectionService.getTrainrunSections();
++    const keys = (ctx?: TrainrunSectionKeyContext) =>
++      sections.map((ts) => new TrainrunSectionViewObject(editorView, ts, ctx).key);
++
++    expect(keys(createTrainrunSectionKeyContext(editorView))).toEqual(keys());
++  });
++
+   it("TransitionViewObject - 001", () => {
+     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+     const trans = nodeService.getNodeFromId(1).getTransitions()[0];
+-    const cvo1 = new TransitionViewObject(editorView, trans, false);
++    const cvo1 = new TransitionViewObject(editorView, trans);
+     expect(cvo1.key).toBe(
+-      "#0@false_false_IC_60_7/24_1_3_0_IC_60_7/24_60_false_false_false(320,48)(324,48)(412,48)(416,48)",
++      "#0@false_false_IC_60_7/24_1_3_0_IC_60_7/24_60_false_false(320,48)(324,48)(412,48)(416,48)",
+     );
+   });
+ 
+diff --git a/src/app/view/editor-main-view/data-views/editor.view.ts b/src/app/view/editor-main-view/data-views/editor.view.ts
+index 06b3e90..241c122 100644
+--- a/src/app/view/editor-main-view/data-views/editor.view.ts
++++ b/src/app/view/editor-main-view/data-views/editor.view.ts
+@@ -5,6 +5,7 @@ import {PreviewLineMode, TrainrunSectionPreviewLineView} from "./trainrunsection
+ import {StaticDomTags} from "./static.dom.tags";
+ import {TransitionsView} from "./transitions.view";
+ import {Vec2D} from "../../../utils/vec2D";
++import {batchToMicrotask} from "../../../utils/microtask";
+ import {EditorMainViewComponent} from "../editor-main-view.component";
+ import {UiInteractionService, ViewboxProperties} from "../../../services/ui/ui.interaction.service";
+ import {EditorMode} from "../../editor-menu/editor-mode";
+@@ -185,6 +186,21 @@ export class EditorView implements SVGMouseControllerObserver {
+   startUndoRecording: (() => void) | null = null;
+ 
+   private elementDragging = false;
++  // A zoom step changes both the viewbox and the zoom factor: render once for both.
++  // Data did not change: each layer only displays again what it last displayed.
++  private requestViewportRendering = batchToMicrotask(() => {
++    this.viewportCullService.enableViewportCheck();
++    [
++      this.nodesView,
++      this.transitionsView,
++      this.connectionsView,
++      this.trainrunSectionsView,
++      this.notesView,
++    ].forEach((view) => view.displayForViewport());
++    this.requestPostDisplayRendering();
++  });
++  // Each layer rendering asks for it: run it once per rendering pass, to read the layout once
++  requestPostDisplayRendering = batchToMicrotask(() => this.postDisplayRendering());
+ 
+   constructor(
+     controller: EditorMainViewComponent,
+@@ -796,12 +812,12 @@ export class EditorView implements SVGMouseControllerObserver {
+ 
+   zoomFactorChanged(newZoomFactor: number) {
+     this.controller.zoomFactorChanged(newZoomFactor);
+-    this.viewportCullService.onViewportChangeUpdateRendering(true);
++    this.requestViewportRendering();
+   }
+ 
+   onViewboxChanged(viewboxProperties: ViewboxProperties) {
+     this.uiInteractionService.setViewboxProperties(EditorView.svgName, viewboxProperties);
+-    this.viewportCullService.onViewportChangeUpdateRendering(true);
++    this.requestViewportRendering();
+   }
+ 
+   doCullCheckPositionsInViewport(positions: Vec2D[], extraPixelsIn = 32): boolean {
+diff --git a/src/app/view/editor-main-view/data-views/muted.update.spec.ts b/src/app/view/editor-main-view/data-views/muted.update.spec.ts
+new file mode 100644
+index 0000000..40a73c9
+--- /dev/null
++++ b/src/app/view/editor-main-view/data-views/muted.update.spec.ts
+@@ -0,0 +1,28 @@
++import {select, type Selection} from "d3";
++import {MUTEABLE_CLASS, updateMuted} from "./muted.update";
++
++describe("updateMuted", () => {
++  const render = () => {
++    const root = select<SVGElement, unknown>(
++      document.createElementNS("http://www.w3.org/2000/svg", "g"),
++    );
++    root.append("path").classed(MUTEABLE_CLASS, true);
++    root.append("text");
++    return root;
++  };
++  const getMuted = (root: Selection<SVGElement, unknown, null, undefined>) =>
++    [root.node(), ...Array.from(root.node().children)].map((e) => e.classList.contains("muted"));
++
++  it("mutes the root and its marked children only", () => {
++    const root = render();
++    updateMuted(root, () => true);
++    expect(getMuted(root)).toEqual([true, true, false]);
++  });
++
++  it("unmutes the root and its marked children", () => {
++    const root = render();
++    updateMuted(root, () => true);
++    updateMuted(root, () => false);
++    expect(getMuted(root)).toEqual([false, false, false]);
++  });
++});
+diff --git a/src/app/view/editor-main-view/data-views/muted.update.ts b/src/app/view/editor-main-view/data-views/muted.update.ts
+new file mode 100644
+index 0000000..5daeda8
+--- /dev/null
++++ b/src/app/view/editor-main-view/data-views/muted.update.ts
+@@ -0,0 +1,19 @@
++import * as d3 from "d3";
++import {StaticDomTags} from "./static.dom.tags";
++
++// Marks the elements that get the muted class, so that it can change without rendering them again
++export const MUTEABLE_CLASS = "muteable";
++
++// Updates the muted class of rendered root elements, and of their marked descendants
++export const updateMuted = <D, P extends d3.BaseType, PD>(
++  selection: d3.Selection<SVGElement, D, P, PD>,
++  isMuted: (d: D) => boolean,
++) =>
++  selection.each(function (d) {
++    const muted = isMuted(d);
++    if (this.classList.contains(StaticDomTags.TAG_MUTED) === muted) return;
++    this.classList.toggle(StaticDomTags.TAG_MUTED, muted);
++    this.querySelectorAll("." + MUTEABLE_CLASS).forEach((element) =>
++      element.classList.toggle(StaticDomTags.TAG_MUTED, muted),
++    );
++  });
+diff --git a/src/app/view/editor-main-view/data-views/nodes.view.ts b/src/app/view/editor-main-view/data-views/nodes.view.ts
+index 9441a99..b069172 100644
+--- a/src/app/view/editor-main-view/data-views/nodes.view.ts
++++ b/src/app/view/editor-main-view/data-views/nodes.view.ts
+@@ -21,6 +21,7 @@ import {
+ import {Vec2D} from "../../../utils/vec2D";
+ import {D3Utils} from "./d3.utils";
+ import {NodeViewObject} from "./nodeViewObject";
++import {createLayerCache} from "./viewport.render.cache";
+ import {ConnectionsView} from "./connections.view";
+ import {EditorMode} from "../../editor-menu/editor-mode";
+ import {LevelOfDetail} from "../../../services/ui/level.of.detail.service";
+@@ -117,8 +118,15 @@ export class NodesView {
+     return this.editorView.isNodeVisible(node);
+   }
+ 
+-  displayNodes(inputNodes: Node[]) {
+-    inputNodes.forEach((n) => this.updateNodeDisplayConstraints(n));
++  private cache = createLayerCache<Node, NodeViewObject>();
++
++  displayForViewport() {
++    this.displayNodes(this.cache.items(), true);
++  }
++
++  displayNodes(inputNodes: Node[], viewportOnly = false) {
++    this.cache.start(inputNodes, viewportOnly, this.editorView.getLevelOfDetail());
++    if (!viewportOnly) inputNodes.forEach((n) => this.updateNodeDisplayConstraints(n));
+     const nodes = inputNodes.filter(
+       (n) =>
+         this.editorView.doCullCheckPositionsInViewport([
+@@ -131,7 +139,10 @@ export class NodesView {
+ 
+     const group = this.nodeGroup
+       .selectAll<SVGElement, NodeViewObject>(StaticDomTags.NODE_ROOT_CONTAINER_DOM_REF)
+-      .data(this.createViewNodeDataObjects(nodes), (n: NodeViewObject) => n.key);
++      .data(
++        this.cache.getAll(nodes, (missing) => this.createViewNodeDataObjects(missing)),
++        (n: NodeViewObject) => n.key,
++      );
+ 
+     const groupEnter2 = group
+       .enter()
+diff --git a/src/app/view/editor-main-view/data-views/notes.view.ts b/src/app/view/editor-main-view/data-views/notes.view.ts
+index f4fd93f..4780bda 100644
+--- a/src/app/view/editor-main-view/data-views/notes.view.ts
++++ b/src/app/view/editor-main-view/data-views/notes.view.ts
+@@ -4,6 +4,7 @@ import {EditorView} from "./editor.view";
+ import {StaticDomTags} from "./static.dom.tags";
+ import {NodeViewObject} from "./nodeViewObject";
+ import {NoteViewObject} from "./noteViewObject";
++import {createLayerCache} from "./viewport.render.cache";
+ import {
+   NOTE_ROUND_EDGE_SIZE,
+   NOTE_POSITION_BASIC_RASTER,
+@@ -108,7 +109,14 @@ export class NotesView {
+     return viewNoteDataObjects;
+   }
+ 
+-  displayNotes(inputNotes: Note[]) {
++  private cache = createLayerCache<Note, NoteViewObject>();
++
++  displayForViewport() {
++    this.displayNotes(this.cache.items(), true);
++  }
++
++  displayNotes(inputNotes: Note[], viewportOnly = false) {
++    this.cache.start(inputNotes, viewportOnly, this.editorView.getLevelOfDetail());
+     const notes = inputNotes.filter(
+       (n) =>
+         this.editorView.doCullCheckPositionsInViewport([
+@@ -121,7 +129,10 @@ export class NotesView {
+ 
+     const group = this.notesGroup
+       .selectAll<SVGElement, NoteViewObject>(StaticDomTags.NOTE_ROOT_CONTAINER_DOM_REF)
+-      .data(this.createViewNoteDataObjects(notes), (n: NoteViewObject) => n.key);
++      .data(
++        this.cache.getAll(notes, (missing) => this.createViewNoteDataObjects(missing)),
++        (n: NoteViewObject) => n.key,
++      );
+ 
+     const groupEnter2 = group
+       .enter()
+diff --git a/src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts b/src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts
+index 17926a3..53b6c4c 100644
+--- a/src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts
++++ b/src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts
+@@ -2,6 +2,10 @@ import {TrainrunSection} from "../../../models/trainrunsection.model";
+ import {TrainrunSectionText} from "../../../data-structures/technical.data.structures";
+ import {EditorView} from "./editor.view";
+ import {TrainrunSectionsView} from "./trainrunsections.view";
++import {
++  createTrainrunSectionKeyContext,
++  TrainrunSectionKeyContext,
++} from "./trainrunsection.key.context";
+ 
+ export class TrainrunSectionViewObject {
+   readonly key: string;
+@@ -9,20 +13,18 @@ export class TrainrunSectionViewObject {
+   constructor(
+     editorView: EditorView,
+     readonly trainrunSection: TrainrunSection,
++    ctx?: TrainrunSectionKeyContext,
+   ) {
+-    this.key = TrainrunSectionViewObject.generateKey(editorView, trainrunSection);
++    this.key = TrainrunSectionViewObject.generateKey(editorView, trainrunSection, ctx);
+   }
+ 
+-  static generateKey(editorView: EditorView, d: TrainrunSection): string {
+-    const selectedTrainrun = editorView.getSelectedTrainrun();
+-    let connectedTrainIds: number[] = [];
+-    if (selectedTrainrun !== null) {
+-      connectedTrainIds = editorView.getConnectedTrainrunIds(selectedTrainrun);
+-    }
+-
++  static generateKey(
++    editorView: EditorView,
++    d: TrainrunSection,
++    ctx: TrainrunSectionKeyContext = createTrainrunSectionKeyContext(editorView),
++  ): string {
+     const isNonStopAtSource = d.getSourceNode().isNonStop(d);
+     const isNonStopAtTarget = d.getTargetNode().isNonStop(d);
+-    const isMuted = TrainrunSectionsView.isMuted(d, selectedTrainrun, connectedTrainIds);
+     const hiddenTagSource = TrainrunSectionsView.getHiddenTagForTime(
+       editorView,
+       d,
+@@ -48,18 +50,15 @@ export class TrainrunSectionViewObject {
+       d,
+       TrainrunSectionText.TrainrunSectionName,
+     );
+-    const hiddenTagDirectionArrows =
+-      !editorView.isTemporaryDisableFilteringOfItemsInViewEnabled() &&
+-      !editorView.isFilterDirectionArrowsEnabled();
+-    const hiddenTagAsymmetryArrows = !editorView.isFilterAsymmetryArrowsEnabled();
+     const cumulativeTravelTimeData = editorView.getCumulativeTravelTimeAndNodePath(
+       d,
+       "sourceToTarget",
+     );
+-    const activeTrafficSideType = editorView.getActiveTrafficSideType();
+     const cumulativeTravelTime =
+       cumulativeTravelTimeData[cumulativeTravelTimeData.length - 1].sumTravelTime;
+     const cumulativeBackwardTravelTime = editorView.getCumulativeTravelTime(d, "targetToSource");
++    const sourceFilters = ctx.getNodeFilters(d.getSourceNode());
++    const targetFilters = ctx.getNodeFilters(d.getTargetNode());
+ 
+     let key =
+       "#" +
+@@ -81,7 +80,7 @@ export class TrainrunSectionViewObject {
+       "_" +
+       cumulativeBackwardTravelTime +
+       "_" +
+-      editorView.getTimeDisplayPrecision() +
++      ctx.timeDisplayPrecision +
+       "_" +
+       d.getTargetDeparture() +
+       "_" +
+@@ -129,8 +128,6 @@ export class TrainrunSectionViewObject {
+       "_" +
+       isNonStopAtTarget +
+       "_" +
+-      isMuted +
+-      "_" +
+       hiddenTagSource +
+       "_" +
+       hiddenTagTarget +
+@@ -141,35 +138,35 @@ export class TrainrunSectionViewObject {
+       "_" +
+       hiddenTagTrainrunName +
+       "_" +
+-      hiddenTagDirectionArrows +
++      ctx.hiddenTagDirectionArrows +
+       "_" +
+-      hiddenTagAsymmetryArrows +
++      ctx.hiddenTagAsymmetryArrows +
+       "_" +
+-      activeTrafficSideType +
++      ctx.activeTrafficSideType +
+       "_" +
+-      editorView.isTemporaryDisableFilteringOfItemsInViewEnabled() +
++      ctx.isTemporaryDisableFilteringOfItemsInViewEnabled +
+       "_" +
+-      editorView.isFilterShowNonStopTimeEnabled() +
++      ctx.isFilterShowNonStopTimeEnabled +
+       "_" +
+-      editorView.checkFilterNonStopNode(d.getSourceNode()) +
++      sourceFilters.checkFilterNonStop +
+       "_" +
+-      editorView.checkFilterNonStopNode(d.getTargetNode()) +
++      targetFilters.checkFilterNonStop +
+       "_" +
+-      editorView.isJunctionNode(d.getSourceNode()) +
++      sourceFilters.isJunction +
+       "_" +
+-      editorView.isJunctionNode(d.getTargetNode()) +
++      targetFilters.isJunction +
+       "_" +
+-      editorView.checkFilterNode(d.getSourceNode()) +
++      sourceFilters.checkFilter +
+       "_" +
+-      editorView.checkFilterNode(d.getTargetNode()) +
++      targetFilters.checkFilter +
+       "_" +
+-      editorView.isFilterDirectionArrowsEnabled() +
++      ctx.isFilterDirectionArrowsEnabled +
+       "_" +
+-      editorView.displayNodesFullName() +
++      ctx.displayNodesFullName +
+       "_" +
+-      editorView.getLevelOfDetail() +
++      ctx.levelOfDetail +
+       "_" +
+-      editorView.trainrunSectionPreviewLineView.getVariantIsWritable() +
++      ctx.variantIsWritable +
+       "_" +
+       editorView.getActiveSectionRenderingStyle() +
+       "_" +
+@@ -178,10 +175,11 @@ export class TrainrunSectionViewObject {
+       d.getSourceNode().getNodeWidth();
+ 
+     cumulativeTravelTimeData.forEach((data) => {
++      const filters = ctx.getNodeFilters(data.node);
+       key += "_" + data.node.getId();
+-      key += "_" + editorView.isJunctionNode(data.node);
+-      key += "_" + editorView.checkFilterNonStopNode(data.node);
+-      key += "_" + editorView.checkFilterNode(data.node);
++      key += "_" + filters.isJunction;
++      key += "_" + filters.checkFilterNonStop;
++      key += "_" + filters.checkFilter;
+     });
+ 
+     d.getPath().forEach((p) => {
+diff --git a/src/app/view/editor-main-view/data-views/trainrunsection.key.context.ts b/src/app/view/editor-main-view/data-views/trainrunsection.key.context.ts
+new file mode 100644
+index 0000000..2037795
+--- /dev/null
++++ b/src/app/view/editor-main-view/data-views/trainrunsection.key.context.ts
+@@ -0,0 +1,60 @@
++import {Node} from "../../../models/node.model";
++import {LevelOfDetail} from "../../../services/ui/level.of.detail.service";
++import {TrafficSide} from "../../../data-structures/business.data.structures";
++import {EditorView} from "./editor.view";
++
++export interface NodeFilters {
++  isJunction: boolean;
++  checkFilterNonStop: boolean;
++  checkFilter: boolean;
++}
++
++export interface TrainrunSectionKeyContext {
++  timeDisplayPrecision: number;
++  hiddenTagDirectionArrows: boolean;
++  hiddenTagAsymmetryArrows: boolean;
++  activeTrafficSideType: TrafficSide;
++  isTemporaryDisableFilteringOfItemsInViewEnabled: boolean;
++  isFilterShowNonStopTimeEnabled: boolean;
++  isFilterDirectionArrowsEnabled: boolean;
++  displayNodesFullName: boolean;
++  levelOfDetail: LevelOfDetail;
++  variantIsWritable: boolean;
++  getNodeFilters: (node: Node) => NodeFilters;
++}
++
++// Values shared by all trainrun section keys of one rendering pass, computed once
++export const createTrainrunSectionKeyContext = (
++  editorView: EditorView,
++): TrainrunSectionKeyContext => {
++  const isTemporaryDisableFilteringOfItemsInViewEnabled =
++    editorView.isTemporaryDisableFilteringOfItemsInViewEnabled();
++  const isFilterDirectionArrowsEnabled = editorView.isFilterDirectionArrowsEnabled();
++  const nodeFilters = new Map<number, NodeFilters>();
++
++  return {
++    timeDisplayPrecision: editorView.getTimeDisplayPrecision(),
++    hiddenTagDirectionArrows:
++      !isTemporaryDisableFilteringOfItemsInViewEnabled && !isFilterDirectionArrowsEnabled,
++    hiddenTagAsymmetryArrows: !editorView.isFilterAsymmetryArrowsEnabled(),
++    activeTrafficSideType: editorView.getActiveTrafficSideType(),
++    isTemporaryDisableFilteringOfItemsInViewEnabled,
++    isFilterShowNonStopTimeEnabled: editorView.isFilterShowNonStopTimeEnabled(),
++    isFilterDirectionArrowsEnabled,
++    displayNodesFullName: editorView.displayNodesFullName(),
++    levelOfDetail: editorView.getLevelOfDetail(),
++    variantIsWritable: editorView.trainrunSectionPreviewLineView.getVariantIsWritable(),
++    getNodeFilters: (node: Node) => {
++      let filters = nodeFilters.get(node.getId());
++      if (!filters) {
++        filters = {
++          isJunction: editorView.isJunctionNode(node),
++          checkFilterNonStop: editorView.checkFilterNonStopNode(node),
++          checkFilter: editorView.checkFilterNode(node),
++        };
++        nodeFilters.set(node.getId(), filters);
++      }
++      return filters;
++    },
++  };
++};
+diff --git a/src/app/view/editor-main-view/data-views/trainrunsections.view.ts b/src/app/view/editor-main-view/data-views/trainrunsections.view.ts
+index 053aa6e..a826455 100644
+--- a/src/app/view/editor-main-view/data-views/trainrunsections.view.ts
++++ b/src/app/view/editor-main-view/data-views/trainrunsections.view.ts
+@@ -28,6 +28,9 @@ import {DragIntermediateStopInfo, PreviewLineMode} from "./trainrunsection.previ
+ import {MathUtils} from "../../../utils/math";
+ import {Trainrun} from "../../../models/trainrun.model";
+ import {TrainrunSectionViewObject} from "./trainrunSectionViewObject";
++import {createTrainrunSectionKeyContext} from "./trainrunsection.key.context";
++import {createLayerCache} from "./viewport.render.cache";
++import {MUTEABLE_CLASS, updateMuted} from "./muted.update";
+ import {Node} from "../../../models/node.model";
+ import {EditorMode} from "../../editor-menu/editor-mode";
+ import {InformSelectedTrainrunClick} from "../../../services/data/trainrunsection.service";
+@@ -1028,6 +1031,7 @@ export class TrainrunSectionsView {
+             connectedTrainIds,
+           ),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .attr(StaticDomTags.EDGE_ID, (d: TrainrunSectionViewObject) => d.trainrunSection.getId())
+       .attr(StaticDomTags.EDGE_LINE_LINE_ID, (d: TrainrunSectionViewObject) =>
+         d.trainrunSection.getTrainrun().getId(),
+@@ -1162,6 +1166,7 @@ export class TrainrunSectionsView {
+           TrainrunSectionsView.isSectionSelected(d.trainrunSection),
+         )
+         .classed(StaticDomTags.TAG_LINE_ARROW_EDITOR, true)
++        .classed(MUTEABLE_CLASS, true)
+         .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+           TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+         )
+@@ -1232,6 +1237,7 @@ export class TrainrunSectionsView {
+           d.trainrunSection.getTrainrun().selected(),
+         )
+         .classed(StaticDomTags.TAG_LINE_ARROW_EDITOR, true)
++        .classed(MUTEABLE_CLASS, true)
+         .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+           TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+         )
+@@ -1271,6 +1277,7 @@ export class TrainrunSectionsView {
+             connectedTrainIds,
+           ),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .attr(StaticDomTags.EDGE_ID, (d: TrainrunSectionViewObject) => d.trainrunSection.getId())
+       .attr(StaticDomTags.EDGE_LINE_LINE_ID, (d: TrainrunSectionViewObject) =>
+         d.trainrunSection.getTrainrun().getId(),
+@@ -1362,6 +1369,7 @@ export class TrainrunSectionsView {
+       .classed(StaticDomTags.TAG_HIDDEN, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.getNode(d.trainrunSection, atSource).isNonStop(d.trainrunSection),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+       )
+@@ -1456,7 +1464,7 @@ export class TrainrunSectionsView {
+         const trans = node.getTransitionFromPortId(port.getId());
+         return trans !== undefined;
+       })
+-
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+       )
+@@ -1549,6 +1557,7 @@ export class TrainrunSectionsView {
+       .classed(StaticDomTags.TAG_SELECTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isSectionSelected(d.trainrunSection),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+       )
+@@ -1660,6 +1669,7 @@ export class TrainrunSectionsView {
+       .classed(StaticDomTags.TAG_SELECTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isSectionSelected(d.trainrunSection),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_MUTED, (d: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
+       )
+@@ -1715,6 +1725,7 @@ export class TrainrunSectionsView {
+         ),
+       )
+       .text(numberOfStops)
++      .classed(MUTEABLE_CLASS, true)
+       .classed(
+         StaticDomTags.TAG_MUTED,
+         TrainrunSectionsView.isMuted(trainrunSection, selectedTrainrun, connectedTrainIds),
+@@ -1823,20 +1834,30 @@ export class TrainrunSectionsView {
+     inputTrainrunSections: TrainrunSection[],
+   ): TrainrunSectionViewObject[] {
+     const viewTrainrunSectionDataObjects: TrainrunSectionViewObject[] = [];
++    const ctx = createTrainrunSectionKeyContext(editorView);
+     inputTrainrunSections.forEach((d: TrainrunSection) => {
+-      viewTrainrunSectionDataObjects.push(new TrainrunSectionViewObject(editorView, d));
++      viewTrainrunSectionDataObjects.push(new TrainrunSectionViewObject(editorView, d, ctx));
+     });
+     return viewTrainrunSectionDataObjects;
+   }
+ 
+-  displayTrainrunSection(trainrunSections: TrainrunSection[]) {
++  private cache = createLayerCache<TrainrunSection, TrainrunSectionViewObject>();
++
++  displayForViewport() {
++    this.displayTrainrunSection(this.cache.items(), true);
++  }
++
++  displayTrainrunSection(trainrunSections: TrainrunSection[], viewportOnly = false) {
++    this.cache.start(trainrunSections, viewportOnly, this.editorView.getLevelOfDetail());
+     const selectedTrainrun: Trainrun = this.editorView.getSelectedTrainrun();
+     let connectedTrainIds: number[] = [];
+     if (selectedTrainrun !== null) {
+       connectedTrainIds = this.editorView.getConnectedTrainrunIds(selectedTrainrun);
+     }
+     // Node sizes depend on the displayed node names
+-    trainrunSections.forEach((trainrunSection) => trainrunSection.routeEdgeAndPlaceText());
++    if (!viewportOnly) {
++      trainrunSections.forEach((trainrunSection) => trainrunSection.routeEdgeAndPlaceText());
++    }
+ 
+     const filteredTrainrunSections = trainrunSections.filter(
+       (trainrunSection: TrainrunSection) =>
+@@ -1847,9 +1868,14 @@ export class TrainrunSectionsView {
+     const group = this.trainrunSectionGroup
+       .selectAll<SVGElement, TrainrunSectionViewObject>(StaticDomTags.EDGE_ROOT_CONTAINER_DOM_REF)
+       .data(
+-        this.createViewTrainrunSectionDataObjects(this.editorView, filteredTrainrunSections),
++        this.cache.getAll(filteredTrainrunSections, (missing) =>
++          this.createViewTrainrunSectionDataObjects(this.editorView, missing),
++        ),
+         (d: TrainrunSectionViewObject) => d.key,
+       );
++    updateMuted(group, (d) =>
++      TrainrunSectionsView.isMuted(d.trainrunSection, selectedTrainrun, connectedTrainIds),
++    );
+ 
+     const edgeRootContainerEnter = group
+       .enter()
+@@ -2730,6 +2756,7 @@ export class TrainrunSectionsView {
+       .attr("r", TRAINRUN_SECTION_STOP_RADIUS)
+       .attr(StaticDomTags.EDGE_LINE_STOPS_INDEX, stopIndex)
+       .attr("numberOfStops", numberOfStops)
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_MUTED, (t: TrainrunSectionViewObject) =>
+         TrainrunSectionsView.isMuted(t.trainrunSection, selectedTrainrun, connectedTrainIds),
+       )
+diff --git a/src/app/view/editor-main-view/data-views/transitionViewObject.ts b/src/app/view/editor-main-view/data-views/transitionViewObject.ts
+index 279ddf6..1d86bdf 100644
+--- a/src/app/view/editor-main-view/data-views/transitionViewObject.ts
++++ b/src/app/view/editor-main-view/data-views/transitionViewObject.ts
+@@ -10,7 +10,6 @@ export class TransitionViewObject {
+   constructor(
+     private editorView: EditorView,
+     public transition: Transition,
+-    private isMuted: boolean = false,
+   ) {
+     const node = editorView.getNodeFromTransition(transition);
+     const port1 = node.getPort(transition.getPortId1());
+@@ -50,8 +49,6 @@ export class TransitionViewObject {
+       "_" +
+       this.editorView.isTemporaryDisableFilteringOfItemsInViewEnabled() +
+       "_" +
+-      this.isMuted +
+-      "_" +
+       this.editorView.trainrunSectionPreviewLineView.getVariantIsWritable();
+ 
+     this.path.forEach((p) => {
+diff --git a/src/app/view/editor-main-view/data-views/transitions.view.ts b/src/app/view/editor-main-view/data-views/transitions.view.ts
+index c8028b4..ed07fe7 100644
+--- a/src/app/view/editor-main-view/data-views/transitions.view.ts
++++ b/src/app/view/editor-main-view/data-views/transitions.view.ts
+@@ -9,6 +9,7 @@ import {DragTransitionInfo, PreviewLineMode} from "./trainrunsection.previewline
+ import {Vec2D} from "../../../utils/vec2D";
+ import {TransitionViewObject} from "./transitionViewObject";
+ import {LinePatternRefs} from "../../../data-structures/business.data.structures";
++import {MUTEABLE_CLASS, updateMuted} from "./muted.update";
+ 
+ export class TransitionsView {
+   transitionsGroup: d3.Selection<SVGGElement, undefined, Element, undefined>;
+@@ -65,18 +66,10 @@ export class TransitionsView {
+   static createTransitionViewObjects(
+     editorView: EditorView,
+     inputTransitions: Transition[],
+-    selectedTrainrun: Trainrun,
+-    connectedTrainrunIds: number[],
+   ): TransitionViewObject[] {
+     const viewTransitionViewObjects: TransitionViewObject[] = [];
+     inputTransitions.forEach((transition: Transition) => {
+-      viewTransitionViewObjects.push(
+-        new TransitionViewObject(
+-          editorView,
+-          transition,
+-          TransitionsView.isMuted(transition.getTrainrun(), selectedTrainrun, connectedTrainrunIds),
+-        ),
+-      );
++      viewTransitionViewObjects.push(new TransitionViewObject(editorView, transition));
+     });
+     return viewTransitionViewObjects;
+   }
+@@ -107,6 +100,7 @@ export class TransitionsView {
+             connectedTrainIds,
+           ),
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .attr(StaticDomTags.TRANSITION_TRAINRUNSECTION_ID1, (t: TransitionViewObject) => {
+         const n: Node = editorView.getNodeFromTransition(t.transition);
+         return "" + n.getPort(t.transition.getPortId1()).getTrainrunSection().getId();
+@@ -140,6 +134,7 @@ export class TransitionsView {
+             connectedTrainIds,
+           )}`,
+       )
++      .classed(MUTEABLE_CLASS, true)
+       .classed(StaticDomTags.TAG_SELECTED, (t: TransitionViewObject) =>
+         t.transition.getTrainrun().selected(),
+       )
+@@ -185,7 +180,14 @@ export class TransitionsView {
+     return this.editorView.filterTrainrun(trainrun) && this.editorView.checkFilterNode(node);
+   }
+ 
++  private lastTransitions: Transition[] = [];
++
++  displayForViewport() {
++    this.displayTransitions(this.lastTransitions);
++  }
++
+   displayTransitions(inputTransitions: Transition[]) {
++    this.lastTransitions = inputTransitions;
+     const selectedTrainrun: Trainrun = this.editorView.getSelectedTrainrun();
+     let connectedTrainIds: number[] = [];
+     if (selectedTrainrun !== null) {
+@@ -221,14 +223,12 @@ export class TransitionsView {
+     const transitionsGroup = rootGroup
+       .selectAll<SVGElement, TransitionViewObject>(StaticDomTags.TRANSITION_ROOT_CONTAINER_DOM_REF)
+       .data(
+-        TransitionsView.createTransitionViewObjects(
+-          this.editorView,
+-          transitions,
+-          selectedTrainrun,
+-          connectedTrainIds,
+-        ),
++        TransitionsView.createTransitionViewObjects(this.editorView, transitions),
+         (t: TransitionViewObject) => t.key,
+       );
++    updateMuted(transitionsGroup, (t) =>
++      TransitionsView.isMuted(t.transition.getTrainrun(), selectedTrainrun, connectedTrainIds),
++    );
+ 
+     const grpEnter = transitionsGroup
+       .enter()
+diff --git a/src/app/view/editor-main-view/data-views/viewport.render.cache.spec.ts b/src/app/view/editor-main-view/data-views/viewport.render.cache.spec.ts
+new file mode 100644
+index 0000000..dbe8779
+--- /dev/null
++++ b/src/app/view/editor-main-view/data-views/viewport.render.cache.spec.ts
+@@ -0,0 +1,31 @@
++import {LevelOfDetail} from "../../../services/ui/level.of.detail.service";
++import {createLayerCache} from "./viewport.render.cache";
++
++describe("createLayerCache", () => {
++  // A layer with two items. Each display starts the cache, then gets one view object per item.
++  // A new view object is a copy of its item, so we can check if it was reused or recreated.
++  const items = [{id: "a"}, {id: "b"}];
++  const cache = createLayerCache<{id: string}, {id: string}>();
++  const display = (viewportOnly: boolean, levelOfDetail = LevelOfDetail.FULL) => {
++    cache.start(items, viewportOnly, levelOfDetail);
++    return cache.getAll(items, (missing) => missing.map((item) => ({...item})));
++  };
++
++  it("reuses view objects on viewport only displays", () => {
++    const before = display(false);
++    const after = display(true);
++    expect(after[0]).toBe(before[0]);
++  });
++
++  it("recreates view objects on data changes", () => {
++    const before = display(false);
++    const after = display(false);
++    expect(after[0]).not.toBe(before[0]);
++  });
++
++  it("recreates view objects on level of detail changes", () => {
++    const before = display(false, LevelOfDetail.FULL);
++    const after = display(true, LevelOfDetail.LEVEL3);
++    expect(after[0]).not.toBe(before[0]);
++  });
++});
+diff --git a/src/app/view/editor-main-view/data-views/viewport.render.cache.ts b/src/app/view/editor-main-view/data-views/viewport.render.cache.ts
+new file mode 100644
+index 0000000..a6b5f2b
+--- /dev/null
++++ b/src/app/view/editor-main-view/data-views/viewport.render.cache.ts
+@@ -0,0 +1,30 @@
++import {LevelOfDetail} from "../../../services/ui/level.of.detail.service";
++
++// What a layer last displayed, and its view objects, so that a viewport change only culls them
++// again, without recomputing the view objects of unchanged data
++export interface LayerCache<T extends object, V> {
++  items: () => T[];
++  start: (items: T[], viewportOnly: boolean, levelOfDetail: LevelOfDetail) => void;
++  getAll: (items: T[], create: (missing: T[]) => V[]) => V[];
++}
++
++export const createLayerCache = <T extends object, V>(): LayerCache<T, V> => {
++  let lastItems: T[] = [];
++  let lastLevelOfDetail: LevelOfDetail | undefined;
++  let objects = new WeakMap<T, V>();
++  return {
++    items: () => lastItems,
++    // Drops the view objects, unless only the viewport changed. View object keys depend on the
++    // level of detail, and zooming can change it: drop them too when it changes.
++    start: (items, viewportOnly, levelOfDetail) => {
++      if (!viewportOnly || levelOfDetail !== lastLevelOfDetail) objects = new WeakMap();
++      lastItems = items;
++      lastLevelOfDetail = levelOfDetail;
++    },
++    getAll: (items, create) => {
++      const missing = items.filter((item) => !objects.has(item));
++      create(missing).forEach((object, i) => objects.set(missing[i], object));
++      return items.map((item) => objects.get(item));
++    },
++  };
++};
+diff --git a/src/app/view/editor-main-view/editor-main-view.component.ts b/src/app/view/editor-main-view/editor-main-view.component.ts
+index b3473fc..2c5c0a3 100644
+--- a/src/app/view/editor-main-view/editor-main-view.component.ts
++++ b/src/app/view/editor-main-view/editor-main-view.component.ts
+@@ -535,29 +535,29 @@ export class EditorMainViewComponent implements AfterViewInit, OnDestroy {
+   private subscribeViewToServices() {
+     this.nodeService.nodes.pipe(takeUntil(this.destroyed)).subscribe((updatedNodes) => {
+       this.editorView.nodesView.displayNodes(updatedNodes);
+-      this.editorView.postDisplayRendering();
++      this.editorView.requestPostDisplayRendering();
+     });
+ 
+     this.nodeService.transitions.pipe(takeUntil(this.destroyed)).subscribe((updatedTransitions) => {
+       this.editorView.transitionsView.displayTransitions(updatedTransitions);
+-      this.editorView.postDisplayRendering();
++      this.editorView.requestPostDisplayRendering();
+     });
+ 
+     this.nodeService.connections.pipe(takeUntil(this.destroyed)).subscribe((updatedConnections) => {
+       this.editorView.connectionsView.displayConnections(updatedConnections);
+-      this.editorView.postDisplayRendering();
++      this.editorView.requestPostDisplayRendering();
+     });
+ 
+     this.trainrunSectionService.trainrunSections
+       .pipe(takeUntil(this.destroyed))
+       .subscribe((updatedTrainrunSections) => {
+         this.editorView.trainrunSectionsView.displayTrainrunSection(updatedTrainrunSections);
+-        this.editorView.postDisplayRendering();
++        this.editorView.requestPostDisplayRendering();
+       });
+ 
+     this.noteService.notes.pipe(takeUntil(this.destroyed)).subscribe((updatedNotes) => {
+       this.editorView.notesView.displayNotes(updatedNotes);
+-      this.editorView.postDisplayRendering();
++      this.editorView.requestPostDisplayRendering();
+     });
+ 
+     this.nodeService.nodes.pipe(takeUntil(this.destroyed)).subscribe(() => {
