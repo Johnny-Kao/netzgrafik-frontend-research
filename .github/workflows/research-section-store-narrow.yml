@@ -54,7 +54,7 @@ jobs:
           echo '21fbd06d20a9e271231a9535cf91f0aeb66f90cd2561bef59aedbd7b551cdcef  research/section-store-narrow.patch' | sha256sum -c -
           echo '6c4414c331f99b05cf341ae183e3647f943aa1904a7eb81b747bbd0f518079a9  research/section-store-1522-ported.patch' | sha256sum -c -
           echo '53b997d1d2a583e32157a60abd70266cb12d4d9a2d929c52bbb1ac537e017674  research/section-store-1522-narrow.patch' | sha256sum -c -
-          echo 'ad161beaa19abf98612bba1b3e25d99a5da999bf4a5c38e48fe444459d3  research/section-store-1522-combined.patch' | sha256sum -c -
+          echo 'ad161beaa19abf98612bba1b3e25d99a5da999bf4a5c38e54b8e48fe444459d3  research/section-store-1522-combined.patch' | sha256sum -c -
           git -C ../narrow apply --check "$PWD/research/section-store-narrow.patch"
           git -C ../narrow apply "$PWD/research/section-store-narrow.patch"
           git -C ../ported apply "$PWD/research/section-store-1522-ported.patch"
