@@ -25,7 +25,7 @@ for key in sorted(records[variants[0]]):
     assert len({r["calls"] for r in rows}) == 1, key
     original = rows[0]["samples"] + rows[5]["samples"]
     base = rows[1]["samples"] + rows[4]["samples"]
-    cand = rows[1]["samples"] + rows[2]["samples"]
+    cand = rows[2]["samples"] + rows[3]["samples"]
     b, c = statistics.median(base), statistics.median(cand)
     print(f"{key[0]},{key[1]},{key[2]},{rows[0]['calls']},{statistics.median(original):.3f},{b:.3f},{c:.3f},{(c/b-1)*100:+.2f},{min(base):.3f}-{max(base):.3f},{min(cand):.3f}-{max(cand):.3f}")
 print("ORDERED_VISIBILITY_EQUIVALENCE=48/48")
