@@ -108,6 +108,32 @@ describe("FilterService", () => {
     );
   }
 
+  it("skips label lookups for trainruns rejected by each cheap filter", () => {
+    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+    const train = trainrunService.getTrainruns().find((item) => item.getLabelIds().length > 0);
+    expect(train).toBeDefined();
+    if (!train) return;
+    const initial = filterService.getActiveFilterSetting();
+    const lookups = spyOn(labelService, "getLabelsFromIds").and.callThrough();
+    const rejectors = [
+      () => filterService.disableFilterTrainrunFrequency(train.getTrainrunFrequency()),
+      () => filterService.disableFilterTrainrunCategory(train.getTrainrunCategory()),
+      () => filterService.disableFilterTrainrunTimeCategory(train.getTrainrunTimeCategory()),
+      () => filterService.disableFilterDirection(train.getDirection()),
+    ];
+    for (const reject of rejectors) {
+      filterService.setActiveFilterSetting(initial);
+      reject();
+      lookups.calls.reset();
+      expect(filterService.filterTrainrun(train)).toBeFalse();
+      expect(lookups).not.toHaveBeenCalled();
+    }
+    filterService.setActiveFilterSetting(initial);
+    lookups.calls.reset();
+    expect(filterService.filterTrainrun(train)).toBe(baselineFilter(train));
+    expect(lookups).toHaveBeenCalled();
+  });
+
   function symmetryMode(mode: number) {
     filterService.resetFilterSymmetry();
     if (!(mode & 1)) filterService.disableFilterSymmetry(true);
@@ -143,7 +169,8 @@ describe("FilterService", () => {
       settings.filterDirection = original.directions.filter(
         (value) => !(mask & 8) || value !== first.getDirection(),
       );
-      filterService.setFilterTrainrunLabels(mask & 16 ? [] : original.labels);
+      settings.filterTrainrunLabels = mask & 16 ? [...first.getLabelIds()] : original.labels;
+      filterService.setActiveFilterSetting(settings);
       for (let mode = 0; mode < 4; mode++) {
         symmetryMode(mode);
         if (mask & 32) filterService.toggleTemporaryDisableFilteringOfItemsInView();
