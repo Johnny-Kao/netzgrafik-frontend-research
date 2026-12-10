@@ -393,11 +393,11 @@ export class FilterService implements OnDestroy {
     }
     /* Implement user defined filtering */
     if (
-      !this.checkFilterTrainrunLabels(trainrun.getLabelIds()) ||
       !this.isFilterTrainrunFrequencyEnabled(trainrun.getTrainrunFrequency()) ||
       !this.isFilterTrainrunCategoryEnabled(trainrun.getTrainrunCategory()) ||
       !this.isFilterTrainrunTimeCategoryEnabled(trainrun.getTrainrunTimeCategory()) ||
-      !this.isFilterDirectionEnabled(trainrun.getDirection())
+      !this.isFilterDirectionEnabled(trainrun.getDirection()) ||
+      !this.checkFilterTrainrunLabels(trainrun.getLabelIds())
     ) {
       return false;
     }
