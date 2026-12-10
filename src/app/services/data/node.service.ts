@@ -1095,12 +1095,14 @@ export class NodeService implements OnDestroy {
     trainrun: Trainrun,
     section?: TrainrunSection,
   ) {
-    const nodes = [sourceNode, targetNode];
     // A section-local repair uses its existing eligibility rule.
     // A trainrun-wide repair preserves the number of attempts determined before pairing.
     const attempts = section
       ? 1
-      : nodes.filter((node) => node.getFreePortsForTrainrun(trainrun.getId()).length > 1).length;
+      : Number(sourceNode.getFreePortsForTrainrun(trainrun.getId()).length > 1) +
+        Number(targetNode.getFreePortsForTrainrun(trainrun.getId()).length > 1);
+    if (attempts === 0) return;
+    const nodes = [sourceNode, targetNode];
     for (let i = 0; i < attempts; i++) {
       for (const node of nodes) {
         if (!section || this.isConditionToAddTransitionFullfilled(node, section)) {
