@@ -1,0 +1,75 @@
+name: Research 1421 no cache and filter interaction
+on:
+  push:
+    branches: [research/section-store-1421]
+    paths:
+      - '.github/workflows/research-section-store-round2.yml'
+      - 'research/section-store-round2*.py'
+      - 'research/filter1615-exact.patch'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-section-store-round2
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Exact source and dataset
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 34ce5f7d8ae02e5f0714b7180fb9379622d572e9 HEAD
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          npm clean-install
+      - name: Four native configurations and paired workload benchmarks
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/section1421-round2"
+          mkdir -p "$results"
+          touch "$results/status.tsv"
+          node --version > "$results/environment.txt"
+          google-chrome --version >> "$results/environment.txt"
+          lscpu >> "$results/environment.txt"
+          git rev-parse HEAD >> "$results/environment.txt"
+          modes=(baseline array filter1615 combined)
+          run() {
+            local mode="$1" phase="$2"; shift 2
+            local rc=0
+            /usr/bin/time -v -o "$results/$mode-$phase.time" "$@" > "$results/$mode-$phase.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\n' "$mode" "$phase" "$rc" | tee -a "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then tail -40 "$results/$mode-$phase.log"; fi
+          }
+          for mode in "${modes[@]}"; do
+            python3 research/section-store-round2.py "$mode"
+            git diff -- src/app/services/data/trainrunsection.service.ts src/app/services/ui/filter.service.ts src/app/services/ui/filter.service.spec.ts > "$results/$mode.patch"
+            git hash-object src/app/services/data/trainrunsection.service.ts src/app/services/ui/filter.service.ts src/app/services/ui/filter.service.spec.ts > "$results/$mode.blobs"
+            run "$mode" native npm test -- --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            run "$mode" bench-1 npm run benchmark -- --include=src/benchmarks/section-store-round2.benchmark.spec.ts --karma-config=karma.section-store-round2-benchmark.cjs
+          done
+          for ((i=${#modes[@]}-1;i>=0;i--)); do
+            mode="${modes[$i]}"
+            python3 research/section-store-round2.py "$mode"
+            git hash-object src/app/services/data/trainrunsection.service.ts src/app/services/ui/filter.service.ts src/app/services/ui/filter.service.spec.ts | diff - "$results/$mode.blobs"
+            run "$mode" bench-2 npm run benchmark -- --include=src/benchmarks/section-store-round2.benchmark.spec.ts --karma-config=karma.section-store-round2-benchmark.cjs
+          done
+          python3 research/section-store-round2.py baseline
+          git diff --exit-code -- src/app/services/data/trainrunsection.service.ts src/app/services/ui/filter.service.ts src/app/services/ui/filter.service.spec.ts
+          python3 research/section-store-round2-compare.py "$results" | tee "$results/summary.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: section-store-1421-round2
+          path: ${{ runner.temp }}/section1421-round2
+          if-no-files-found: warn
