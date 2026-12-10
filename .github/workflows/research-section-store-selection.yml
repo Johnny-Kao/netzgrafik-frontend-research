@@ -1,0 +1,83 @@
+name: Research 1421 selected render lookup elimination
+on:
+  push:
+    branches: [research/section-store-1421]
+    paths:
+      - '.github/workflows/research-section-store-selection.yml'
+      - 'research/section-store-selection*.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-section-store-selection
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Pinned fixture and dependencies
+        run: |
+          set -euo pipefail
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          npm clean-install
+      - name: Native suite and mirrored selected render comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/section1421-selection"
+          mkdir -p "$results"
+          touch "$results/status.tsv"
+          node --version > "$results/environment.txt"
+          google-chrome --version >> "$results/environment.txt"
+          lscpu >> "$results/environment.txt"
+          git rev-parse HEAD >> "$results/environment.txt"
+          modes=(filter1615 final selection)
+          probe=src/app/view/editor-main-view/data-views/section-store-call-frequency.research.spec.ts
+          files=(src/app/view/editor-main-view/data-views/trainrunSectionViewObject.ts src/app/view/editor-main-view/data-views/trainrunsections.view.ts src/app/view/editor-main-view/data-views/data.view.spec.ts)
+          run() {
+            local mode="$1" phase="$2"; shift 2
+            local rc=0
+            /usr/bin/time -v -o "$results/$mode-$phase.time" "$@" > "$results/$mode-$phase.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\n' "$mode" "$phase" "$rc" | tee -a "$results/status.tsv"
+            if [ "$rc" -ne 0 ]; then tail -40 "$results/$mode-$phase.log"; fi
+          }
+          for mode in "${modes[@]}"; do
+            python3 research/section-store-selection.py "$mode"
+            git diff -- src/app > "$results/$mode.patch"
+            git diff -- src/app | sha256sum > "$results/$mode.sha"
+            run "$mode" native npm test -- --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            python3 research/section-store-selection-probe.py "$mode"
+            run "$mode" probe-1 npm test -- --include="$probe" --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            rm "$probe"
+          done
+          for ((i=${#modes[@]}-1;i>=0;i--)); do
+            mode="${modes[$i]}"
+            python3 research/section-store-selection.py "$mode"
+            git diff -- src/app | sha256sum | diff - "$results/$mode.sha"
+            python3 research/section-store-selection-probe.py "$mode"
+            run "$mode" probe-2 npm test -- --include="$probe" --watch=false --code-coverage=false --karma-config=karma.section-store-round2.cjs
+            rm "$probe"
+          done
+          python3 research/section-store-selection.py selection
+          git diff -- src/app | sha256sum | diff - "$results/selection.sha"
+          run selection null npm run lint:null
+          run selection lint node_modules/.bin/eslint "${files[@]}"
+          run selection format node_modules/.bin/oxfmt --check "${files[@]}"
+          git diff --numstat -- src/app > "$results/selection-loc.tsv"
+          python3 research/section-store-selection-compare.py "$results" | tee "$results/summary.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: section-store-1421-selection
+          path: ${{ runner.temp }}/section1421-selection
+          if-no-files-found: warn
