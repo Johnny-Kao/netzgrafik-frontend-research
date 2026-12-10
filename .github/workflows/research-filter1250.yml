@@ -1,16 +1,17 @@
-name: Filter symmetry 1250 consolidated research
+name: Filter order 1615 comparative research
 on:
   push:
-    branches: [research/filter-symmetry-1250]
+    branches: [research/filter-order-1615]
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  BASE: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+  ORIGINAL: 34ce5f7d8ae02e5f0714b7180fb9379622d572e9
+  BASE: 59d18512da0d06ddded83e481054b09f35bc0a69
 jobs:
   consolidated:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,8 +62,10 @@ jobs:
           runcheck baseline-native npm test
           restore_candidate
           # Same runner, same harness, alternating production blobs. No spy or copied solver in timed path.
-          for variant in baseline-1 candidate-1 candidate-2 baseline-2; do
-            if [[ "$variant" == baseline-* ]]; then
+          for variant in original-1 baseline-1 candidate-1 candidate-2 baseline-2 original-2; do
+            if [[ "$variant" == original-* ]]; then
+              git restore --source="$ORIGINAL" --worktree "$source"
+            elif [[ "$variant" == baseline-* ]]; then
               git restore --source="$BASE" --worktree "$source"
             else
               restore_candidate
