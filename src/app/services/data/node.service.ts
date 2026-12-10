@@ -1095,21 +1095,40 @@ export class NodeService implements OnDestroy {
     trainrun: Trainrun,
     section?: TrainrunSection,
   ) {
-    // A section-local repair uses its existing eligibility rule.
-    // A trainrun-wide repair preserves the number of attempts determined before pairing.
-    const attempts = section
-      ? 1
-      : Number(sourceNode.getFreePortsForTrainrun(trainrun.getId()).length > 1) +
-        Number(targetNode.getFreePortsForTrainrun(trainrun.getId()).length > 1);
-    if (attempts === 0) return;
-    const nodes = [sourceNode, targetNode];
-    for (let i = 0; i < attempts; i++) {
-      for (const node of nodes) {
-        if (!section || this.isConditionToAddTransitionFullfilled(node, section)) {
-          this.addTransition(node, trainrun);
-        }
+    if (section) {
+      if (this.isConditionToAddTransitionFullfilled(sourceNode, section)) {
+        this.addTransition(sourceNode, trainrun);
+      }
+      if (this.isConditionToAddTransitionFullfilled(targetNode, section)) {
+        this.addTransition(targetNode, trainrun);
+      }
+      return;
+    }
+    const trainrunId = trainrun.getId();
+    const sourceNeedsRepair = this.hasTwoFreePorts(sourceNode, trainrunId);
+    const targetNeedsRepair = this.hasTwoFreePorts(targetNode, trainrunId);
+    if (sourceNeedsRepair) {
+      this.addTransition(sourceNode, trainrun);
+      this.addTransition(targetNode, trainrun);
+    }
+    if (targetNeedsRepair) {
+      this.addTransition(sourceNode, trainrun);
+      this.addTransition(targetNode, trainrun);
+    }
+  }
+
+  private hasTwoFreePorts(node: Node, trainrunId: number): boolean {
+    let count = 0;
+    for (const port of node.getPorts()) {
+      if (
+        port.getTrainrunSection().getTrainrunId() === trainrunId &&
+        node.getTransitionFromPortId(port.getId()) === undefined &&
+        ++count === 2
+      ) {
+        return true;
       }
     }
+    return false;
   }
 
   nodesUpdated() {
