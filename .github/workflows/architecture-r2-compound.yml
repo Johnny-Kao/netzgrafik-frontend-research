@@ -1,0 +1,53 @@
+name: Architecture R2 compound acceptance
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r2-compound.yml'
+      - 'research/architecture-readiness/r2-acceptance/architecture-compound.spec.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r2-compound-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+      - name: Compound filter, LOD and undo probes
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          cp ../research/research/architecture-readiness/r2-acceptance/architecture-compound.spec.ts src/app/services/ui/architecture-compound.spec.ts
+          npm test -- --include=src/app/services/ui/architecture-compound.spec.ts --code-coverage=false --reporters=dots 2>&1 | tee ../compound-acceptance.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r2h-compound-evidence
+          path: compound-acceptance.log
+          if-no-files-found: warn
