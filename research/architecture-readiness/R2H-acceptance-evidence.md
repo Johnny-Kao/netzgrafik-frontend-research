@@ -1,6 +1,6 @@
 # R2H — Acceptance evidence reconciliation
 
-Status: initiated, not signed off. R2G scoped PASS (3/3). Original 67 + expanded 22 = 89 scenario families in [R1C](R1C-acceptance-matrix.md). [Evidence ledger](r2-acceptance/coverage-inventory.json) preserves all IDs, action definitions, acceptance oracles, native test candidates and research-probe evidence. Initial research-only mapping: 16 partial, 73 not mapped; 0 fully closed against the complete R1C definition. This is not an estimate of actual native test coverage; all native candidates await case-level assertion review.
+Status: native Frontend and Backend suites PASS; assertion-level reconciliation remains open. R2G scoped PASS (3/3). Original 67 + expanded 22 = 89 scenario families in [R1C](R1C-acceptance-matrix.md). [Evidence ledger](r2-acceptance/coverage-inventory.json) preserves all IDs, action definitions, acceptance oracles, native test candidates and research-probe evidence. Initial research-only mapping: 16 partial, 73 not mapped; 0 fully closed against the complete R1C definition. This is not an estimate of actual native test coverage; all native candidates await case-level assertion review.
 
 ## Execution
 
@@ -14,3 +14,11 @@ Status: initiated, not signed off. R2G scoped PASS (3/3). Original 67 + expanded
 4. Report what remains unverified (full SG projection, all UI/branch combinations, integration across frontend/backend, production DB semantics, planner workflow and frequencies). No architecture sign-off by test count. Do not silently relax R1C criteria to close the gate.
 
 No production code changes, no upstream PR, no TO-BE choice. R2 can provide a documented technical baseline even with external user-frequency gap, but business sign-off must explicitly retain that gap. R3 is dependency and semantic requirement analysis; R4 architecture comparison; R5 validation; R6 migration planning.
+
+## Native execution results and first review
+
+GC #48866188889 completed successfully: frontend 670/670 (0 failed/skipped), backend 47/47 (6 unit, 41 integration; 0 failed/skipped). [All 717 individual case outcomes](evidence/R2H-native-cases.json). Frontend carries the same test-only lifecycle correction as R2F. Backend native H2/MockMvc verification is not PostgreSQL or frontend-to-backend E2E.
+
+[First assertion-reviewed ledger](evidence/R2H-coverage-review-01.json): 89 total, 32 partially evidenced, 57 not yet mapped, 0 fully closed. 17 native scenario families reviewed against actual source assertions and passed case outcomes; 16 research probe families previously partial, with one overlap. The 57 are an audit backlog, not proven missing tests. Do not conflate these status counts with automated coverage percentage.
+
+Next review: remaining native domain/integration test assertions, especially timetable edits, topology, labels, notes and resource semantics; then implement missing cross-view and end-to-end acceptance probes. No further CI launched merely to repeat the same suite. R2H remains open and R2 sign-off is not granted. No production code changed.
