@@ -256,12 +256,12 @@ describe("R2G connectivity, density and compound business scenarios",()=>{
       const observed=odCalls.calls.all().map(x=>JSON.stringify(x.returnValue));
       expect(observed.length).toBeGreaterThan(0);expect(observed.every(x=>x===original)).toBeTrue();
       odCalls.calls.reset();
-      pair(138,163);
+      pair(138,kind==="dense_shared_stations"?150:163);
       // Selection notifications are explicit in native bindings; scope update notification below.
       node.nodesUpdated();section.trainrunSectionsUpdated();
       const scoped=od.originDestinationData();
-      expect(scoped.some(r=>r.destinationId===163)).toBeTrue();
-      if(kind!=="dense_shared_stations")expect(JSON.stringify(scoped)).not.toEqual(original);
+      expect(scoped.some(r=>r.destinationId===(kind==="dense_shared_stations"?150:163))).toBeTrue();
+      expect(JSON.stringify(scoped)).not.toEqual(original);
       console.log("R2G_SCOPE "+JSON.stringify({kind,cosmeticCalls:observed.length,cosmeticEqual:true,scope:scoped,
         scopeChanged:JSON.stringify(scoped)!==original,scopeComputes:odCalls.calls.count()}));
       odComponent.ngOnDestroy();odComponent=undefined;
