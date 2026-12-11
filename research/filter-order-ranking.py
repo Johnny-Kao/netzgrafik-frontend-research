@@ -4,6 +4,7 @@ import itertools,json,re,statistics,subprocess,sys
 from pathlib import Path
 SOURCE=Path("src/app/services/ui/filter.service.ts")
 PROBE=Path("src/app/view/editor-main-view/data-views/section-store-call-frequency.research.spec.ts")
+# Mask counts verified against A-profile.log in artifact 16472450868.
 MASKS={"11111":2747546,"11011":39610,"10111":18440,"11101":12010,"11110":12010}
 NAMES=["label","frequency","category","time-category","direction"]
 A=(0,1,2,3,4)
@@ -32,7 +33,7 @@ def costprobe():
       (train:Trainrun)=>filterService.isFilterTrainrunTimeCategoryEnabled(train.getTrainrunTimeCategory()),
       (train:Trainrun)=>filterService.isFilterDirectionEnabled(train.getDirection()),
     ];
-    const samples:number[][]=checks.map(()=>[]);
+    const samples:number[][]=checks.map((): number[] => []);
     let sink=0;
     const measureCheck=(index:number,loops:number)=>{
       const check=checks[index];
