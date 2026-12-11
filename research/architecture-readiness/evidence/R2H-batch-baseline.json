@@ -1,0 +1,186 @@
+{
+  "runId": 48870926813,
+  "jobId": 150286878149,
+  "passed": 18,
+  "total": 18,
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "rows": [
+    {
+      "id": "X02",
+      "description": "label and group lifecycle",
+      "details": {
+        "labelId": 5,
+        "groupId": 2
+      }
+    },
+    {
+      "id": "X01",
+      "description": "station and trainrun search",
+      "details": {
+        "station": 0,
+        "trainrun": 0
+      }
+    },
+    {
+      "id": "L04-svg",
+      "description": "SVG export",
+      "details": {
+        "size": 89928,
+        "format": "L04-svg",
+        "lodRestored": true
+      }
+    },
+    {
+      "id": "G05",
+      "description": "empty and non-stop filter",
+      "details": {
+        "empty": 5,
+        "nonStop": []
+      }
+    },
+    {
+      "id": "X11",
+      "description": "OD penalty and CSV",
+      "details": {
+        "result": [
+          {
+            "penalty": 0,
+            "rows": 2,
+            "found": 2
+          },
+          {
+            "penalty": 15,
+            "rows": 2,
+            "found": 2
+          },
+          {
+            "penalty": 30,
+            "rows": 2,
+            "found": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "G03",
+      "description": "mixed symmetry filter",
+      "details": {
+        "symmetric": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "asymmetric": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "X14",
+      "description": "preview and autosave lifecycle",
+      "details": {
+        "disabled": 1,
+        "reload": 1,
+        "boundary": "local backend/version control stubs"
+      }
+    },
+    {
+      "id": "L04-png",
+      "description": "PNG export",
+      "details": {
+        "size": 63114,
+        "format": "L04-png",
+        "lodRestored": true
+      }
+    },
+    {
+      "id": "X08",
+      "description": "travel time creation",
+      "details": {
+        "fallback": 1,
+        "fixed": 1,
+        "existing": 10
+      }
+    },
+    {
+      "id": "X06",
+      "description": "traffic side and rendering style",
+      "details": {
+        "side": "rightHand",
+        "operations": 2
+      }
+    },
+    {
+      "id": "X22",
+      "description": "rejected invalid import",
+      "details": {
+        "rejected": 2,
+        "events": 0
+      }
+    },
+    {
+      "id": "X03",
+      "description": "note rich text and layer order",
+      "details": {
+        "a": 5,
+        "b": 6
+      }
+    },
+    {
+      "id": "E03",
+      "description": "dwell edit and propagation notifications",
+      "details": {
+        "dwell": {
+          "nodes": 1,
+          "sections": 0,
+          "ops": 0
+        },
+        "propagation": {
+          "nodes": 1,
+          "sections": 1,
+          "ops": 1
+        }
+      }
+    },
+    {
+      "id": "B06",
+      "description": "filtered keyboard select all and escape",
+      "details": {
+        "visible": 5,
+        "hidden": 8
+      }
+    },
+    {
+      "id": "X12",
+      "description": "filtered trainrun CSV",
+      "details": {
+        "all": 5,
+        "subset": 4
+      }
+    },
+    {
+      "id": "C06",
+      "description": "port ordering and topology roundtrip",
+      "details": {
+        "algorithms": 3
+      }
+    },
+    {
+      "id": "X10",
+      "description": "time slider service",
+      "details": {
+        "events": 5
+      }
+    },
+    {
+      "id": "X13",
+      "description": "print entry handler",
+      "details": {
+        "closeCalls": 1,
+        "printCalls": 1,
+        "boundary": "print handler stub"
+      }
+    }
+  ]
+}
