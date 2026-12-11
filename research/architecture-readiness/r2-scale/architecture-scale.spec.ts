@@ -51,7 +51,7 @@ import {SgStopService} from "../../streckengrafik/services/sg-stop-.service";
 // Independent replicas preserve topology and train lengths, not real network density/connectivity.
 function replicated(count: number): NetzgrafikDto {
   const result: any = structuredClone(demo);
-  if (result.nodes.some(n => n.connections.length) || result.freeFloatingTexts.length ||
+  if (result.nodes.some((n: any) => n.connections.length) || result.freeFloatingTexts.length ||
       result.labels.length || result.labelGroups.length) throw Error("Unexpected fixture shape");
   for (let i=1;i<count;i++) {
     const c: any = structuredClone(demo);
