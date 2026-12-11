@@ -1,0 +1,50 @@
+{
+  "runId": 48868329800,
+  "jobId": 150277645867,
+  "passed": 3,
+  "total": 3,
+  "rows": [
+    {
+      "scenario": "lod_thresholds",
+      "thresholds": 10,
+      "forcedFull": 10,
+      "dtoUnchanged": true
+    },
+    {
+      "scenario": "filter_override_and_saved_state",
+      "all": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "filtered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "savedId": 5,
+      "checks": [
+        "temporary override",
+        "restore",
+        "saved scope",
+        "reload"
+      ]
+    },
+    {
+      "scenario": "compound_undo",
+      "scope": [
+        0,
+        3,
+        4
+      ],
+      "trainId": 0,
+      "noteId": 4,
+      "originalStops": 0,
+      "noteCountRestored": true,
+      "dtoEqual": true
+    }
+  ]
+}
