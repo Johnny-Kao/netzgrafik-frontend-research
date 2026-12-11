@@ -49,7 +49,40 @@ jobs:
           git apply --check ../research/research/architecture-readiness/r2-deep/pr1521.patch
           git apply ../research/research/architecture-readiness/r2-deep/pr1521.patch
           git diff --stat
-      - name: Native suite before instrumentation
+      - name: Reproduce original test-order dependency
+        if: matrix.variant == 'baseline'
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          target=src/app/services/util/trainrunsection.helper.spec.ts
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s = p.read_text()
+          old = 'describe("single section on non-stop node", () => {'
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, 'fdescribe("single section on non-stop node", () => {', 1))
+          PY
+          set +e
+          npm test -- --include="$target" --code-coverage=false --reporters=dots 2>&1 | tee ../r2f-order-reproduction.log
+          code=${PIPESTATUS[0]}
+          set -e
+          git restore -- "$target"
+          test "$code" -ne 0
+          grep -E "beforeAll function failed|Cannot read properties of undefined" ../r2f-order-reproduction.log
+      - name: Normalize test-only fixture lifecycle in both variants
+        working-directory: baseline
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s = p.read_text()
+          old = "      beforeAll(() => {\n        dataService.loadNetzgrafikDto"
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, "      beforeEach(() => {\n        dataService.loadNetzgrafikDto", 1))
+          PY
+          git diff -- src/app/services/util/trainrunsection.helper.spec.ts
+      - name: Full suite with identical test-only lifecycle correction
         working-directory: baseline
         run: |
           set -o pipefail
@@ -77,6 +110,7 @@ jobs:
         with:
           name: r2f-resource-evidence-${{ matrix.variant }}
           path: |
+            r2f-order-reproduction.log
             native-r2f.log
             resource-baseline.log
             r2f-profiles/
