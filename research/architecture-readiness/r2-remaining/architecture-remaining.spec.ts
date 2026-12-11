@@ -62,6 +62,8 @@ describe("R2H remaining batch",()=>{
     const cull = new ViewportCullService(ui, node, note, section);
     const undo = new UndoService(data, train, filter);
     const autosave = new AutoSaveService(data);
+    // Real standalone version service; no variant selected, no backend requests.
+    const standaloneVersions = new VersionControlService(null, null, data, autosave, undo, new LogService(new LogPublishersService()));
 
     const copy = new CopyService(data, train, section, node, note, filter, ui, undo);
     const lod = new LevelOfDetailService(ui);
@@ -77,7 +79,7 @@ describe("R2H remaining batch",()=>{
     root.appendChild(svg);
     document.body.appendChild(root);
     const controller = new EditorMainViewComponent(node, section, train, filter, ui, note,
-      undefined, data, undo, copy, cull, lod, {getVariantIsWritable:()=>true} as any, position, layout);
+      undefined, data, undo, copy, cull, lod, standaloneVersions, position, layout);
     const view = controller.editorView;
     const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
@@ -215,7 +217,7 @@ describe("R2H remaining batch",()=>{
       console.log("R2H_REMAIN "+JSON.stringify({id,details}));
     }finally{
       for(const fn of clean.reverse())fn();
-      controller.ngOnDestroy();autosave.ngOnDestroy();undo.ngOnDestroy();cull.ngOnDestroy();lod.ngOnDestroy();
+      controller.ngOnDestroy();standaloneVersions.ngOnDestroy();autosave.ngOnDestroy();undo.ngOnDestroy();cull.ngOnDestroy();lod.ngOnDestroy();
       ui.ngOnDestroy();pk.ngOnDestroy();section.ngOnDestroy();data.ngOnDestroy();root.remove();
     }
  },30000);
