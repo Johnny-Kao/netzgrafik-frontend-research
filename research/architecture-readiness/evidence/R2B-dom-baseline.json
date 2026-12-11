@@ -1,0 +1,196 @@
+{
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "ab125ec83025cda20a58fd0fb97f44e44ffe8a82",
+  "runId": 48841582939,
+  "jobId": 150182698721,
+  "runStatus": "completed",
+  "conclusion": "success",
+  "probe": {
+    "total": 1,
+    "passed": 1
+  },
+  "metrics": [
+    {
+      "name": "viewport_unselected",
+      "calls": {
+        "nodes": 2,
+        "transitions": 1,
+        "connections": 1,
+        "notes": 1,
+        "sections": 1,
+        "post": 6,
+        "layoutContext": 6,
+        "pk": 0,
+        "dto": 2,
+        "cull": 1
+      },
+      "changes": {
+        "attributes": 0,
+        "childList": 0,
+        "characterData": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "elementsBefore": 154,
+      "elementsAfter": 154,
+      "syncMs": 2,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "selection",
+      "calls": {
+        "nodes": 1,
+        "transitions": 1,
+        "connections": 1,
+        "notes": 0,
+        "sections": 3,
+        "post": 6,
+        "layoutContext": 6,
+        "pk": 6,
+        "dto": 2,
+        "cull": 0
+      },
+      "changes": {
+        "attributes": 1012,
+        "childList": 175,
+        "characterData": 0,
+        "added": 160,
+        "removed": 15
+      },
+      "elementsBefore": 154,
+      "elementsAfter": 150,
+      "syncMs": 10.19999999999709,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "viewport_selected",
+      "calls": {
+        "nodes": 2,
+        "transitions": 1,
+        "connections": 1,
+        "notes": 1,
+        "sections": 1,
+        "post": 6,
+        "layoutContext": 6,
+        "pk": 5,
+        "dto": 2,
+        "cull": 1
+      },
+      "changes": {
+        "attributes": 0,
+        "childList": 4,
+        "characterData": 0,
+        "added": 2,
+        "removed": 2
+      },
+      "elementsBefore": 150,
+      "elementsAfter": 150,
+      "syncMs": 2.3000000000029104,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "actual_zoom_in",
+      "calls": {
+        "nodes": 4,
+        "transitions": 2,
+        "connections": 2,
+        "notes": 2,
+        "sections": 2,
+        "post": 12,
+        "layoutContext": 12,
+        "pk": 10,
+        "dto": 1,
+        "cull": 2
+      },
+      "changes": {
+        "attributes": 1,
+        "childList": 8,
+        "characterData": 0,
+        "added": 4,
+        "removed": 4
+      },
+      "elementsBefore": 150,
+      "elementsAfter": 150,
+      "syncMs": 4,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "actual_recenter",
+      "calls": {
+        "nodes": 2,
+        "transitions": 1,
+        "connections": 1,
+        "notes": 1,
+        "sections": 1,
+        "post": 6,
+        "layoutContext": 6,
+        "pk": 5,
+        "dto": 2,
+        "cull": 1
+      },
+      "changes": {
+        "attributes": 501,
+        "childList": 78,
+        "characterData": 0,
+        "added": 76,
+        "removed": 2
+      },
+      "elementsBefore": 150,
+      "elementsAfter": 203,
+      "syncMs": 4.099999999991269,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "direction_arrow_toggle",
+      "calls": {
+        "nodes": 2,
+        "transitions": 1,
+        "connections": 1,
+        "notes": 1,
+        "sections": 1,
+        "post": 6,
+        "layoutContext": 6,
+        "pk": 5,
+        "dto": 2,
+        "cull": 0
+      },
+      "changes": {
+        "attributes": 1297,
+        "childList": 205,
+        "characterData": 0,
+        "added": 195,
+        "removed": 10
+      },
+      "elementsBefore": 203,
+      "elementsAfter": 203,
+      "syncMs": 4.80000000000291,
+      "dtoUnchanged": true
+    },
+    {
+      "name": "section_stop_count_edit",
+      "calls": {
+        "nodes": 0,
+        "transitions": 0,
+        "connections": 0,
+        "notes": 0,
+        "sections": 1,
+        "post": 1,
+        "layoutContext": 1,
+        "pk": 1,
+        "dto": 2,
+        "cull": 0
+      },
+      "changes": {
+        "attributes": 173,
+        "childList": 30,
+        "characterData": 0,
+        "added": 27,
+        "removed": 3
+      },
+      "elementsBefore": 203,
+      "elementsAfter": 204,
+      "syncMs": 2.8999999999941792,
+      "dtoUnchanged": false
+    }
+  ]
+}
