@@ -38,6 +38,7 @@ import {PreviewLineMode} from "../../view/editor-main-view/data-views/trainrunse
 import {EditorMode} from "../../view/editor-menu/editor-mode";
 import {TrainrunDialogType} from "../../view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component";
 import {VersionControlService} from "../data/version-control.service";
+import {VariantDto,VersionDto} from "../../api/generated";
 import {IsTrainrunSelectedService} from "../data/is-trainrun-section.service";
 import {Sg1LoadTrainrunItemService} from "../../streckengrafik/services/sg-1-load-trainrun-item.service";
 import {HttpErrorResponse} from "@angular/common/http";
@@ -180,12 +181,14 @@ describe("R2H remaining batch",()=>{
         const actual=items.at(-1);expect(actual.trainrunId).toBe(tr.getId());expect(actual.pathItems.length).toBeGreaterThan(0);
         expect(json()).toEqual(before);details={nodeCorridorItems:corridor.pathItems.length,trainCorridorItems:actual.pathItems.length};
       }else if(id==="X16"){
-        const local=()=>({id:10,projectId:1,isWritable:true,latestVersion:{id:12,name:"baseline",variantId:10}});
-        let current=local();const attempted:any[]=[];
+        const version=(id:number):VersionDto=>({id,variantId:10,releaseVersion:1,snapshotVersion:id-11,name:"baseline",comment:"",createdAt:"2026-12-01T00:00:00Z",createdBy:"fixture"});
+        let current:VariantDto={id:10,projectId:1,isWritable:true,isArchived:false,isDeletable:true,latestVersion:version(12),versions:[version(12)]};
+        const advance=(id:number)=>{const latestVersion=version(id);current={...current,latestVersion,versions:[...current.versions,latestVersion]};};
+        const attempted:any[]=[];
         const versions={createSnapshotVersion:jasmine.createSpy("createSnapshotVersion").and.callFake((id:number,body:any)=>{
           attempted.push({id,body});
           if(attempted.length===1)return throwError(()=>new HttpErrorResponse({status:409,statusText:"Conflict"}));
-          current={...current,latestVersion:{...current.latestVersion,id:14}};return of(14);
+          advance(14);return of(14);
         })};
         const variants={getVariant:jasmine.createSpy("getVariant").and.callFake(()=>of(current))};
         const svc=new VersionControlService(variants as any,versions as any,data,autosave,undo,new LogService(new LogPublishersService()));
@@ -193,7 +196,7 @@ describe("R2H remaining batch",()=>{
         note.addNote(new Vec2D(280,280),"local edit","");
         const model=json();svc.createSnapshot("Local version");
         expect(svc.saveError$.value).toBe("HTTP 409");expect(svc.isUploading$.value).toBeFalse();expect(json()).toEqual(model);
-        current={...current,latestVersion:{...current.latestVersion,id:13}};
+        advance(13);
         svc.retrySave();expect(attempted.map(a=>a.id)).toEqual([12,13]);expect(attempted[0].body.model).toBe(model);expect(attempted[1].body.model).toBe(model);
         expect(svc.saveError$.value).toBeNull();expect(svc.variant.latestVersion.id).toBe(14);expect(json()).toEqual(model);
         details={attemptedParents:attempted.map(a=>a.id),latest:svc.variant.latestVersion.id,boundary:"simulated local conflict, real frontend service; no concurrent server"};
