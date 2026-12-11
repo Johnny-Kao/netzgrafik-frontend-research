@@ -1,0 +1,148 @@
+diff --git a/src/app/models/connection.model.ts b/src/app/models/connection.model.ts
+--- a/src/app/models/connection.model.ts
++++ b/src/app/models/connection.model.ts
+@@ -1,4 +1,5 @@
+ import {ConnectionDto, WarningDto} from "../data-structures/technical.data.structures";
++import type {NodeOwner} from "./node-owner";
+ 
+ export class Connection {
+   private static currentId = 0;
+@@ -12,6 +13,7 @@ export class Connection {
+   private isSelected = false;
+ 
+   constructor(
++    readonly ownerNode: NodeOwner, // A connection belongs to one node; the reference allows direct lookup.
+     {id, port1Id, port2Id}: ConnectionDto = {
+       id: Connection.incrementId(),
+       port1Id: 0,
+diff --git a/src/app/models/node-owner.ts b/src/app/models/node-owner.ts
+new file mode 100644
+--- /dev/null
++++ b/src/app/models/node-owner.ts
+@@ -0,0 +1,14 @@
++/**
++ * Every connection and transition belongs to one node. Keeping a direct reference
++ * to that node allows fast lookup without searching the list of nodes. This allows
++ * to improve the overall Netzgrafik-Editor performance, e.g. paning.
++ *
++ * This interface breaks the Node -> Connection/Transition -> Node import cycle:
++ * the models depend on NodeOwner instead of Node. When the full Node is needed,
++ * NodeService checks the reference with instanceof before returning it.
++ */
++export interface NodeOwner {
++  getId(): number;
++  getBetriebspunktName(): string;
++  getFullName(): string;
++}
+diff --git a/src/app/models/node.model.ts b/src/app/models/node.model.ts
+--- a/src/app/models/node.model.ts
++++ b/src/app/models/node.model.ts
+@@ -87,8 +87,8 @@ export class Node {
+     this.positionX = positionX;
+     this.positionY = positionY;
+     this.ports = ports.map((portDto) => new Port(portDto));
+-    this.transitions = transitions.map((transitionDto) => new Transition(transitionDto));
+-    this.connections = connections.map((connectionDto) => new Connection(connectionDto));
++    this.transitions = transitions.map((transitionDto) => new Transition(this, transitionDto));
++    this.connections = connections.map((connectionDto) => new Connection(this, connectionDto));
+     this.resourceId = resourceId;
+     this.perronkanten = perronkanten;
+     this.connectionTime = connectionTime;
+@@ -564,7 +564,7 @@ export class Node {
+   }
+ 
+   addTransition(port1: Port, port2: Port, trainrun: Trainrun, isNonStop = false): Transition {
+-    const transition: Transition = new Transition();
++    const transition = new Transition(this);
+     transition.setPort1Id(port1.getId());
+     transition.setPort2Id(port2.getId());
+     transition.setIsNonStopTransit(
+@@ -578,7 +578,7 @@ export class Node {
+   }
+ 
+   addConnection(port1: Port, port2: Port) {
+-    const connection: Connection = new Connection();
++    const connection: Connection = new Connection(this);
+     connection.setPort1Id(port1.getId());
+     connection.setPort2Id(port2.getId());
+     ConnectionValidator.validateConnection(connection, this);
+diff --git a/src/app/models/trainrunsection.model.spec.ts b/src/app/models/trainrunsection.model.spec.ts
+--- a/src/app/models/trainrunsection.model.spec.ts
++++ b/src/app/models/trainrunsection.model.spec.ts
+@@ -460,7 +460,7 @@ describe("TrainrunSection Model Test", () => {
+   });
+ 
+   it("Connection - select check", () => {
+-    const nc1 = new Connection();
++    const nc1 = new Connection(new Node());
+     expect(nc1.selected()).toBe(false);
+     nc1.select();
+     expect(nc1.selected()).toBe(true);
+@@ -469,14 +469,14 @@ describe("TrainrunSection Model Test", () => {
+   });
+ 
+   it("Connection - setWarning check 001", () => {
+-    const nc1 = new Connection();
++    const nc1 = new Connection(new Node());
+     expect(nc1.hasWarning()).toBe(false);
+     nc1.setWarning("Title");
+     expect(nc1.hasWarning()).toBe(true);
+   });
+ 
+   it("Connection - setWarning check 002", () => {
+-    const nc1 = new Connection();
++    const nc1 = new Connection(new Node());
+     expect(nc1.hasWarning()).toBe(false);
+     nc1.setWarning("Title", "MSG");
+     expect(nc1.hasWarning()).toBe(true);
+diff --git a/src/app/models/transition.model.ts b/src/app/models/transition.model.ts
+--- a/src/app/models/transition.model.ts
++++ b/src/app/models/transition.model.ts
+@@ -1,4 +1,5 @@
+ import {TransitionDto} from "../data-structures/technical.data.structures";
++import type {NodeOwner} from "./node-owner";
+ import {Trainrun} from "./trainrun.model";
+ 
+ export class Transition {
+@@ -12,6 +13,7 @@ export class Transition {
+   private trainrun: Trainrun;
+ 
+   constructor(
++    readonly ownerNode: NodeOwner, // A transition belongs to one node; the reference allows direct lookup.
+     {id, port1Id, port2Id, isNonStopTransit}: TransitionDto = {
+       id: Transition.incrementId(),
+       port1Id: 0,
+diff --git a/src/app/services/data/node.service.ts b/src/app/services/data/node.service.ts
+--- a/src/app/services/data/node.service.ts
++++ b/src/app/services/data/node.service.ts
+@@ -876,15 +876,24 @@ export class NodeService implements OnDestroy {
+   }
+ 
+   getNodeFromTransition(transition: Transition): Node {
+-    return this.nodesStore.nodes.find(
+-      (n: Node) => n.getTransitionFromId(transition.getId()) !== undefined,
+-    );
++    return this.getOwnerNode(transition);
+   }
+ 
+   getNodeForConnection(connection: Connection): Node {
+-    return this.nodesStore.nodes.find(
+-      (n: Node) => n.getConnectionFromId(connection.getId()) !== undefined,
+-    );
++    return this.getOwnerNode(connection);
++  }
++
++  private getOwnerNode(owned: Connection | Transition): Node {
++    if (!(owned.ownerNode instanceof Node)) {
++      console.log(
++        "Connection or transition owner must be a Node",
++        owned.ownerNode.getId(),
++        owned.ownerNode.getBetriebspunktName(),
++        owned.ownerNode.getFullName(),
++      );
++      return undefined;
++    }
++    return owned.ownerNode;
+   }
+ 
+   changeNodeBetriebspunktName(nodeId: number, name: string) {
