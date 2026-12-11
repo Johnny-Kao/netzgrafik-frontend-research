@@ -1,0 +1,6459 @@
+{
+  "runId": 48866188889,
+  "frontend": {
+    "sha": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+    "jobId": 150270204979,
+    "correction": "nested beforeAll to beforeEach",
+    "cases": [
+      {
+        "suite": [
+          "SlotViewComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 14
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "ConnectionsViewObject  - 001",
+        "success": true,
+        "skipped": false,
+        "time": 12
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "TransitionViewObject - 001",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "NodeViewObject   - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "NodeViewObject   - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "StaticDomTags.makeClassTag",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Editor-DataView"
+        ],
+        "description": "TrainrunSectionViewObject   - 001",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "ProjectsViewComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 22
+      },
+      {
+        "suite": [
+          "NetzgrafikImportService"
+        ],
+        "description": "recognises the top-level structure of a Netzgrafik JSON",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NetzgrafikImportService",
+          "with stubbed dependencies"
+        ],
+        "description": "imports the Netzgrafik of a URL fragment",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "NetzgrafikImportService",
+          "with stubbed dependencies"
+        ],
+        "description": "logs an error if the fragment cannot be decoded",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NetzgrafikImportService",
+          "with stubbed dependencies"
+        ],
+        "description": "rejects invalid JSON and non-Netzgrafik JSON",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "NetzgrafikImportService",
+          "with stubbed dependencies"
+        ],
+        "description": "imports a Netzgrafik JSON",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "3d.Utils.tests"
+        ],
+        "description": "D3Utils.formatTime",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "3d.Utils.tests"
+        ],
+        "description": "NotesView.getBezierCurveAsSVGString",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "3d.Utils.tests"
+        ],
+        "description": "NotesView.makeHexagonSVGPoints",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "3d.Utils.tests"
+        ],
+        "description": "NotesView.convertText",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin-destination graph"
+        ],
+        "description": "keeps both parts reachable after deleting the middle section of a round trip",
+        "success": true,
+        "skipped": false,
+        "time": 7
+      },
+      {
+        "suite": [
+          "Origin-destination graph"
+        ],
+        "description": "keeps both parts reachable in the forward direction only for a one-way trainrun",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "Origin-destination graph"
+        ],
+        "description": "preserves a connected stopping trainrun in both directions",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin-destination graph"
+        ],
+        "description": "includes the independent section in the reconnect fixture without duplicating sections",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "direct crossings (same segment)"
+        ],
+        "description": "returns 3 direct crossings for full reversal of 3 elements",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "direct crossings (same segment)"
+        ],
+        "description": "returns 1 direct crossing for single swap",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "direct crossings (same segment)"
+        ],
+        "description": "returns 1 direct crossing for adjacent swap",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "direct crossings (same segment)"
+        ],
+        "description": "returns 0 when orders match",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "indirect crossings (different segments)"
+        ],
+        "description": "returns 0 when segment orders match",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "indirect crossings (different segments)"
+        ],
+        "description": "returns 4 indirect crossings for 2x2 segment swap",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "indirect crossings (different segments)"
+        ],
+        "description": "returns 1 indirect crossing when segments are swapped",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "edge cases"
+        ],
+        "description": "returns 0 for single element",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "edge cases"
+        ],
+        "description": "returns 0 for empty arrays",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "edge cases"
+        ],
+        "description": "handles elements in a1 not present in a2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "mixed crossings"
+        ],
+        "description": "counts both direct and indirect crossings",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "mixed crossings"
+        ],
+        "description": "handles complex case with both types",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsBetweenSides",
+          "mixed crossings"
+        ],
+        "description": "counts indirect when segment order differs",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "getTheme...Colors() ",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeFachDark   - test",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeBase..checks ",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeFach - test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeBase test - simple",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeDefaultUxDark  - test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeDefaultUx - test",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "check...Colors_keys() ",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeBase test - extended",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeGrayDark - test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeGray   - test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeFachPrint - test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "NetzgrafikColor  - id check",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Theme Tests"
+        ],
+        "description": "ThemeBase..GlobalColors ",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getClutterBundles"
+        ],
+        "description": "reports a separated pair as one bundle, broken at both ends of the link",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "getClutterBundles"
+        ],
+        "description": "returns no bundles when the network is clean",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.deleteFilterSetting - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Category",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterChanged",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterTrainrunCategory",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterArrivalDepartureTime",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterTrainrunFrequency",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "checkFilterNodeLabels",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.deleteFilterSetting - 002",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Frequency",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "isAnyFilterActive",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter default all off",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "setFilterTrainrunLabels",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "FilterService.deleteClearFilterSetting",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterTrainrunTimeCategory",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "setTimeDisplayPrecision",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.deleteFilterSetting - 003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Labels - Sub-Test: 2",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.isActiveFilterSettingEqual",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Labels - Sub-Test: 1",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Labels - Sub-Test: 5",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterShowNonStopTime",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "FilterSetting - copy test 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "setFilterNodeLabels",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.setFilterSettings",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "FilterSetting - copy test 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "filterService.isActiveFilterSettingEqual - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterTrainrunName",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Labels - Sub-Test: 3",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "enableFilterConnections",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "Filter Trainrun Labels - Sub-Test: 4",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "checkFilterNodeLabels",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "FilterSetting - copy test 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "FilterService"
+        ],
+        "description": "FilterSetting - copy test 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getBundleReferenceOrder"
+        ],
+        "description": "reads the members' order off the node side that holds the most of them",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getBundleReferenceOrder"
+        ],
+        "description": "appends members absent from that side in their current global order",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "CardComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 8
+      },
+      {
+        "suite": [
+          "AppComponent"
+        ],
+        "description": "note methods throw before initialization",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "AppComponent",
+          "once initialized"
+        ],
+        "description": "createNote adds the note and returns it with its allocated id",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "AppComponent",
+          "once initialized"
+        ],
+        "description": "updateNote updates the note",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "AppComponent",
+          "once initialized"
+        ],
+        "description": "note methods are exposed on the host element",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "AppComponent",
+          "once initialized"
+        ],
+        "description": "deleteNote removes the note and closes its dialog",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getCurrentMousePosition",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "onGraphContainerMousedown",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "fixViewbox - out",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "fixViewbox - in",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "zoomOut",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "zoomIn",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countSeparationsWithinNode"
+        ],
+        "description": "counts a terminating section wedged between a through-bundle as a separation",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countSeparationsWithinNode"
+        ],
+        "description": "returns 0 when a bundle stays together through the node",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "use connection for optimal travel time",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "round trips and one-ways test",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "trainruns with different frequencies",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "simple test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "connection unit test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "tiebreaker prefers fewer connections when costs are equal",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "integration test with selected nodes",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Origin Destination CSV Test"
+        ],
+        "description": "simple path unit test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "test simple trainrun iterator 1 test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "test simple trainrun iterator 2 test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "test simple trainrun iterator 2 test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService"
+        ],
+        "description": "toggle symmetry on non-stop node",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "getTimeStructure"
+        ],
+        "description": "multiple sections, source on the left (section 4)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "getTimeStructure"
+        ],
+        "description": "single section, source on the left (section 1)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "getTimeStructure"
+        ],
+        "description": "single section, source on the right (section 7)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService"
+        ],
+        "description": "re-enable symmetry on left node",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService"
+        ],
+        "description": "Test getTimeButtonPlusStep",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService"
+        ],
+        "description": "Test getTimeButtonMinusStep",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightArrivalTime to -57 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightArrivalTime to 3 with rightAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftArrivalTime to 51 ",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 with leftAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set travelTime to 20 with rightLock with leftAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightDepartureTime to -25 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 ",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set travelTime to 20 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 with leftAsymmetry with rightAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set travelTime to 20 with rightAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightArrivalTime to 3 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 with leftLock with leftAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightDepartureTime to 35 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 with rightLock with leftAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftArrivalTime to 46 with rightLock",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to 15 with rightLock",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftArrivalTime to -9 ",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightArrivalTime to 3 with leftAsymmetry with rightAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set travelTime to 20 with rightLock",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set rightArrivalTime to 3 with rightLock with rightAsymmetry",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update"
+        ],
+        "description": "set leftDepartureTime to -45 ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionTimesService",
+          "update with travel time > 60"
+        ],
+        "description": "set leftDepartureTime to 15 with rightLock",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "AutoLayoutService"
+        ],
+        "description": "should not shrink a section below the minimum section length",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "AutoLayoutService"
+        ],
+        "description": "should stretch a short horizontal section by moving nodes apart",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "AutoLayoutService"
+        ],
+        "description": "should skip long sections during global stretch",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightNodeAccordingToOrder - case 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate - case 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 6",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightNodeAccordingToOrder - case 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 5",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 4",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate - case 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightNodeAccordingToOrder - case 4",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftNodeAccordingToOrder - case 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftNodeAccordingToOrder - case 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 6",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 4",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate - case 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightNodeAccordingToOrder - case 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate - case 5",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getRightOrBottomNode - case 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 5",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "calcDialogTopLeftScreenCoordinate - case 4",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getNodeDisplayName",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftNodeAccordingToOrder - case 4",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftOrTopNode - case 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "general view functions"
+        ],
+        "description": "getLeftNodeAccordingToOrder - case 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...Warning",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "check...default...lock",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "select",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_009",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "Resource - id check",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock - 1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_006",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock - 2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_007",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "Connection - setWarning check 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_004",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "Connection - select check",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock - 3",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock - 4",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_005",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "Connection - setWarning check 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "getOppositeNode with trainrunsection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setTargetDepartureDto",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "testTimeFormatter_008",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setSourceAndTargetNodeReference",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "isEndNode with trainrunsection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "check...shiftAllTimes",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "set...lock - 5",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setTrainrun",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "getTransition with trainrunsection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setTargetArrivalDto",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setTravelTimeDto",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "getStartTrainrunSection with trainrunsection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "validates backward travel time using the configured precision minimum",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setSourceDepartureDto",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Model Test"
+        ],
+        "description": "setSourceArrivalDto",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "vec2D"
+        ],
+        "description": "constructor",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "vec2D"
+        ],
+        "description": "constructor",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countBetweenCrossingsAroundNode"
+        ],
+        "description": "halves a direct crossing, attributing it to each shared endpoint",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countBetweenCrossingsAroundNode"
+        ],
+        "description": "counts an indirect crossing in full at the shared node, and zero at the leaves",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Reconnect TrainrunSection Test"
+        ],
+        "description": "Reconnect trainrunSection and ensure a cyclic free trainrun test",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "VariantDialogComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 7
+      },
+      {
+        "suite": [
+          "UiInteractionService"
+        ],
+        "description": "createTheme",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "UiInteractionService"
+        ],
+        "description": "getEditorMode",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "UiInteractionService"
+        ],
+        "description": "checkFilterNodeLabels",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "UiInteractionService"
+        ],
+        "description": "setEditorMode",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "UiInteractionService"
+        ],
+        "description": "findClosestNodeToViewCenter",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "VariantFormComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "Notes-View"
+        ],
+        "description": "notesView constructor test",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "Notes-View"
+        ],
+        "description": "NotesView.convertText",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1140",
+          "Accurate test case"
+        ],
+        "description": "should not produce crossings, in the issue reticular",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1140",
+          "Minimal test case"
+        ],
+        "description": "should not produce crossings (top > right (NE))",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1140",
+          "Minimal test case"
+        ],
+        "description": "should not produce crossings (right > bottom (SE))",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1140",
+          "Minimal test case"
+        ],
+        "description": "should not produce crossings (bottom > left (SW))",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1140",
+          "Minimal test case"
+        ],
+        "description": "should not produce crossings (left > top (NW))",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "reorderAllPorts"
+        ],
+        "description": "should handle non-swapped elbow (top to left)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "reorderAllPorts"
+        ],
+        "description": "should handle two disconnected subgraphs",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "reorderAllPorts"
+        ],
+        "description": "optimizes a junction shared by two independent reticulars",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "reorderAllPorts"
+        ],
+        "description": "should handle swapped elbow (top to right)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1159",
+          "Crossing n°1"
+        ],
+        "description": "is crossing-free",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1159",
+          "Crossing n°2"
+        ],
+        "description": "is crossing-free with terminating trainrun declared last",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "Regression #1159",
+          "Crossing n°2"
+        ],
+        "description": "is crossing-free with terminating trainrun declared early",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "orderPorts"
+        ],
+        "description": "should order same-side ports by opposite node Y position (swapped side)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "orderPorts"
+        ],
+        "description": "should respect trainruns tiebreaker order",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "orderPorts"
+        ],
+        "description": "should order same-side ports by opposite node Y position",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "port-ordering",
+          "orderPorts"
+        ],
+        "description": "should order ports with two parallel trainruns (horizontal)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "edge cases"
+        ],
+        "description": "handles empty nested arrays",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "edge cases"
+        ],
+        "description": "handles single element",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "edge cases"
+        ],
+        "description": "returns empty array for empty input",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "flat arrays"
+        ],
+        "description": "splits at discontinuity",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "flat arrays"
+        ],
+        "description": "splits into groups when order is reversed",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "flat arrays"
+        ],
+        "description": "keeps contiguous blocks together",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "flat arrays"
+        ],
+        "description": "handles two swapped pairs",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "flat arrays"
+        ],
+        "description": "returns single group when orders match",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "nested arrays (segments)"
+        ],
+        "description": "splits groups at segment boundaries in a2",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "nested arrays (segments)"
+        ],
+        "description": "splits groups at segment boundaries in a1",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "nested arrays (segments)"
+        ],
+        "description": "handles segment boundaries in both inputs",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "groupContiguous",
+          "nested arrays (segments)"
+        ],
+        "description": "handles reordered segments",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "NetzgraphikColoringService"
+        ],
+        "description": "test NetzgrafikColor.createDefaultColorForNotExistingColors",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "NetzgraphikColoringService"
+        ],
+        "description": "test NetzgrafikColor.generateColors",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "NetzgraphikColoringService"
+        ],
+        "description": "test NetzgrafikColor.changeColorRef",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "PositionTransformationService"
+        ],
+        "description": "PositionTransformationService test-002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "PositionTransformationService"
+        ],
+        "description": "PositionTransformationService test-003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "PositionTransformationService"
+        ],
+        "description": "PositionTransformationService test-001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "PositionTransformationService"
+        ],
+        "description": "PositionTransformationService test-001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NetzgrafikDefault"
+        ],
+        "description": "should load and serialize demo netzgrafikDto (complete variant) without changes",
+        "success": true,
+        "skipped": false,
+        "time": 14
+      },
+      {
+        "suite": [
+          "NetzgrafikDefault"
+        ],
+        "description": "should load and serialize default netzgrafikDto (no trainruns) without changes",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 2 -- 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getDefaultTimeStructure",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 2 -- 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightTimes",
+          "single section on non-stop node"
+        ],
+        "description": "source on left",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightTimes",
+          "single section on non-stop node"
+        ],
+        "description": "source on right",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightTimes"
+        ],
+        "description": "multiple sections across a non-stop node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "Test load data",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 004",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "target arrival lock with single section, source on right",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "source arrival lock with single section, source on right",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "all locks with single section",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "target arrival lock with single section, source on left",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "source arrival lock with single section, source on left",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock",
+          "target arrival lock with single section on non-stop node"
+        ],
+        "description": "target on right",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock",
+          "target arrival lock with single section on non-stop node"
+        ],
+        "description": "target on left",
+        "success": true,
+        "skipped": false,
+        "time": 8
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "source departure lock with single section, source on left",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "travel time lock with single section",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "target departure lock with multiple sections on non-stop node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "target departure lock with multiple sections on stop node",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "source arrival lock with multiple sections on non-stop node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "source arrival lock with multiple sections on stop node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock",
+          "source arrival lock with single section on non-stop node"
+        ],
+        "description": "source on right",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock",
+          "source arrival lock with single section on non-stop node"
+        ],
+        "description": "source on left",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper",
+          "getLeftAndRightLock"
+        ],
+        "description": "travel time lock with multiple sections across a non-stop node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getDefaultTimeStructure",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getRightBetriebspunkt - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getLeftBetriebspunkt - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "trainrunSectionService.getTrainrunSectionFromId",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 2 -- 003",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunsectionHelper"
+        ],
+        "description": "getTravelTime -- 2 -- 004",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Nodes-View"
+        ],
+        "description": "nodesView construction test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "PreviewButtonComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "PageLayoutComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService"
+        ],
+        "description": "test - resource and node 1:1 link",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService"
+        ],
+        "description": "test - data.service.ensureAllResourcesLinkedToNetzgrafikObjects",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService"
+        ],
+        "description": "test - delete node",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "syncUpdatedNote only updates the targeted note without emitting operations",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteNote and setLabels ignore a note removed by syncDeletedNote",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getText",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "syncDeletedNote clears the labels only used by the removed note",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "addNote",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "select",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "select",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "syncCreatedNote adds a note with an allocated id without emitting operations",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "editNote",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "check notes",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteAllNotes all non visible",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "syncDeletedNote only removes the targeted note without emitting operations",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "moveNote",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteAllNotes all non visible with filter notes enabled",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteNote",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getNoteFromId",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteAllNotes",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "unselect",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getPosition X / Y",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getNoteFromId",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "selectNode",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteAllNotes all non visible with filter notes enabled (2)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getTitle",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getHeight",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteAllNotes all non visible with filter notes enabled but no filtering hit",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "unselectNote",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "getWidth",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "VariantHistoryComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "PerlenketteModelTests"
+        ],
+        "description": "Perlenkette-Model - Test - PerlenketteNode - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "PerlenketteModelTests"
+        ],
+        "description": "Perlenkette-Model - Test - PerlenketteSection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.createTrainrunClassAttribute - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.createTrainrunClassAttribute - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.createTrainrunClassAttribute - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.isMuted - 004",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.isMuted - 003",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.createTrainrunClassAttribute - 004",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.isMuted - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "TransitionsView.isMuted - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Transitions-View"
+        ],
+        "description": "transitionsView constructor test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunFrequency - 002",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunFrequency - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getAllConnectedTrainruns - 004",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getAllConnectedTrainruns - 005",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getAllConnectedTrainruns - 002",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getAllConnectedTrainruns - 003",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunFrequency - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "combineTwoTrainruns - 003 - two trainrun with one hole inside segments tests",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getRootIterators",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.setLabels",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "combineTwoTrainruns - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getAllConnectedTrainruns - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "combineTwoTrainruns - 002 - two trainrun segments tests",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunTimeCategory - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunTitle - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "getRootIterators returns a root for every disconnected part",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.duplicateTrainrun",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunTitle - 002",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunFrequency - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunService"
+        ],
+        "description": "trainrunService.updateTrainrunCategory - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 004",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 007",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 005",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 001",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 002",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 003",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "UndoService"
+        ],
+        "description": "UndoService - 006",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "SgTrainrunSection  test",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "SgTrainrun test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 008",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 004",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 006",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 005",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - SgTrainrunSection  - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - SgPathSection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - SgPathNode - 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - SgPathNode - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 007",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - SgTrainrunNode   - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "StreckengrafikModelTests"
+        ],
+        "description": "Streckengrafik-Model - Test - TrainrunItem  - 003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "CardGridComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "countSeparationsBetweenNodes"
+        ],
+        "description": "treats a pure two-line swap as a crossing, not a separation",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countSeparationsBetweenNodes"
+        ],
+        "description": "returns 0 when a link's bundle is aligned at both ends",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countSeparationsBetweenNodes"
+        ],
+        "description": "counts a terminating section wedged into a link as a separation",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "CompleteVersionEntriesComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 7
+      },
+      {
+        "suite": [
+          "Netzgrafik fragment encoding"
+        ],
+        "description": "rejects data that is not deflate-raw",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Netzgrafik fragment encoding"
+        ],
+        "description": "round-trips JSON text (deflate-raw, base64url)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "TrainrunSectionService.updateTrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "TrainrunSectionService.setTrainrunSectionAsSelected",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "TrainrunSectionService.checkMissingTransitionsAfterDeletion",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TrainrunSectionService",
+          "setTimeStructureToTrainrunSections"
+        ],
+        "description": "multiple sections, source on the left (section 4)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionService",
+          "setTimeStructureToTrainrunSections"
+        ],
+        "description": "single section, source on the left (section 1)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSectionService",
+          "setTimeStructureToTrainrunSections"
+        ],
+        "description": "single section, source on the right (section 7)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "TrainrunSectionService.boundMinutesToOneHour",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "TrainrunSectionService.propagateTimesForNewTrainrunSection",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSectionService"
+        ],
+        "description": "Test load data",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Test load data",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 006",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 007",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 004",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TransitionValidator"
+        ],
+        "description": "Validate Test - 005",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "IsTrainrunSelectedService"
+        ],
+        "description": "IsTrainrunSelectedService - 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "IsTrainrunSelectedService"
+        ],
+        "description": "IsTrainrunSelectedService - 001",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "IsTrainrunSelectedService"
+        ],
+        "description": "Test load data",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "IsTrainrunSelectedService"
+        ],
+        "description": "IsTrainrunSelectedService - 003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "getTrainrunIdsOnSide"
+        ],
+        "description": "returns empty array for side with no ports",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "getTrainrunIdsOnSide"
+        ],
+        "description": "works for all sides",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "getTrainrunIdsOnSide"
+        ],
+        "description": "returns trainrun IDs in position index order",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "setPortOrder"
+        ],
+        "description": "changes port position indices",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "setPortOrder"
+        ],
+        "description": "is idempotent when called with same order",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "setPortOrder"
+        ],
+        "description": "handles three trainruns",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates nodes with default positions when omitted",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates correct number of nodes",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "returns unique trainrun IDs for each trainrun",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates ports with correct alignments (vertical)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates transitions for middle nodes",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates ports with correct alignments (horizontal)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates nodes with correct positions",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Port ordering unit tests helpers",
+          "buildNetwork"
+        ],
+        "description": "creates multiple transitions for hub nodes",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelFromId",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelsFromLabelRef",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelsFromIds",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "check label set operators",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "doUserDefinedLabelsOrdering",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "check label operators",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "check label and labelgrp",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "trainrun and labels",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getOrCreateLabel",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "node and labels",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelsFromLabelGroupId",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "updateLabel",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "deleteLabel",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelsFromLabelGroupId",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelService Test"
+        ],
+        "description": "getLabelFromLabelAndLabelRef",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "check nodes",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "defaults to halt when PassingThroughStation columns are missing",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "accepts legacy base data csv headers",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "ProjectDialogComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "getFragmentNetzgrafik"
+        ],
+        "description": "returns the encoded data",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getFragmentNetzgrafik"
+        ],
+        "description": "returns null without the parameter",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 001 (complete netzgrafik)",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "test loadNetzgrafikDto",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 002 (single trainrun)",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 004 (filterMultiSelected)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 003 (filterMultiSelected)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 006 (trainrun filtering)",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "CopyService"
+        ],
+        "description": "General tests - 005 (trainrun filtering)",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ActionMenuComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "delete trainrunSection test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "reconnect trainrunSection test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "get all trainrunsections for trainrun test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "delete all non visible trainrunSections test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "check consecutive time",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "propagate time test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "compute arrival and departure time test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "delete trainrunsections with trainrun test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "trainrun check",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "check consecutive time : asymmetric travel time 60min overflow",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "check consecutive time : travel time 60min overflow ",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "update trainrunSection time test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "delete all trainrunSections test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "path router check",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "add trainrunSection test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection Service Test"
+        ],
+        "description": "delete all non visible trainrunSections with trainrun category filtering active test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "getX",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "copy",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "normalize",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "getY",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "norm",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "equal",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "setX",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "add",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "rot90",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "setY",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "setData",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "setDataFromString",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "scale",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "calculation_Vec2d"
+        ],
+        "description": "sub",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getTrainrunSectionPort2 - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getTrainrunSectionPort1 - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getSelectedTrainrunId - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getSelectedTrainrunId - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getTrainrunSectionPort2 - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnectionPinPort1 - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnection - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnectionPinPort1 - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnection - 002",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getTrainrunSectionPort2 - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnectionPinPort2 - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.displayConnectionPinPort2 - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "Connections View"
+        ],
+        "description": "ConnectionsView.getSelectedTrainrunId - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "SlotComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "getCandidates"
+        ],
+        "description": "reorders the candidates according to the prioritize flags",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getCandidates"
+        ],
+        "description": "returns no candidates when the network is clean",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getCandidates"
+        ],
+        "description": "emits the ten reorderings of a single broken bundle",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "ResourceService Test"
+        ],
+        "description": "setResourceData",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService Test"
+        ],
+        "description": "changeCapacity",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService Test"
+        ],
+        "description": "createAndGetResource",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "ResourceService Test"
+        ],
+        "description": "changeCapacity",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "ResourceService Test"
+        ],
+        "description": "getResource",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "returns nothing for a single trainrun (no ports to order)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates two bundles meeting at a node without passing through",
+        "success": true,
+        "skipped": false,
+        "time": 22
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates two components that share only a node",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates disconnected bundles",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "keeps a parallel bundle together",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "keeps two components joined by a parallel through bundle together",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates two components joined by a single trainrun through a shared node",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates two components connected at several single-trainrun points",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "separates two components joined by a single section",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "getComponents"
+        ],
+        "description": "keeps a through bundle together but separates a terminating bundle",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "NavigationBarComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayText - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionTextCloseToNodePositioningValue - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.extractTrainrunName - 006",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionValueHtmlStyle - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionX - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionTextCloseToNodePositioningValue - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayText - SourceArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionX - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionY - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TargetArrival",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayText - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayText - SourceDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionTextCloseToNodePositioningValue - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - SourceArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPosition - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getNode - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.createSemicircle - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionX - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 008",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPosition - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getNode - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionTextCloseToNodePositioningValue - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.createSemicircle - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 006",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayText - TargetArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.isMuted - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.extractTrainrunName - 005",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 007",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.isMuted - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionY - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.isBothSideNonStop - 005",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.hasWarning - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.formatTime - 003",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionY - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementOddOffsetTag - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.hasWarning - SourceDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.extractTrainrunName - 005",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth - TargetArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionY - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementOddOffsetTag - 003",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningValue - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - SourceDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.hasWarning - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.formatTime - 004",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionValueToShow - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.translateAndRotateText - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.hasWarning - TargetArrival",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningValue - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.formatTime - 001",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.createTrainrunSectionFrequencyClassAttribute - 002",
+        "success": true,
+        "skipped": false,
+        "time": 4
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionValueTextWidth - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.formatTime - 005",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth - SourceArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - SourceArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementOddOffsetTag - 002",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getFormattedDisplayTextWidth - SourceDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 005",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningValue - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.createTrainrunSectionFrequencyClassAttribute - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - SourceDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionX - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 002",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningAttr - TrainrunSectionNumberOfStops",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.hasWarning - SourceArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.isMuted - 004",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningAttr - TargetDeparture",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.isMuted - 003",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.enforceStartTextAnchor - 004",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionTimeElementClass - TargetArrival",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getAdditionPositioningAttr - TrainrunSectionTravelTime",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getTrainrunSectionNextAndDestinationNodeToShow - 001",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.getPositionY - TrainrunSectionName",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "TrainrunSection-View"
+        ],
+        "description": "TrainrunSectionsView.formatTime - 002",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsInNode"
+        ],
+        "description": "returns 1 for two crossing transitions",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsInNode"
+        ],
+        "description": "returns 0 for non-crossing transitions",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countCrossingsInNode"
+        ],
+        "description": "returns 1 for two orthogonal transitions",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "GzipRequestInterceptor"
+        ],
+        "description": "sends large snapshot uploads gzip-compressed with Content-Encoding header",
+        "success": true,
+        "skipped": false,
+        "time": 13
+      },
+      {
+        "suite": [
+          "GzipRequestInterceptor"
+        ],
+        "description": "sends small snapshot uploads uncompressed",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "GzipRequestInterceptor"
+        ],
+        "description": "sends uncompressed when CompressionStream is not available",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "GzipRequestInterceptor"
+        ],
+        "description": "does not touch other requests",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "VariantsViewComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 17
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "validEMailExamples batch - test",
+        "success": true,
+        "skipped": false,
+        "time": 17
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "invalidEMailExamples batch - test",
+        "success": true,
+        "skipped": false,
+        "time": 8
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "validEMailExamples test",
+        "success": true,
+        "skipped": false,
+        "time": 7
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "invalidEMailExamples test",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "should create",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "ProjectFormComponent"
+        ],
+        "description": "mixedValInvalidExamples - batch - test",
+        "success": true,
+        "skipped": false,
+        "time": 6
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService Node Track alignment test (Trainrun ID: 2) - 003",
+        "success": true,
+        "skipped": false,
+        "time": 28
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Load test",
+        "success": true,
+        "skipped": false,
+        "time": 3
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "streckengrafik - trainrunItem.ts (track segment check)",
+        "success": true,
+        "skipped": false,
+        "time": 102
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "streckengrafik - sg-stop-service.ts",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService Node Track alignment test (Trainrun ID: 2) - 002",
+        "success": true,
+        "skipped": false,
+        "time": 12
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService Test (Trainrun ID: 1)",
+        "success": true,
+        "skipped": false,
+        "time": 5
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "streckengrafik - sg-4-toggle-track-occupier.service.ts",
+        "success": true,
+        "skipped": false,
+        "time": 143
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService Node Track alignment test (Trainrun ID: 2) - 001",
+        "success": true,
+        "skipped": false,
+        "time": 19
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "streckengrafik - PathSection",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService General Track alignment test (Trainrun ID: 2)",
+        "success": true,
+        "skipped": false,
+        "time": 18
+      },
+      {
+        "suite": [
+          "StreckengrafikServicesTests"
+        ],
+        "description": "Sg6TrackService Node Track alignment test (Trainrun ID: 2)",
+        "success": true,
+        "skipped": false,
+        "time": 18
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "group-crossings detection"
+        ],
+        "description": "detects 2x2 group-crossing in parallel sections",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "group-crossings detection"
+        ],
+        "description": "detects group-crossing in Y case (shared endpoint, different destinations)",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "parallel sections (same endpoints)"
+        ],
+        "description": "returns total 0 when port orders match at both ends",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "parallel sections (same endpoints)"
+        ],
+        "description": "returns total 1 and detects group-crossing when port orders are inverted",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "shared node, same alignment, different destinations"
+        ],
+        "description": "returns total 0 when port order matches destination Y",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "countAllCrossings",
+          "shared node, same alignment, different destinations"
+        ],
+        "description": "returns total 1 and detects group-crossing when port order does not match",
+        "success": true,
+        "skipped": false,
+        "time": 0
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "check label and labelgrp",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "getDefaultLabelGroup - empty start",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "set label group name",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "getLabelGroup",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "getDefaultLabelGroup",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "isDfaultGroup",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "getAutoCompleteLabels",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "getLabelGroupsFromLabelRef",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "LabelGroupService Test"
+        ],
+        "description": "createLabelGroup",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add connection test : one-way case 3",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "copyTransitionProperties",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add connection test : one-way case 1",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "reconnect trainrunsection test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "move selected nodes test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "toggle transition test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add node with position test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "change node details test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add node with position test 2",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "connection test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "test getTransition",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition time lock test (-2-)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "remove connection test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "test infrastructure setup",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add connection test : one-way case 2",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "deleteNodeUndockTransitions node1 test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition time lock test (-1-)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "delete node2 test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "unselect all nodes test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add node with position test 3",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "delete node1 test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "check connection (warning)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition - redock Intermediate stop test <1>",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "delete all non visible nodes with label filtering active test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition time lock test (-3-)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "change node position test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition - redock Intermediate stop test <2>",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "select single node as selected test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "delete all nodes test",
+        "success": true,
+        "skipped": false,
+        "time": 2
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "add connection test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "delete all non visible nodes test",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      },
+      {
+        "suite": [
+          "NodeService Test"
+        ],
+        "description": "undock transition time lock test (-4-)",
+        "success": true,
+        "skipped": false,
+        "time": 1
+      }
+    ]
+  },
+  "backend": {
+    "sha": "a103a56ebb6943e037fae2dc7f01941c9d4d129b",
+    "jobId": 150270204324,
+    "database": "H2",
+    "cases": [
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.api.project.ProjectControllerTest",
+        "name": "assertEMailPatternTest",
+        "status": "passed",
+        "time": "0.014"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.config.GzipRequestFilterTest",
+        "name": "rejectsUnsupportedEncoding",
+        "status": "passed",
+        "time": "0.303"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.config.GzipRequestFilterTest",
+        "name": "rejectsDecompressionBomb",
+        "status": "passed",
+        "time": "0.112"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.config.GzipRequestFilterTest",
+        "name": "decompressesGzipBody",
+        "status": "passed",
+        "time": "0.004"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.config.GzipRequestFilterTest",
+        "name": "passesUncompressedBodyThrough",
+        "status": "passed",
+        "time": "0.002"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.config.GzipRequestFilterTest",
+        "name": "decompressesViaReader",
+        "status": "passed",
+        "time": "0.006"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateProjectIT",
+        "name": "createAndFetchProjects__expectCreatedProject",
+        "status": "passed",
+        "time": "0.156"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVariantFromVersionIT",
+        "name": "createVariantFromSnapshot__expectCreatedVariant",
+        "status": "passed",
+        "time": "0.084"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVariantIT",
+        "name": "createAndFetchVariants__expectCreatedVariant",
+        "status": "passed",
+        "time": "0.077"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVariantIT",
+        "name": "createVariants__expectForbiddenWhenNotWritable",
+        "status": "passed",
+        "time": "0.015"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVersionIT",
+        "name": "createSnapshotVersion__expectForbiddenWhenNotWritable",
+        "status": "passed",
+        "time": "0.028"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVersionIT",
+        "name": "createReleaseVersion__expectForbiddenWhenNotWritable",
+        "status": "passed",
+        "time": "0.023"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVersionIT",
+        "name": "createExistingSnapshot__expectConflict",
+        "status": "passed",
+        "time": "0.04"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVersionIT",
+        "name": "createExistingRelease__expectConflict",
+        "status": "passed",
+        "time": "0.059"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.CreateVersionIT",
+        "name": "createAndFetchVersions__expectCreatedVersions",
+        "status": "passed",
+        "time": "0.092"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteProjectIT",
+        "name": "deleteProject_expectDataRemoved",
+        "status": "passed",
+        "time": "0.105"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteProjectIT",
+        "name": "deleteProject_expectNotFound",
+        "status": "passed",
+        "time": "0.033"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteProjectIT",
+        "name": "deleteProject_expectForbiddenWhenNotWritable",
+        "status": "passed",
+        "time": "0.036"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteProjectIT",
+        "name": "deleteProject_expectForbiddenWhenNotArchived",
+        "status": "passed",
+        "time": "0.034"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteVariantIT",
+        "name": "deleteVariant_expectDataRemoved",
+        "status": "passed",
+        "time": "0.079"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteVariantIT",
+        "name": "deleteVariant_expectNotFound",
+        "status": "passed",
+        "time": "0.024"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteVariantIT",
+        "name": "deleteVariant_expectForbiddenWhenNotWritable",
+        "status": "passed",
+        "time": "0.024"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DeleteVariantIT",
+        "name": "deleteVariant_expectForbiddenWhenNotArchived",
+        "status": "passed",
+        "time": "0.022"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DropSnapshotsIT",
+        "name": "dropSnapshotsFromNonReleasedVersion__expectInitialSnapshotAsLatestVersion",
+        "status": "passed",
+        "time": "0.052"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.DropSnapshotsIT",
+        "name": "dropSnapshotsFromReleasedVersion__expectLatestReleasedAsLatestVersion",
+        "status": "passed",
+        "time": "0.05"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectIT",
+        "name": "fetchVariants__userA",
+        "status": "passed",
+        "time": "1.406"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectIT",
+        "name": "fetchVariants__userB",
+        "status": "passed",
+        "time": "0.094"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectsIT",
+        "name": "fetchAllProjects__expectForbiddenWithoutRole",
+        "status": "passed",
+        "time": "0.01"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectsIT",
+        "name": "fetchAllProjects__expectExistingProjectsAsAdmin",
+        "status": "passed",
+        "time": "0.017"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectsIT",
+        "name": "fetchAllProjects__expectExistingProjectsAsUserA",
+        "status": "passed",
+        "time": "0.029"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectsIT",
+        "name": "fetchAllProjects__expectExistingProjectsAsUserB",
+        "status": "passed",
+        "time": "0.014"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchProjectsIT",
+        "name": "fetchAllProjects__expectUnauthorizedWithoutUser",
+        "status": "passed",
+        "time": "0.012"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchVariantIT",
+        "name": "fetchVariant__expectExistingVersionForUserA",
+        "status": "passed",
+        "time": "0.056"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchVariantIT",
+        "name": "fetchVariant__expectExistingVersionForUserB",
+        "status": "passed",
+        "time": "0.036"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchVersionIT",
+        "name": "fetchVersion__expectVersion",
+        "status": "passed",
+        "time": "0.035"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.FetchVersionIT",
+        "name": "fetchVersionModel__expectJson",
+        "status": "passed",
+        "time": "0.053"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.GzipSnapshotUploadIT",
+        "name": "createSnapshot_withUnsupportedEncoding__expect415",
+        "status": "passed",
+        "time": "0.015"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.GzipSnapshotUploadIT",
+        "name": "createSnapshot_withGzipBody__expectModelStored",
+        "status": "passed",
+        "time": "0.201"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RaiseSnapshotsToNewestReleaseVersionIT",
+        "name": "riseSnapshotReleaseVersionsToNewestWhenNoConflictingRelease__expectForbidden",
+        "status": "passed",
+        "time": "0.095"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RaiseSnapshotsToNewestReleaseVersionIT",
+        "name": "riseSnapshotReleaseVersionsToNewestWithMultipleConflictingReleases__expectEditedSnapshots",
+        "status": "passed",
+        "time": "0.134"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RaiseSnapshotsToNewestReleaseVersionIT",
+        "name": "riseSnapshotReleaseVersionsToNewestWhenRelease__expectForbidden",
+        "status": "passed",
+        "time": "0.036"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RaiseSnapshotsToNewestReleaseVersionIT",
+        "name": "riseSnapshotReleaseVersionsToNewestWithSingleConflictingRelease__expectEditedSnapshots",
+        "status": "passed",
+        "time": "0.087"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RestoreVersionIT",
+        "name": "restoreRelease_expectRestoredSnapshot",
+        "status": "passed",
+        "time": "0.079"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.RestoreVersionIT",
+        "name": "restoreSnapshot_expectRestoredSnapshot",
+        "status": "passed",
+        "time": "0.064"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.UpdateProjectIT",
+        "name": "archiveProject_expectProjectArchived",
+        "status": "passed",
+        "time": "0.071"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.UpdateProjectIT",
+        "name": "updateProject_expectProjectUpdated",
+        "status": "passed",
+        "time": "0.116"
+      },
+      {
+        "class": "ch.sbb.pfi.netzgrafikeditor.integrationtest.UpdateVariantIT",
+        "name": "updateVariant__expectVariantUpdated",
+        "status": "passed",
+        "time": "0.051"
+      }
+    ]
+  }
+}
