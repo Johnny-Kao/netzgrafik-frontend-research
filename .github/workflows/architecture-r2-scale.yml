@@ -1,0 +1,53 @@
+name: Architecture R2 scale
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r2-scale.yml'
+      - 'research/architecture-readiness/r2-scale/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r2-scale-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+      - name: Scale and cross-view probes
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          cp ../research/research/architecture-readiness/r2-scale/architecture-scale.spec.ts src/app/services/ui/architecture-scale.spec.ts
+          npm test -- --include=src/app/services/ui/architecture-scale.spec.ts --code-coverage=false --reporters=dots 2>&1 | tee ../scale-baseline.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r2c-scale-evidence
+          path: scale-baseline.log
+          if-no-files-found: warn
