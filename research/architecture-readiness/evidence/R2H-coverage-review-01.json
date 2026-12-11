@@ -1,0 +1,1155 @@
+{
+  "frontend": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "backend": "a103a56ebb6943e037fae2dc7f01941c9d4d129b",
+  "source": "R1C-acceptance-matrix.md",
+  "definition": "First assertion-reviewed native reconciliation; all familyStatus=open. Partial means at least one subrequirement has direct evidence; not mapped means remaining review, not absent test coverage.",
+  "rows": [
+    {
+      "id": "A01",
+      "action": "G; pan over dense and empty regions",
+      "oracle": "DTO unchanged; visible elements/culling match viewport",
+      "native": "U",
+      "measure": "M01",
+      "researchStatus": "partial",
+      "researchEvidence": "R2D synthetic five-move pan; R2F repeated pan, unchanged DTO. No independent culling/visible-set oracle over dense and empty regions.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "A02",
+      "action": "G; zoom across and within LOD threshold",
+      "oracle": "Correct focal point and detail; DTO unchanged",
+      "native": "U",
+      "measure": "M01",
+      "researchStatus": "partial",
+      "researchEvidence": "R2D actual wheel, R2F repeated wheel, R2G wheel with dense fixture; unchanged DTO across series. LOD thresholds and focal-point oracle not complete.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "A03",
+      "action": "G; zoom reset and recenter",
+      "oracle": "Correct center and reset; no persisted edit",
+      "native": "U",
+      "measure": "M01",
+      "researchStatus": "partial",
+      "researchEvidence": "R2B actual recenter, measured SVG mutation and unchanged DTO. Reset and center geometry oracle missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "A04",
+      "action": "G; cross each LOD threshold, then export",
+      "oracle": "Correct detail at each level; export full required extent",
+      "native": "U",
+      "measure": "M01",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B01",
+      "action": "G; hover and leave node, section, connection, note in each applicable mode",
+      "oracle": "Highlights clear; no unintended domain change",
+      "native": "U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B02",
+      "action": "G; select/deselect node, then shortest-path mode",
+      "oracle": "Correct selected node and mode-specific query; other model values unchanged",
+      "native": "N+U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B03",
+      "action": "G; select T1 then T2 then clear",
+      "oracle": "Linked trainrun highlights, Perlenkette and other active views agree",
+      "native": "T+U",
+      "measure": "M02",
+      "researchStatus": "partial",
+      "researchEvidence": "R2A/B select trainrun+section; R2C/F alternate selected/unselected; PK counts. Cross-trainrun highlight and other active view agreement missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B04",
+      "action": "G; click section then different section of same trainrun",
+      "oracle": "Selected section and parent trainrun consistent; no unintended time edit",
+      "native": "S+U",
+      "measure": "M02",
+      "researchStatus": "partial",
+      "researchEvidence": "R2A/B section selection, DTO unchanged; R2C/F selection alternating. No same-trainrun second-section invariant oracle.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B05",
+      "action": "G; select/deselect notes, then mixed selection",
+      "oracle": "Selection state correct and unaffected note content unchanged",
+      "native": "O+U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B06",
+      "action": "G; box-select, Ctrl+A with active filter, clear",
+      "oracle": "Expected visible subset; no hidden item selected unintentionally",
+      "native": "U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B07",
+      "action": "G; begin section/connection/transition preview; toggle Ctrl; terminate without a valid commit",
+      "oracle": "Correct preview mode and cleanup; characterize each termination branch (background drop may delete/undock)",
+      "native": "U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "B08",
+      "action": "G; open/close node, trainrun, section and note details",
+      "oracle": "Correct target, panel lifecycle and selection; note layering change separately recorded",
+      "native": "U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C01",
+      "action": "G; create node; delete node with and without preserving attached route",
+      "oracle": "Expected graph, references, labels, resources; no orphan references",
+      "native": "N+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C02",
+      "action": "G; drag single node through 20 pointer updates, release",
+      "oracle": "Final raster snap, affected routes, undo grouping and connection consistency",
+      "native": "N+U",
+      "measure": "M04",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C03",
+      "action": "G; select two nodes and note, drag together",
+      "oracle": "Relative layout and selection preserved; unrelated nodes unchanged",
+      "native": "N+U",
+      "measure": "M04",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C04",
+      "action": "G; edit names, capacity, connection time, dwell and labels independently",
+      "oracle": "Correct persisted values, validation and dependent display; no unrelated field changes",
+      "native": "N+R+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C05",
+      "action": "CSV; import create=1 new station with coordinates, existing station and create=0 row; reimport",
+      "oracle": "No duplicate station; correct labels, dwell, transfer and non-stop fields; legacy headers supported",
+      "native": "B+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "C06",
+      "action": "G; switch each ordering algorithm, including legacy value on load",
+      "oracle": "Correct port alignment/order, routes and metadata; topology unchanged",
+      "native": "P+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D01",
+      "action": "G; create first section without selected trainrun; delete full trainrun",
+      "oracle": "New trainrun/section and consistent references; deletion removes unused objects",
+      "native": "T+S+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D02",
+      "action": "G; add and remove a section at each endpoint",
+      "oracle": "Correct section identity/ports/transitions; preserve unaffected chains",
+      "native": "S+N+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D03",
+      "action": "G; reconnect section to a valid alternative endpoint; try cyclic/invalid alternative",
+      "oracle": "Graph remains consistent; record expected rejection and time propagation",
+      "native": "RC+N+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D04",
+      "action": "G; split at transition and combine compatible trainruns, including disconnected part",
+      "oracle": "Section membership/index, IDs, times, locks and operation output match baseline",
+      "native": "T+N+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D05",
+      "action": "G; dock/undock transition, drop on same node, valid new node, background",
+      "oracle": "Correct no-op/reconnect/undock branch, preserve time locks and clean preview",
+      "native": "N+RC+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D06",
+      "action": "G; increase/decrease stop count and replace intermediate stop with a node",
+      "oracle": "Expected stop count, graph, time distribution and resource integrity",
+      "native": "N+S+U",
+      "measure": "M05",
+      "researchStatus": "partial",
+      "researchEvidence": "R2A/B actual number-of-stops edit, changed DTO and notifications; intermediate-stop replacement not exercised by research probe.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "D07",
+      "action": "G; change name/category/time category/frequency/direction/labels separately",
+      "oracle": "Fields and dependent times/order/label references correct; no-op update characterized",
+      "native": "T+U",
+      "measure": "M05",
+      "researchStatus": "partial",
+      "researchEvidence": "R2E/G frequency edit with changed DTO and SG/OD output; other properties and no-op semantics unverified by research probe.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E01",
+      "action": "G; edit each of four arrival/departure fields across hour boundary and offsets",
+      "oracle": "Correct direction, modulo-hour and lock/symmetry behavior; cross-view agreement",
+      "native": "TT+S+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E02",
+      "action": "G; edit forward and backward travel time on direct and non-stop chain, including >60 min",
+      "oracle": "Correct cumulative times, rounding, locks and connection validation",
+      "native": "TT+S+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E03",
+      "action": "G; change category dwell and no-halt fields; separately invoke explicit propagation",
+      "oracle": "Dwell values persist; distinguish immediate notifications from explicit propagation results",
+      "native": "N+TT+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E04",
+      "action": "G; toggle left/right symmetry, asymmetric side and re-enable",
+      "oracle": "Direction-sensitive propagation, valid times and correct non-stop chain behavior",
+      "native": "TT+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E05",
+      "action": "G; toggle left/right/travel locks in all 8 combinations, both direction orders",
+      "oracle": "Correct directed endpoint and both travel locks; expected edits/warnings for conflicts",
+      "native": "TT+N+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "E06",
+      "action": "G; toggle stop/non-stop at intermediate node in NGE and Perlenkette",
+      "oracle": "Transition state and timing consistent across both interfaces",
+      "native": "N+TT+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "F01",
+      "action": "G; add/remove valid transfer, include one-way pairs",
+      "oracle": "Correct connection set, warnings and route scope; unaffected transitions unchanged",
+      "native": "N+U",
+      "measure": "M05",
+      "researchStatus": "partial",
+      "researchEvidence": "R2G feasible Connection creation in each fixture, roundtrip. Removal, one-way, warnings, unaffected transitions not all verified.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "F02",
+      "action": "G; drag connection pin inside node then outside",
+      "oracle": "Inside restores coordinates/selection; outside removal matches current behavior; preview does not persist",
+      "native": "CV+U",
+      "measure": "M04",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G01",
+      "action": "G; toggle each category/frequency with two matching and nonmatching trains",
+      "oracle": "Visible set and analysis/copy scope correct",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "FilterService",
+        "cases": [
+          "Filter Trainrun Category",
+          "Filter Trainrun Frequency"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/ui/filter.service.spec.ts",
+        "assertion": "Matching and nonmatching trainrun filter predicates asserted; downstream analysis/copy scope not fully covered."
+      }
+    },
+    {
+      "id": "G02",
+      "action": "G; toggle time category and direction separately",
+      "oracle": "Correct visible sets including one-way trains",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G03",
+      "action": "G; toggle symmetry on mixed trainruns",
+      "oracle": "Correct selection of symmetric/asymmetric trains",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G04",
+      "action": "G; label filters for nodes/trains/notes, AND/OR and reset",
+      "oracle": "Correct group semantics and downstream scope",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "FilterService",
+        "cases": [
+          "Filter Trainrun Labels - Sub-Test: 1",
+          "Filter Trainrun Labels - Sub-Test: 2",
+          "Filter Trainrun Labels - Sub-Test: 3",
+          "Filter Trainrun Labels - Sub-Test: 4",
+          "Filter Trainrun Labels - Sub-Test: 5",
+          "setFilterNodeLabels"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/ui/filter.service.spec.ts",
+        "assertion": "Trainrun label matching and node label selection asserted; complete node/note and downstream semantics open."
+      }
+    },
+    {
+      "id": "G05",
+      "action": "G; hide empty/non-stop nodes, then restore",
+      "oracle": "Correct endpoints/route labels; graph remains intact",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G06",
+      "action": "G; direction/asymmetry arrow toggles at multiple LODs",
+      "oracle": "Correct style; preserve timetable and required operation output",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "partial",
+      "researchEvidence": "R2C–G real direction-arrow handler with unchanged DTO and OD/SG projection; style, asymmetry, LOD and operation output not all verified.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G07",
+      "action": "G; toggle arrival/departure, forward/backward and non-stop time labels",
+      "oracle": "Correct label visibility; record paired setter events",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G08",
+      "action": "G; switch full/short node and trainrun names",
+      "oracle": "Text and dependent geometry correct; domain names unchanged",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G09",
+      "action": "G; hide/show notes and transfers, copy visible subset",
+      "oracle": "Correct display and visible-copy behavior",
+      "native": "F+C+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G10",
+      "action": "G; change precision then edit fractional time",
+      "oracle": "Correct labels and actual rounding in time edit; no silent precision policy change",
+      "native": "TT+F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "FilterService",
+        "cases": [
+          "setTimeDisplayPrecision"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/ui/filter.service.spec.ts",
+        "assertion": "Precision getter asserted for assigned and unset values; fractional edit and rendered rounding open."
+      }
+    },
+    {
+      "id": "G11",
+      "action": "G; temporary disable filter then restore",
+      "oracle": "Original saved filter remains; temporary visible/analysis scope correct",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "G12",
+      "action": "G; save new setting, edit, switch, reset",
+      "oracle": "Saved/active setting separation, DTO roundtrip and scope correct",
+      "native": "F+U",
+      "measure": "M03",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "H01",
+      "action": "G; create note, edit title/text/size, delete; repeat external note methods",
+      "oracle": "Local callbacks and operation output; external anti-echo; correct label cleanup and sanitized display",
+      "native": "O+A+U",
+      "measure": "M08",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "AppComponent",
+        "cases": [
+          "createNote adds the note and returns it with its allocated id",
+          "updateNote updates the note",
+          "deleteNote removes the note and closes its dialog"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/app.component.spec.ts",
+        "assertion": "Host delegation and dialog close with stubbed service asserted; local rich-text/labels, operation emission and integration open."
+      }
+    },
+    {
+      "id": "H02",
+      "action": "G; drag note alone and with nodes",
+      "oracle": "Final positions, snap, undo and selection correct",
+      "native": "O+U",
+      "measure": "M04",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "I01",
+      "action": "G; auto-layout both orientations and selected subset",
+      "oracle": "Valid topology, port ordering, deterministic baseline geometry where specified",
+      "native": "L+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "I02",
+      "action": "G; scale around chosen center",
+      "oracle": "Expected positions/routes, metadata and undo; unrelated topology unchanged",
+      "native": "PT+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "I03",
+      "action": "G; align selected elements to each border using keyboard and toolbar",
+      "oracle": "Same alignment semantics, not directional nudging",
+      "native": "PT+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "J01",
+      "action": "G; perform two edits; Ctrl+Z then Ctrl+Y; inspect history",
+      "oracle": "Both current keys undo; DTO restored, selected trainrun/filter restored as applicable",
+      "native": "UN+U",
+      "measure": "M09",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "UndoService",
+        "cases": [
+          "UndoService - 001",
+          "UndoService - 002"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/data/undo.service.spec.ts",
+        "assertion": "DTO restore and selection state asserted; real keyboard sequence and filter restoration across two edits open."
+      }
+    },
+    {
+      "id": "J02",
+      "action": "G; copy visible subset, paste, duplicate trainrun/node/note",
+      "oracle": "New IDs, valid mappings, no changes to original; clipboard semantics",
+      "native": "C+T+N+O+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "CopyService",
+        "cases": [
+          "General tests - 001 (complete netzgrafik)",
+          "General tests - 002 (single trainrun)",
+          "General tests - 003 (filterMultiSelected)",
+          "General tests - 004 (filterMultiSelected)"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/data/copy.service.spec.ts",
+        "assertion": "Post-insertion model counts and selected subsets asserted; identity mapping, original graph preservation and all duplicate branches open."
+      }
+    },
+    {
+      "id": "J03",
+      "action": "G; delete selected vs visible vs non-visible under filters",
+      "oracle": "Exact target set and dependent cleanup; confirmations/mode restrictions retained",
+      "native": "N+S+O+U",
+      "measure": "M05",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "J04",
+      "action": "G+I; import same graph using merge and insert-copy separately",
+      "oracle": "Merge identity mapping vs copied IDs; malformed/cancelled import behavior characterized",
+      "native": "C+IM+U",
+      "measure": "M06",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "CopyService",
+        "cases": [
+          "General tests - 001 (complete netzgrafik)",
+          "General tests - 002 (single trainrun)"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/data/copy.service.spec.ts",
+        "assertion": "Insert-copy counts asserted; merge versus copy identity and failure/cancel behavior open."
+      }
+    },
+    {
+      "id": "K01",
+      "action": "G; select OD output nodes, change penalty, query reachable/unreachable pair and section-constrained path",
+      "oracle": "Correct output subset, graph traversal, costs/transfers, distinct time horizons",
+      "native": "OD+U",
+      "measure": "M10",
+      "researchStatus": "partial",
+      "researchEvidence": "R2C/E fixed two-output queries and graph attribution; R2G reachability, one-transfer cross-hub route and changed scope; penalty, distinct horizons and constrained path oracle missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "K02",
+      "action": "G; open graphic timetable from selected trainrun then switch filter/time",
+      "oracle": "Correct corridor/trainrun projection and times; inactive-mode guard",
+      "native": "SG+U",
+      "measure": "M10",
+      "researchStatus": "partial",
+      "researchEvidence": "R2C/E SG1–SG6 active/inactive pipeline, R2G frequency positive control; actual view lifecycle and full time/filter projection oracle missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "K03",
+      "action": "G; select node corridor with branch/gap then switch to trainrun corridor",
+      "oracle": "Correct order, path and projection; no unintended model edit",
+      "native": "SG+U",
+      "measure": "M10",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "K04",
+      "action": "G; open Perlenkette; edit time, stop and transfer-related state, switch trainrun",
+      "oracle": "Correct chain, filtered transfers, updated timing and linked selection; no stale panel",
+      "native": "PK+TT+U",
+      "measure": "M10",
+      "researchStatus": "partial",
+      "researchEvidence": "R2A–E PK rebuild/selection and stop count control. Actual panel lifecycle and time/transfer editing agreement missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "K05",
+      "action": "G; show station occupancy and toggle graphic track occupancy",
+      "oracle": "Correct track/capacity display and computed assignment for fixture",
+      "native": "SG+U",
+      "measure": "M10",
+      "researchStatus": "partial",
+      "researchEvidence": "R2C single station occupancy computation timing, SG track alignment; not a complete track/capacity output oracle.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "K06",
+      "action": "G; compare infrastructure estimate before/after known timetable change",
+      "oracle": "Expected node/section track counts from fixture; distinguish estimate from certification",
+      "native": "SG+U",
+      "measure": "M10",
+      "researchStatus": "partial",
+      "researchEvidence": "R2D/E/G SG projection equality/changed positive control (specified fields); independent expected track counts missing.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "L01",
+      "action": "V; create project and variant, load; also standalone default",
+      "oracle": "Correct initial model, IDs and version metadata; no backend required in standalone",
+      "native": "BE+U",
+      "measure": "M08",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "CreateProjectIT",
+        "cases": [
+          "createAndFetchProjects__expectCreatedProject"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/CreateProjectIT.java",
+        "assertion": "Project creation and returned metadata asserted; variant and standalone browser startup open."
+      }
+    },
+    {
+      "id": "L02",
+      "action": "V; save historical version as new variant; switch; archive/delete authorized disposable variant",
+      "oracle": "Independent model/version lineage, route navigation and confirmation semantics",
+      "native": "BE+VH+U",
+      "measure": "M09",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "CreateVariantFromVersionIT",
+        "cases": [
+          "createVariantFromSnapshot__expectCreatedVariant"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/CreateVariantFromVersionIT.java",
+        "assertion": "Created variant metadata and fetched model asserted; UI switching, archive/delete and independent subsequent edits open."
+      }
+    },
+    {
+      "id": "L03",
+      "action": "G+I; import current/legacy JSON and roundtrip export; invalid JSON",
+      "oracle": "Model equivalence under documented migration; invalid behavior characterized",
+      "native": "IM+U",
+      "measure": "M06",
+      "researchStatus": "partial",
+      "researchEvidence": "R2G compound DTO roundtrip selected persisted fields and graph references; no file/legacy/invalid import replay.",
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "NetzgrafikImportService",
+        "cases": [
+          "recognises the top-level structure of a Netzgrafik JSON",
+          "rejects invalid JSON and non-Netzgrafik JSON",
+          "imports a Netzgrafik JSON"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/data/netzgrafik-import.service.spec.ts",
+        "assertion": "Valid and invalid JSON accepted/rejected and forwarded DTO checked against stub; legacy migration and actual file export not covered."
+      }
+    },
+    {
+      "id": "L04",
+      "action": "G; export SVG/PNG from zoomed/culled state and active filter",
+      "oracle": "Correct export extent, visible semantics, CSS/text, restored LOD/viewport",
+      "native": "U",
+      "measure": "M09",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "L05",
+      "action": "V; perform no-op view changes, actual edit, save and simulate transient failure using test stub",
+      "oracle": "Correct save/queue/retry, no unintended duplicate history; model and version lineage verified",
+      "native": "BE+U",
+      "measure": "M09",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "FetchVersionIT",
+        "cases": [
+          "fetchVersionModel__expectJson"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/FetchVersionIT.java",
+        "assertion": "Version model fetch asserts JSON content; frontend autosave, retry, concurrent lineage and actual store roundtrip open."
+      }
+    },
+    {
+      "id": "L06",
+      "action": "V; exercise normal read-only/editor roles in isolated test fixture; archive/unarchive",
+      "oracle": "Expected visible controls and documented permitted actions; persistence contract preserved",
+      "native": "BE+U",
+      "measure": "M09",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "CreateVariantIT",
+        "cases": [
+          "createVariants__expectForbiddenWhenNotWritable"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/CreateVariantIT.java",
+        "assertion": "Documented ordinary read-only role behavior checked in local H2 integration; full UI role and lifecycle matrix open."
+      }
+    },
+    {
+      "id": "L07",
+      "action": "G; switch editing/topology/note/multi/OD/SG modes",
+      "oracle": "Expected mode, selections and panels; no unintended domain change",
+      "native": "U",
+      "measure": "M02",
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X01",
+      "action": "Station/trainrun search and focus: G; search existing and missing names under filters; select result",
+      "oracle": "Correct searchable scope and navigation",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X02",
+      "action": "Labels and groups lifecycle: G; create, rename, associate, remove and change grouping",
+      "oracle": "No dangling labels; correct filter semantics",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X03",
+      "action": "Note rich text and layer order: G; edit rich text/color/size, open overlapping notes",
+      "oracle": "Sanitized rendering and correct z-order/DTO",
+      "native": "O+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X04",
+      "action": "Base data export/import: CSV; export and import legacy/current headers",
+      "oracle": "Supported columns and station properties preserved",
+      "native": "B+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X05",
+      "action": "Resource/track capacity: G; adjust capacity independently from geometry",
+      "oracle": "Persisted capacity and occupancy output correct",
+      "native": "R+SG+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X06",
+      "action": "Traffic side and rendering style: G; toggle traffic side, orthogonal style, reload",
+      "oracle": "Metadata, routes and operation output correct",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X07",
+      "action": "Theme/language: G; switch theme/language and return",
+      "oracle": "Correct locale/appearance; no timetable mutation",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X08",
+      "action": "Travel time creation estimator: G; create section using available estimator modes",
+      "oracle": "Expected initial time and constraints",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X09",
+      "action": "Explicit propagation: G; propagate times from both ends of asymmetric/non-stop chain",
+      "oracle": "Directional propagation and locks correct",
+      "native": "TT+S+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X10",
+      "action": "Graphic time/path sliders: G; change time/path window and zoom",
+      "oracle": "Correct viewport/projection, no unintended model edits",
+      "native": "SG+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X11",
+      "action": "OD export and penalty: G; set penalty, export matrix CSV",
+      "oracle": "Rows/costs/transfers equal displayed query semantics",
+      "native": "OD+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X12",
+      "action": "Trainrun CSV export: G; export with selected scope and active filter",
+      "oracle": "Correct trainruns, stops and times",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X13",
+      "action": "Print: G; print current diagram with filter panel open",
+      "oracle": "Print layout and UI restoration as baseline",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X14",
+      "action": "Preview history: V; preview old version then exit",
+      "oracle": "Autosave paused during preview; restore latest model/history context",
+      "native": "VH+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X15",
+      "action": "Release and restore: V; publish personal snapshot then restore earlier version",
+      "oracle": "Expected new version and preserved history",
+      "native": "BE+VH+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "RestoreVersionIT",
+        "cases": [
+          "restoreRelease_expectRestoredSnapshot",
+          "restoreSnapshot_expectRestoredSnapshot"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/RestoreVersionIT.java",
+        "assertion": "Restored snapshot and expected variant metadata asserted; release/restore browser flow and full persisted history checks open."
+      }
+    },
+    {
+      "id": "X16",
+      "action": "Version conflict/recovery: V; use isolated concurrent-editor fixture; exercise documented conflict resolution",
+      "oracle": "Existing conflict semantics, model integrity and user confirmation",
+      "native": "BE+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X17",
+      "action": "Drop snapshots: V; cancel then confirm discard personal changes",
+      "oracle": "Correct scope and restoration per current contract",
+      "native": "BE+VH+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "DropSnapshotsIT",
+        "cases": [
+          "dropSnapshotsFromReleasedVersion__expectLatestReleasedAsLatestVersion",
+          "dropSnapshotsFromNonReleasedVersion__expectInitialSnapshotAsLatestVersion"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/DropSnapshotsIT.java",
+        "assertion": "Latest version after snapshot discard asserted; browser cancel/confirm and personal state restoration open."
+      }
+    },
+    {
+      "id": "X18",
+      "action": "Project lifecycle: V; create/update/archive/unarchive/delete disposable project",
+      "oracle": "Correct lifecycle, confirmation and version associations",
+      "native": "BE+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "UpdateProjectIT",
+        "cases": [
+          "updateProject_expectProjectUpdated",
+          "archiveProject_expectProjectArchived"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-backend/blob/a103a56ebb6943e037fae2dc7f01941c9d4d129b/src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/UpdateProjectIT.java",
+        "assertion": "Updated/archived project metadata and archive toggle asserted; create/delete and browser confirmation lifecycle not fully reconciled."
+      }
+    },
+    {
+      "id": "X19",
+      "action": "Embedding API lifecycle: G; initialized/uninitialized host, DTO roundtrip, incremental note sync",
+      "oracle": "Public interface, anti-echo, operation payload and host state preserved",
+      "native": "A+O+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "AppComponent",
+        "cases": [
+          "note methods throw before initialization",
+          "note methods are exposed on the host element",
+          "createNote adds the note and returns it with its allocated id",
+          "updateNote updates the note",
+          "deleteNote removes the note and closes its dialog"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/app.component.spec.ts",
+        "assertion": "Host note entry points and initialization guard checked; actual DTO/operations/anti-echo end-to-end not closed."
+      }
+    },
+    {
+      "id": "X20",
+      "action": "Standalone URL fragment import: I; valid compressed fragment, invalid fragment",
+      "oracle": "Load correct model or documented error; address fragment behavior",
+      "native": "IM+U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "partial_assertion_reviewed",
+      "familyStatus": "open",
+      "nativeEvidence": {
+        "suite": "NetzgrafikImportService",
+        "cases": [
+          "imports the Netzgrafik of a URL fragment",
+          "logs an error if the fragment cannot be decoded"
+        ],
+        "source": "https://github.com/OpenRailAssociation/netzgrafik-editor-frontend/blob/60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d/src/app/services/data/netzgrafik-import.service.spec.ts",
+        "assertion": "Decoded DTO handed to stubbed importer, invalid fragment rejected; actual startup/address fragment/model integration open."
+      }
+    },
+    {
+      "id": "X21",
+      "action": "Two scenario isolation: G; load two different scenario fixtures sequentially; optional independent service instances",
+      "oracle": "Measure static routing/ID interactions; characterize supported concurrency, not impose new contract",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "partial",
+      "researchEvidence": "R2F sequential independent fixture tests and R2G multiple fixture lifecycles; no same-service interleaving or static state isolation oracle.",
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    },
+    {
+      "id": "X22",
+      "action": "Compound edit failure: G+I; run authorized local fixture with invalid input/cancel in multi-step edit",
+      "oracle": "Characterize intermediate DTO/events/rollback; separate existing behavior from proposed requirement",
+      "native": "U",
+      "measure": null,
+      "researchStatus": "not_mapped",
+      "researchEvidence": null,
+      "nativeStatus": "pending_case_level_review",
+      "familyStatus": "open"
+    }
+  ],
+  "runId": 48866188889,
+  "summary": {
+    "total": 89,
+    "fullyClosed": 0,
+    "partial": 32,
+    "notYetMapped": 57,
+    "nativeReviewed": 17,
+    "researchPartial": 16
+  }
+}
