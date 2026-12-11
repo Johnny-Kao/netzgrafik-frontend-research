@@ -73,24 +73,24 @@ function replicated(count: number): NetzgrafikDto {
     for (const r of c.resources) r.id+=k;
     for (const key of ["nodes","trainruns","trainrunSections","resources"]) result[key].push(...c[key]);
   }
-  const ids=new Set(result.nodes.map(n=>n.id));
-  const sections=new Set(result.trainrunSections.map(s=>s.id));
-  const trains=new Set(result.trainruns.map(t=>t.id));
-  const resources=new Set(result.resources.map(r=>r.id));
+  const ids=new Set(result.nodes.map((n: any)=>n.id));
+  const sections=new Set(result.trainrunSections.map((s: any)=>s.id));
+  const trains=new Set(result.trainruns.map((t: any)=>t.id));
+  const resources=new Set(result.resources.map((r: any)=>r.id));
   if(ids.size!==result.nodes.length||sections.size!==result.trainrunSections.length||
      trains.size!==result.trainruns.length||resources.size!==result.resources.length)
     throw Error("Duplicate fixture IDs");
   for(const n of result.nodes) {
     if(!resources.has(n.resourceId))throw Error("Missing node resource");
-    const ports=new Set(n.ports.map(p=>p.id));
+    const ports=new Set(n.ports.map((p: any)=>p.id));
     for(const p of n.ports)if(!sections.has(p.trainrunSectionId))throw Error("Missing port section");
     for(const t of n.transitions)if(!ports.has(t.port1Id)||!ports.has(t.port2Id))throw Error("Missing transition port");
   }
   for(const s of result.trainrunSections) {
     if(!ids.has(s.sourceNodeId)||!ids.has(s.targetNodeId)||!trains.has(s.trainrunId))
       throw Error("Missing section reference");
-    if(!result.nodes.find(n=>n.id===s.sourceNodeId).ports.some(p=>p.id===s.sourcePortId&&p.trainrunSectionId===s.id)||
-       !result.nodes.find(n=>n.id===s.targetNodeId).ports.some(p=>p.id===s.targetPortId&&p.trainrunSectionId===s.id))
+    if(!result.nodes.find((n: any)=>n.id===s.sourceNodeId).ports.some((p: any)=>p.id===s.sourcePortId&&p.trainrunSectionId===s.id)||
+       !result.nodes.find((n: any)=>n.id===s.targetNodeId).ports.some((p: any)=>p.id===s.targetPortId&&p.trainrunSectionId===s.id))
       throw Error("Missing section endpoint port");
   }
   return result as NetzgrafikDto;
@@ -230,7 +230,7 @@ describe("R2C scaling",()=>{
       odComponent.ngOnInit();odComponent.ngAfterViewInit();
       const odSpy=spyOn(od,"originDestinationData").and.callThrough();
       const cross=async(name:string,action:()=>void,calls:()=>any,n=10)=>{
-        action();action();await wait(380);const samples:number[]=[], counts:any[]=[];
+        action();action();await wait(380);calls();const samples:number[]=[], counts:any[]=[];
         for(let i=0;i<n;i++){const t=performance.now();action();samples.push(performance.now()-t);counts.push(calls());}
         await wait(380);console.log("R2C_CROSS "+JSON.stringify({dataset:cfg.name,name,...summarize(samples),counts}));
       };
