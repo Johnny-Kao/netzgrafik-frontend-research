@@ -1,6 +1,6 @@
 # R2G — Connected network and shared-station density
 
-Status: initiated; results pending. [GC #48862737944](https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/48862737944), workflow commit a0ff6b917e14e123cada041c22f99563407731ca. Upstream pinned 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d. [Probe](r2-density/architecture-density.spec.ts). No production changes, no #1521 patch in this run (AS-IS baseline).
+Status: scoped PASS 3/3; R2 remains open. [GC #48862737944](https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/48862737944), workflow commit a0ff6b917e14e123cada041c22f99563407731ca. Upstream pinned 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d. [Probe](r2-density/architecture-density.spec.ts). No production changes, no #1521 patch in this run (AS-IS baseline).
 
 ## Design
 
@@ -22,3 +22,19 @@ Resources of removed station copies are removed, surviving station retains origi
 - DTO roundtrip after transfer and frequency edits, reference validity and selected persisted fields (not byte-for-byte equality of all DTO state).
 
 If assertions fail, distinguish fixture/oracle issue from implementation defect, preserve failing evidence and do not weaken invariants merely for PASS. R2H will expand executable acceptance scenarios; no claim that all 89 are covered by this study. R2 sign-off remains open pending business completeness and real planner validation.
+
+## Results
+
+GC completed 3/3 PASS. [Parsed evidence](evidence/R2G-density-baseline.json). All loaded fixtures met graph reference and component assertions.
+
+| Fixture | Nodes | Max ports | SVG descendants | OD edges | OD P50 ms | Wheel P50 ms | Arrow P50 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| shared_hub | 151 | 69 | 862 | 206633 | 85.7 | 13.5 | 14.2 |
+| dense_shared_stations | 51 | 69 | 440 | 395771 | 152.4 | 8.6 | 7.4 |
+| disconnected | 153 | 23 | 457 | 142517 | 46.2 | 5.4 | 7.3 |
+
+Graph edge count is sensitive to station service density despite constant section and trainrun counts. Dense fixture has different OD endpoints; geometry and visible size differ between fixtures, so latency is not a controlled attribution to density alone. Six OD and twelve UI samples each; P95 here is max, not production tail latency. No real operating timetable claim.
+
+All three fixtures: four OD recomputations on cosmetic toggle/restore with equal complete ordered rows; changed output scope delivered after explicit native service notifications; eight SG outputs on cosmetic toggle/restore equal on selected projection fields; frequency change produced two SG outputs, changed SG projection and DTO, and directly recomputed OD rows differed. Explicit feasible Connection added at hub, distinct from passenger routing transfer rules. Shared-hub cross-replica pair reachable with one transfer, disconnected pair unreachable. Compound edit roundtrip preserved selected persisted semantic projection and valid references, not complete DTO equality.
+
+R2G passes scoped tests; no general proof of all operation families, real connected-network scale, or full SG semantic equivalence. R2H should trace actual native and research tests against all 89 scenario specifications, distinguish partial from complete evidence, implement targeted missing cases, and run backend integration separately. Do not convert test-file presence or total native count into 89/89 acceptance.
