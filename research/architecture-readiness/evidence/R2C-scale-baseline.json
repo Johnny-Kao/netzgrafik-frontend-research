@@ -1,0 +1,6844 @@
+{
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "37bc920319dc1f303fd4c824b83708a93503e922",
+  "runId": 48844889116,
+  "jobId": 150194493870,
+  "probe": {
+    "total": 6,
+    "passed": 6
+  },
+  "data": [
+    {
+      "dataset": "demo_2x",
+      "nodes": 102,
+      "sections": 408,
+      "trainruns": 46,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 102,
+      "loadMs": 32.80000000000291
+    },
+    {
+      "dataset": "demo_1x",
+      "nodes": 51,
+      "sections": 204,
+      "trainruns": 23,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 51,
+      "loadMs": 9.400000000001455
+    },
+    {
+      "dataset": "demo_10x",
+      "nodes": 510,
+      "sections": 2040,
+      "trainruns": 230,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 510,
+      "loadMs": 135.10000000000582
+    },
+    {
+      "dataset": "demo_5x",
+      "nodes": 255,
+      "sections": 1020,
+      "trainruns": 115,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 255,
+      "loadMs": 44.30000000000291
+    },
+    {
+      "dataset": "ol_lz",
+      "nodes": 9,
+      "sections": 47,
+      "trainruns": 15,
+      "selectedTrainrunSections": 4,
+      "selectedNodePorts": 10,
+      "visibleNodes": 9,
+      "loadMs": 4.2000000000116415
+    },
+    {
+      "dataset": "unit",
+      "nodes": 5,
+      "sections": 8,
+      "trainruns": 5,
+      "selectedTrainrunSections": 1,
+      "selectedNodePorts": 5,
+      "visibleNodes": 5,
+      "loadMs": 2.6999999999970896
+    }
+  ],
+  "metrics": [
+    {
+      "dataset": "demo_2x",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 2.1000000000058208,
+      "p95": 3.099999999998545,
+      "min": 1.6000000000058208,
+      "max": 3.7000000000043656,
+      "samples": [
+        3.099999999998545,
+        2.1999999999970896,
+        3.7000000000043656,
+        2.099999999998545,
+        2.5,
+        2.2999999999956344,
+        2,
+        1.8000000000029104,
+        2.1000000000058208,
+        1.7999999999956344,
+        2.8000000000029104,
+        2.3000000000029104,
+        3.099999999998545,
+        1.6999999999970896,
+        1.6999999999970896,
+        1.6000000000058208,
+        1.9000000000014552,
+        2.400000000001455,
+        2.900000000001455,
+        1.9000000000014552
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 44469056,
+      "heapAfter": 48521740
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 5.299999999995634,
+      "p95": 9.39999999999418,
+      "min": 3.099999999998545,
+      "max": 9.700000000004366,
+      "samples": [
+        4.799999999995634,
+        5.19999999999709,
+        5.200000000004366,
+        7.69999999999709,
+        9.700000000004366,
+        8.80000000000291,
+        4.400000000001455,
+        6.400000000001455,
+        5.5,
+        9.39999999999418,
+        8.599999999998545,
+        7.19999999999709,
+        5.299999999995634,
+        7.299999999995634,
+        7.099999999998545,
+        4.900000000001455,
+        3.400000000001455,
+        4.30000000000291,
+        3.099999999998545,
+        3.7000000000043656
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 46244954,
+      "heapAfter": 64849188
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 3.7999999999956344,
+      "p95": 4.599999999998545,
+      "min": 3,
+      "max": 5.099999999998545,
+      "samples": [
+        3.7999999999956344,
+        4.5,
+        3.400000000001455,
+        4.5,
+        3,
+        4.599999999998545,
+        3.400000000001455,
+        5.099999999998545,
+        3,
+        4.30000000000291,
+        3.099999999998545,
+        4.400000000001455,
+        3.5,
+        4.599999999998545,
+        3.2000000000043656,
+        4.400000000001455,
+        3,
+        4.299999999995634,
+        3.3000000000029104,
+        4.5
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 45820537,
+      "heapAfter": 59484219
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 2.7000000000043656,
+      "p95": 3.6999999999970896,
+      "min": 2.5,
+      "max": 4.299999999995634,
+      "samples": [
+        3.400000000001455,
+        4.299999999995634,
+        3.6999999999970896,
+        2.599999999998545,
+        2.8000000000029104,
+        2.7000000000043656,
+        2.900000000001455,
+        2.7000000000043656,
+        3.1999999999970896,
+        2.599999999998545,
+        2.8000000000029104,
+        2.599999999998545,
+        3,
+        2.5,
+        2.5,
+        3.1999999999970896,
+        3,
+        2.5,
+        2.5,
+        2.6999999999970896
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 74885079,
+      "heapAfter": 79963327
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 0.8000000000029104,
+      "p95": 1.3999999999941792,
+      "min": 0.6999999999970896,
+      "max": 1.6999999999970896,
+      "samples": [
+        1.2000000000043656,
+        1.3999999999941792,
+        0.8999999999941792,
+        0.7000000000043656,
+        0.8000000000029104,
+        0.8000000000029104,
+        0.7999999999956344,
+        0.7999999999956344,
+        0.9000000000014552,
+        0.8000000000029104,
+        0.8000000000029104,
+        0.9000000000014552,
+        1.3999999999941792,
+        1.6999999999970896,
+        0.8000000000029104,
+        0.8000000000029104,
+        0.6999999999970896,
+        1,
+        0.9000000000014552,
+        1.0999999999985448
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 135768033,
+      "heapAfter": 113075481
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 2.400000000001455,
+      "p95": 2.6999999999970896,
+      "min": 1.8000000000029104,
+      "max": 2.7000000000043656,
+      "samples": [
+        2.5,
+        2.6999999999970896,
+        2,
+        2.599999999998545,
+        2,
+        2.599999999998545,
+        1.9000000000014552,
+        2.599999999998545,
+        2,
+        2.599999999998545,
+        1.8000000000029104,
+        2.400000000001455,
+        1.8000000000029104,
+        2.599999999998545,
+        1.8999999999941792,
+        2.7000000000043656,
+        2,
+        2.6999999999970896,
+        1.8999999999941792,
+        2.599999999998545
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 120503346,
+      "heapAfter": 126582199
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 2.8000000000029104,
+      "p95": 3.400000000001455,
+      "min": 1.9000000000014552,
+      "max": 3.7999999999956344,
+      "samples": [
+        2.8000000000029104,
+        3.099999999998545,
+        2.400000000001455,
+        3,
+        2,
+        3.099999999998545,
+        2,
+        3.2999999999956344,
+        2.1000000000058208,
+        3.2999999999956344,
+        2,
+        3.099999999998545,
+        2,
+        3.400000000001455,
+        2,
+        3.1999999999970896,
+        1.9000000000014552,
+        3,
+        1.9000000000014552,
+        3.7999999999956344
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 133953352,
+      "heapAfter": 134070818
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 1.9000000000014552,
+      "p95": 2.400000000001455,
+      "min": 1.6999999999970896,
+      "max": 2.400000000001455,
+      "samples": [
+        2.400000000001455,
+        2.099999999998545,
+        1.6999999999970896,
+        1.7999999999956344,
+        1.6999999999970896,
+        1.9000000000014552,
+        1.8000000000029104,
+        2,
+        1.8000000000029104,
+        1.8000000000029104,
+        1.7999999999956344,
+        2.099999999998545,
+        2.2000000000043656,
+        2,
+        2,
+        2.099999999998545,
+        1.8999999999941792,
+        2.1999999999970896,
+        2.400000000001455,
+        1.9000000000014552
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 142449257,
+      "heapAfter": 124077477
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 8,
+      "p95": 10.799999999988358,
+      "min": 7.80000000000291,
+      "max": 12.80000000000291,
+      "samples": [
+        8.5,
+        10.799999999988358,
+        12.80000000000291,
+        7.80000000000291,
+        8.10000000000582,
+        8,
+        7.80000000000291,
+        7.900000000008731,
+        7.80000000000291,
+        7.899999999994179,
+        7.80000000000291,
+        7.900000000008731,
+        8,
+        8.400000000008731,
+        8.10000000000582,
+        8.10000000000582,
+        7.900000000008731,
+        8.10000000000582,
+        8.10000000000582,
+        7.80000000000291
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 119265085,
+      "heapAfter": 130130405
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 17.60000000000582,
+      "p95": 21.40000000000873,
+      "min": 16.59999999999127,
+      "max": 40.10000000000582,
+      "samples": [
+        17,
+        40.10000000000582,
+        18.19999999999709,
+        18.5,
+        17,
+        17.60000000000582,
+        18.5,
+        17.60000000000582,
+        16.80000000000291,
+        17.5,
+        21.40000000000873,
+        18.19999999999709,
+        17.70000000001164,
+        17.69999999999709,
+        16.80000000000291,
+        17.40000000000873,
+        16.59999999999127,
+        17.60000000000582,
+        16.79999999998836,
+        17.39999999999418
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 132867554,
+      "heapAfter": 86628222
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 14.10000000000582,
+      "p95": 16.39999999999418,
+      "min": 11,
+      "max": 16.39999999999418,
+      "samples": [
+        15.69999999999709,
+        16.39999999999418,
+        11.30000000000291,
+        14.10000000000582,
+        11,
+        14.900000000008731,
+        11.900000000008731,
+        14.10000000000582,
+        11.5,
+        15.19999999999709,
+        12.400000000008731,
+        14.5,
+        11.5,
+        15.39999999999418,
+        12.5,
+        16.39999999999418,
+        11.400000000008731,
+        15.69999999999709,
+        12.5,
+        14.400000000008731
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 118511475,
+      "heapAfter": 117155917
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 9.19999999999709,
+      "p95": 9.80000000000291,
+      "min": 8.900000000008731,
+      "max": 10.5,
+      "samples": [
+        9.80000000000291,
+        9.69999999999709,
+        10.5,
+        9.10000000000582,
+        9.200000000011642,
+        9.19999999999709,
+        9.099999999991269,
+        8.900000000008731,
+        9,
+        9.200000000011642,
+        9.10000000000582,
+        9.10000000000582,
+        9,
+        9.30000000000291,
+        9.19999999999709,
+        9.10000000000582,
+        9.19999999999709,
+        9,
+        9.5,
+        9.5
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 126511664,
+      "heapAfter": 142051860
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 3.1999999999970896,
+      "p95": 4.7999999999883585,
+      "min": 3.099999999991269,
+      "max": 4.80000000000291,
+      "samples": [
+        3.7000000000116415,
+        4.7999999999883585,
+        3.1999999999970896,
+        3.1000000000058208,
+        3.2000000000116415,
+        3.1000000000058208,
+        3.3000000000029104,
+        3.1000000000058208,
+        3.099999999991269,
+        3.1999999999970896,
+        3.3999999999941792,
+        3.5,
+        3.099999999991269,
+        4.80000000000291,
+        3.1000000000058208,
+        3.099999999991269,
+        3.5,
+        3.3000000000029104,
+        3.1999999999970896,
+        3.1999999999970896
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 240705322,
+      "heapAfter": 236309606
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 7.5,
+      "p95": 9.5,
+      "min": 6.7999999999883585,
+      "max": 10.900000000008731,
+      "samples": [
+        7.399999999994179,
+        9.5,
+        10.900000000008731,
+        9.30000000000291,
+        6.80000000000291,
+        7.399999999994179,
+        6.7999999999883585,
+        7.5,
+        7,
+        8.10000000000582,
+        9.10000000000582,
+        7.80000000000291,
+        7,
+        7.899999999994179,
+        6.899999999994179,
+        7.69999999999709,
+        7.099999999991269,
+        7.600000000005821,
+        7,
+        7.599999999991269
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 233254135,
+      "heapAfter": 231454144
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 7.099999999991269,
+      "p95": 8.39999999999418,
+      "min": 5.19999999999709,
+      "max": 10.69999999999709,
+      "samples": [
+        7.900000000008731,
+        7.30000000000291,
+        5.30000000000291,
+        7.099999999991269,
+        5.2999999999883585,
+        8,
+        5.19999999999709,
+        7.100000000005821,
+        5.399999999994179,
+        10.69999999999709,
+        6.400000000008731,
+        7.19999999999709,
+        5.399999999994179,
+        8.39999999999418,
+        5.399999999994179,
+        7.399999999994179,
+        5.400000000008731,
+        7.5,
+        6.30000000000291,
+        7.399999999994179
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 264239309,
+      "heapAfter": 257931711
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 4.5,
+      "p95": 6.30000000000291,
+      "min": 4.099999999991269,
+      "max": 6.5,
+      "samples": [
+        4.80000000000291,
+        5.099999999991269,
+        6.099999999991269,
+        4.5,
+        4.100000000005821,
+        4.30000000000291,
+        4.19999999999709,
+        4.2999999999883585,
+        4.099999999991269,
+        4.2000000000116415,
+        4.30000000000291,
+        4.100000000005821,
+        6.30000000000291,
+        6.5,
+        4.599999999991269,
+        4.5,
+        4.600000000005821,
+        4.399999999994179,
+        4.69999999999709,
+        4.600000000005821
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 258613334,
+      "heapAfter": 270910554
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 0.8000000000029104,
+      "p95": 1.5999999999912689,
+      "min": 0.5,
+      "max": 1.6000000000058208,
+      "samples": [
+        1.6000000000058208,
+        1.5999999999912689,
+        1.1000000000058208,
+        1,
+        0.7000000000116415,
+        0.8000000000029104,
+        0.7999999999883585,
+        0.9000000000087311,
+        0.7000000000116415,
+        0.6999999999970896,
+        1.1000000000058208,
+        0.9000000000087311,
+        0.9000000000087311,
+        0.9000000000087311,
+        1.2999999999883585,
+        0.5,
+        0.5,
+        0.6999999999970896,
+        0.6999999999970896,
+        0.6000000000058208
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 183,
+      "heapBefore": 152968152,
+      "heapAfter": 145438016
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 1.5,
+      "p95": 1.7000000000116415,
+      "min": 1.3999999999941792,
+      "max": 2,
+      "samples": [
+        2,
+        1.6000000000058208,
+        1.5,
+        1.5,
+        1.5,
+        1.4000000000087311,
+        1.5,
+        1.5,
+        1.5,
+        1.6000000000058208,
+        1.7000000000116415,
+        1.4000000000087311,
+        1.5999999999912689,
+        1.3999999999941792,
+        1.5,
+        1.3999999999941792,
+        1.4000000000087311,
+        1.4000000000087311,
+        1.4000000000087311,
+        1.4000000000087311
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 183,
+      "heapBefore": 149134780,
+      "heapAfter": 154114542
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 4.2999999999883585,
+      "p95": 5.2999999999883585,
+      "min": 3.1000000000058208,
+      "max": 5.30000000000291,
+      "samples": [
+        4.2000000000116415,
+        4.80000000000291,
+        3.1999999999970896,
+        4.69999999999709,
+        3.1999999999970896,
+        4.7999999999883585,
+        3.1000000000058208,
+        4.69999999999709,
+        3.3000000000029104,
+        5.100000000005821,
+        3.1999999999970896,
+        4.899999999994179,
+        3.6999999999970896,
+        5,
+        3.3000000000029104,
+        5.100000000005821,
+        4.2999999999883585,
+        5.2999999999883585,
+        3.900000000008731,
+        5.30000000000291
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 232
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 1614,
+          "childList": 258
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 183,
+      "heapBefore": 158433507,
+      "heapAfter": 146939978
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 3.8000000000029104,
+      "p95": 5.69999999999709,
+      "min": 3.6999999999970896,
+      "max": 11.5,
+      "samples": [
+        5.69999999999709,
+        5.099999999991269,
+        11.5,
+        3.8000000000029104,
+        3.7999999999883585,
+        3.6999999999970896,
+        3.8000000000029104,
+        3.6999999999970896,
+        3.6999999999970896,
+        3.8000000000029104,
+        3.7000000000116415,
+        3.8000000000029104,
+        4.19999999999709,
+        3.900000000008731,
+        3.8000000000029104,
+        3.8000000000029104,
+        3.8999999999941792,
+        3.900000000008731,
+        5.599999999991269,
+        3.7999999999883585
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 1476,
+          "childList": 234
+        }
+      ],
+      "dtoReads": 3,
+      "unchanged": true,
+      "svgElements": 183,
+      "heapBefore": 152595485,
+      "heapAfter": 154556193
+    },
+    {
+      "dataset": "unit",
+      "name": "viewport_selected",
+      "n": 20,
+      "p50": 0.29999999998835847,
+      "p95": 0.40000000000873115,
+      "min": 0.19999999999708962,
+      "max": 0.6999999999970896,
+      "samples": [
+        0.6999999999970896,
+        0.19999999999708962,
+        0.3000000000029104,
+        0.19999999999708962,
+        0.3000000000029104,
+        0.3000000000029104,
+        0.40000000000873115,
+        0.29999999998835847,
+        0.19999999999708962,
+        0.3000000000029104,
+        0.19999999999708962,
+        0.29999999998835847,
+        0.3000000000029104,
+        0.3000000000029104,
+        0.19999999999708962,
+        0.3000000000029104,
+        0.20000000001164153,
+        0.20000000001164153,
+        0.3000000000029104,
+        0.29999999998835847
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 132,
+      "heapBefore": 97886940,
+      "heapAfter": 78604764
+    },
+    {
+      "dataset": "unit",
+      "name": "zoom_alternate",
+      "n": 20,
+      "p50": 0.8000000000029104,
+      "p95": 1.1999999999970896,
+      "min": 0.6000000000058208,
+      "max": 1.4000000000087311,
+      "samples": [
+        1.4000000000087311,
+        1.1000000000058208,
+        0.8999999999941792,
+        1.0999999999912689,
+        0.8000000000029104,
+        0.6999999999970896,
+        0.8999999999941792,
+        0.8999999999941792,
+        1,
+        1,
+        0.6999999999970896,
+        0.8000000000029104,
+        0.6999999999970896,
+        0.6999999999970896,
+        1,
+        0.8000000000029104,
+        1.1999999999970896,
+        0.7999999999883585,
+        0.6000000000058208,
+        0.8000000000029104
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 132,
+      "heapBefore": 80059792,
+      "heapAfter": 93982474
+    },
+    {
+      "dataset": "unit",
+      "name": "selection_alternate",
+      "n": 20,
+      "p50": 2.6000000000058208,
+      "p95": 3.1999999999970896,
+      "min": 1.8000000000029104,
+      "max": 3.3000000000029104,
+      "samples": [
+        2.6000000000058208,
+        3.1000000000058208,
+        1.8000000000029104,
+        2.8000000000029104,
+        2.1000000000058208,
+        3,
+        1.8999999999941792,
+        2.7000000000116415,
+        2,
+        3.1999999999970896,
+        3.3000000000029104,
+        2.6999999999970896,
+        1.9000000000087311,
+        2.900000000008731,
+        1.8000000000029104,
+        2.6000000000058208,
+        1.8000000000029104,
+        2.6999999999970896,
+        1.8999999999941792,
+        2.6999999999970896
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 829,
+          "childList": 134
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 998,
+          "childList": 164
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 132,
+      "heapBefore": 95859695,
+      "heapAfter": 87459534
+    },
+    {
+      "dataset": "unit",
+      "name": "direction_arrow_toggle",
+      "n": 20,
+      "p50": 1.6999999999970896,
+      "p95": 1.7999999999883585,
+      "min": 1.5,
+      "max": 2.3000000000029104,
+      "samples": [
+        2.3000000000029104,
+        1.6999999999970896,
+        1.7999999999883585,
+        1.5999999999912689,
+        1.5999999999912689,
+        1.7000000000116415,
+        1.6999999999970896,
+        1.6999999999970896,
+        1.7000000000116415,
+        1.6999999999970896,
+        1.5999999999912689,
+        1.7000000000116415,
+        1.6999999999970896,
+        1.5,
+        1.6999999999970896,
+        1.6000000000058208,
+        1.6999999999970896,
+        1.7000000000116415,
+        1.6999999999970896,
+        1.6999999999970896
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 797,
+          "childList": 126
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 132,
+      "heapBefore": 89844637,
+      "heapAfter": 100754893
+    }
+  ],
+  "compute": [
+    {
+      "dataset": "demo_2x",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.09999999999854481,
+        0.09999999999854481,
+        0,
+        0.10000000000582077,
+        0,
+        0.09999999999854481,
+        0.09999999999854481,
+        0.09999999999854481,
+        0,
+        0.09999999999854481,
+        0,
+        0.10000000000582077,
+        0,
+        0,
+        0,
+        0.09999999999854481,
+        0,
+        0,
+        0.09999999999854481,
+        0
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 19.200000000004366,
+      "p95": 39.5,
+      "min": 18.400000000001455,
+      "max": 39.5,
+      "samples": [
+        32.400000000001455,
+        18.89999999999418,
+        19.60000000000582,
+        22.5,
+        18.599999999998545,
+        23.799999999995634,
+        18.400000000001455,
+        19,
+        39.5,
+        19.200000000004366
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "od_all_visible",
+      "n": 10,
+      "p50": 370.6000000000058,
+      "p95": 422.29999999999563,
+      "min": 361.59999999999854,
+      "max": 422.29999999999563,
+      "samples": [
+        363.20000000000437,
+        374.29999999999563,
+        370.6000000000058,
+        366,
+        367.6999999999971,
+        361.59999999999854,
+        388.3000000000029,
+        422.29999999999563,
+        394.5,
+        385.90000000000146
+      ],
+      "resultCount": 10302
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 33.200000000004366,
+      "p95": 40.900000000001455,
+      "min": 28.099999999998545,
+      "max": 40.900000000001455,
+      "samples": [
+        30.89999999999418,
+        36.400000000001455,
+        28.099999999998545,
+        33.200000000004366,
+        35.5,
+        28.19999999999709,
+        40.900000000001455,
+        28.19999999999709,
+        33.80000000000291,
+        40.099999999998545
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0,
+      "p95": 0.09999999999854481,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.09999999999854481,
+        0,
+        0.09999999999854481,
+        0,
+        0,
+        0.09999999999854481,
+        0.09999999999854481,
+        0.10000000000582077,
+        0,
+        0,
+        0.09999999999854481,
+        0,
+        0,
+        0.09999999999854481,
+        0.09999999999854481,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 10.5,
+      "p95": 14.299999999995634,
+      "min": 9.099999999998545,
+      "max": 14.299999999995634,
+      "samples": [
+        9.30000000000291,
+        9.099999999998545,
+        12.099999999998545,
+        9.700000000004366,
+        10.5,
+        11.099999999998545,
+        14.299999999995634,
+        11.200000000004366,
+        11.19999999999709,
+        9.80000000000291
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_all_visible",
+      "n": 10,
+      "p50": 163.6999999999971,
+      "p95": 173.59999999999854,
+      "min": 162.09999999999854,
+      "max": 173.59999999999854,
+      "samples": [
+        173.59999999999854,
+        169.8000000000029,
+        171.79999999999563,
+        166.59999999999854,
+        163.60000000000582,
+        162.09999999999854,
+        163.6999999999971,
+        163.5,
+        162.70000000000437,
+        163.89999999999418
+      ],
+      "resultCount": 2550
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 16.099999999998545,
+      "p95": 18.900000000001455,
+      "min": 15.900000000001455,
+      "max": 18.900000000001455,
+      "samples": [
+        18.19999999999709,
+        15.900000000001455,
+        16.099999999998545,
+        18.900000000001455,
+        15.900000000001455,
+        15.900000000001455,
+        18.19999999999709,
+        16.099999999998545,
+        16.10000000000582,
+        18.099999999998545
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0.09999999999126885,
+      "p95": 0.19999999999708962,
+      "min": 0,
+      "max": 0.3000000000029104,
+      "samples": [
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0.10000000000582077,
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0.09999999999126885,
+        0.3000000000029104,
+        0,
+        0.10000000000582077,
+        0.09999999999126885,
+        0,
+        0.10000000000582077,
+        0,
+        0,
+        0,
+        0.10000000000582077,
+        0,
+        0.19999999999708962
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 112.19999999999709,
+      "p95": 180.8000000000029,
+      "min": 108.30000000000291,
+      "max": 180.8000000000029,
+      "samples": [
+        108.39999999999418,
+        116,
+        180.8000000000029,
+        113.30000000000291,
+        108.80000000000291,
+        112.19999999999709,
+        110.89999999999418,
+        120.40000000000873,
+        126.39999999999418,
+        108.30000000000291
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 178.3000000000029,
+      "p95": 213.70000000001164,
+      "min": 166.39999999999418,
+      "max": 213.70000000001164,
+      "samples": [
+        168.6999999999971,
+        180.60000000000582,
+        173.1999999999971,
+        176.1999999999971,
+        201.10000000000582,
+        183.59999999999127,
+        178.3000000000029,
+        166.39999999999418,
+        213.70000000001164,
+        180.5
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0.10000000000582077,
+      "p95": 0.20000000001164153,
+      "min": 0,
+      "max": 0.29999999998835847,
+      "samples": [
+        0.20000000001164153,
+        0.29999999998835847,
+        0,
+        0.10000000000582077,
+        0.19999999999708962,
+        0,
+        0.19999999999708962,
+        0.10000000000582077,
+        0.10000000000582077,
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0.19999999999708962,
+        0,
+        0.10000000000582077,
+        0,
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 52.10000000000582,
+      "p95": 93.69999999999709,
+      "min": 44.19999999999709,
+      "max": 93.69999999999709,
+      "samples": [
+        49.89999999999418,
+        52.10000000000582,
+        51,
+        52.39999999999418,
+        51.90000000000873,
+        55.5,
+        55.89999999999418,
+        93.69999999999709,
+        56,
+        44.19999999999709
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 79.39999999999418,
+      "p95": 108.90000000000873,
+      "min": 76.29999999998836,
+      "max": 108.90000000000873,
+      "samples": [
+        84.60000000000582,
+        76.29999999998836,
+        76.70000000001164,
+        86.69999999999709,
+        76.39999999999418,
+        85.30000000000291,
+        76.69999999999709,
+        108.90000000000873,
+        97.5,
+        79.39999999999418
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.20000000001164153,
+      "samples": [
+        0,
+        0,
+        0.20000000001164153,
+        0,
+        0,
+        0.09999999999126885,
+        0,
+        0.10000000000582077,
+        0,
+        0,
+        0,
+        0,
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0,
+        0,
+        0,
+        0.10000000000582077,
+        0
+      ],
+      "resultCount": 20
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 2.900000000008731,
+      "p95": 5.899999999994179,
+      "min": 2.7999999999883585,
+      "max": 5.899999999994179,
+      "samples": [
+        5.899999999994179,
+        3.1000000000058208,
+        2.7999999999883585,
+        5.400000000008731,
+        3,
+        2.8999999999941792,
+        3.6999999999970896,
+        2.900000000008731,
+        2.8000000000029104,
+        2.8999999999941792
+      ],
+      "resultCount": 8
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "od_all_visible",
+      "n": 10,
+      "p50": 10.69999999999709,
+      "p95": 14.19999999999709,
+      "min": 10.39999999999418,
+      "max": 14.19999999999709,
+      "samples": [
+        14.19999999999709,
+        10.60000000000582,
+        10.89999999999418,
+        10.39999999999418,
+        12,
+        10.5,
+        10.5,
+        10.700000000011642,
+        12,
+        10.69999999999709
+      ],
+      "resultCount": 72
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 4.399999999994179,
+      "p95": 6.100000000005821,
+      "min": 4.30000000000291,
+      "max": 6.100000000005821,
+      "samples": [
+        4.399999999994179,
+        4.399999999994179,
+        4.30000000000291,
+        6.100000000005821,
+        4.599999999991269,
+        4.30000000000291,
+        4.30000000000291,
+        4.399999999994179,
+        4.30000000000291,
+        4.400000000008731
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "unit",
+      "name": "single_node_occupancy",
+      "n": 20,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.19999999999708962,
+      "samples": [
+        0.10000000000582077,
+        0,
+        0,
+        0.19999999999708962,
+        0,
+        0,
+        0,
+        0.10000000000582077,
+        0,
+        0,
+        0.09999999999126885,
+        0,
+        0,
+        0,
+        0,
+        0.10000000000582077,
+        0,
+        0,
+        0.10000000000582077,
+        0
+      ],
+      "resultCount": 12
+    },
+    {
+      "dataset": "unit",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 0.6999999999970896,
+      "p95": 0.8999999999941792,
+      "min": 0.5999999999912689,
+      "max": 0.8999999999941792,
+      "samples": [
+        0.6999999999970896,
+        0.6999999999970896,
+        0.7000000000116415,
+        0.6999999999970896,
+        0.8999999999941792,
+        0.6999999999970896,
+        0.7000000000116415,
+        0.6999999999970896,
+        0.5999999999912689,
+        0.7000000000116415
+      ],
+      "resultCount": 5
+    },
+    {
+      "dataset": "unit",
+      "name": "od_all_visible",
+      "n": 10,
+      "p50": 1.8000000000029104,
+      "p95": 2.3999999999941792,
+      "min": 1.6999999999970896,
+      "max": 2.3999999999941792,
+      "samples": [
+        2.3999999999941792,
+        1.7000000000116415,
+        1.8999999999941792,
+        1.8999999999941792,
+        1.8000000000029104,
+        1.8000000000029104,
+        1.8000000000029104,
+        1.8999999999941792,
+        1.9000000000087311,
+        1.6999999999970896
+      ],
+      "resultCount": 20
+    },
+    {
+      "dataset": "unit",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 1.1999999999970896,
+      "p95": 3.3000000000029104,
+      "min": 1.1000000000058208,
+      "max": 3.3000000000029104,
+      "samples": [
+        1.1999999999970896,
+        1.1000000000058208,
+        1.3999999999941792,
+        1.1999999999970896,
+        1.1999999999970896,
+        3.3000000000029104,
+        1.1000000000058208,
+        1.1999999999970896,
+        1.1999999999970896,
+        1.1000000000058208
+      ],
+      "resultCount": 2
+    }
+  ],
+  "cross": [
+    {
+      "dataset": "demo_2x",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 33.30000000000291,
+      "p95": 40.099999999998545,
+      "min": 27.900000000001455,
+      "max": 40.099999999998545,
+      "samples": [
+        40.099999999998545,
+        33.30000000000291,
+        28.19999999999709,
+        33.69999999999709,
+        35.599999999998545,
+        27.900000000001455,
+        33.099999999998545,
+        28.5,
+        33.80000000000291,
+        37
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 69.80000000000291,
+      "p95": 107.79999999999563,
+      "min": 64.70000000000437,
+      "max": 107.79999999999563,
+      "samples": [
+        81.80000000000291,
+        67.59999999999854,
+        64.70000000000437,
+        69.59999999999854,
+        76.69999999999709,
+        65.60000000000582,
+        78.69999999999709,
+        69.80000000000291,
+        107.79999999999563,
+        70.30000000000291
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 48.19999999999709,
+      "p95": 62.099999999998545,
+      "min": 45.5,
+      "max": 62.099999999998545,
+      "samples": [
+        48.599999999998545,
+        48.19999999999709,
+        62.099999999998545,
+        45.5,
+        55.900000000001455,
+        47,
+        48.200000000004366,
+        53.69999999999709,
+        47.69999999999709,
+        45.60000000000582
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 94.70000000000437,
+      "p95": 102.89999999999418,
+      "min": 88.30000000000291,
+      "max": 102.89999999999418,
+      "samples": [
+        88.30000000000291,
+        95.40000000000146,
+        102.89999999999418,
+        98.20000000000437,
+        98.09999999999854,
+        92.19999999999709,
+        94.70000000000437,
+        94.29999999999563,
+        94,
+        99.20000000000437
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_2x",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0,
+        0,
+        0.09999999999854481,
+        0,
+        0,
+        0.09999999999854481,
+        0,
+        0.10000000000582077,
+        0,
+        0
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 16.80000000000291,
+      "p95": 23.19999999999709,
+      "min": 16.099999999998545,
+      "max": 23.19999999999709,
+      "samples": [
+        23.19999999999709,
+        17.400000000001455,
+        18.599999999998545,
+        16.599999999998545,
+        16.80000000000291,
+        19.69999999999709,
+        16.10000000000582,
+        16.5,
+        20.799999999995634,
+        16.099999999998545
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 35.19999999999709,
+      "p95": 53.200000000004366,
+      "min": 32.19999999999709,
+      "max": 53.200000000004366,
+      "samples": [
+        32.19999999999709,
+        35.80000000000291,
+        35.19999999999709,
+        32.599999999998545,
+        34.599999999998545,
+        35.900000000001455,
+        41.099999999998545,
+        32.200000000004366,
+        35.799999999995634,
+        53.200000000004366
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 41.30000000000291,
+      "p95": 42.599999999998545,
+      "min": 39.099999999998545,
+      "max": 42.599999999998545,
+      "samples": [
+        41.299999999995634,
+        39.5,
+        39.099999999998545,
+        41,
+        41.799999999995634,
+        42.30000000000291,
+        42,
+        42.599999999998545,
+        41.30000000000291,
+        41.400000000001455
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 81.09999999999854,
+      "p95": 82.90000000000146,
+      "min": 78.29999999999563,
+      "max": 82.90000000000146,
+      "samples": [
+        78.29999999999563,
+        80.20000000000437,
+        81.59999999999854,
+        81.30000000000291,
+        82.09999999999854,
+        81.69999999999709,
+        80.70000000000437,
+        81.09999999999854,
+        82.90000000000146,
+        81
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0,
+      "p95": 0.19999999999708962,
+      "min": 0,
+      "max": 0.19999999999708962,
+      "samples": [
+        0.19999999999708962,
+        0,
+        0,
+        0,
+        0,
+        0.09999999999126885,
+        0,
+        0,
+        0,
+        0.10000000000582077
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 179.59999999999127,
+      "p95": 199,
+      "min": 164.8000000000029,
+      "max": 199,
+      "samples": [
+        174.10000000000582,
+        179.59999999999127,
+        199,
+        187.8000000000029,
+        175.60000000000582,
+        181.29999999998836,
+        198.8000000000029,
+        187.8000000000029,
+        164.8000000000029,
+        174.09999999999127
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 355.1999999999971,
+      "p95": 393.8000000000029,
+      "min": 339.6000000000058,
+      "max": 393.8000000000029,
+      "samples": [
+        339.6000000000058,
+        361.59999999999127,
+        393.3999999999942,
+        354.8000000000029,
+        347.40000000000873,
+        379.90000000000873,
+        361.79999999998836,
+        393.8000000000029,
+        355.1999999999971,
+        348.40000000000873
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 80,
+      "p95": 85.30000000000291,
+      "min": 78.5,
+      "max": 85.30000000000291,
+      "samples": [
+        82.40000000000873,
+        80.5,
+        85.30000000000291,
+        79.29999999998836,
+        80,
+        80.10000000000582,
+        80.80000000000291,
+        79.89999999999418,
+        78.5,
+        79.30000000000291
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 160.3000000000029,
+      "p95": 186.39999999999418,
+      "min": 157.6999999999971,
+      "max": 186.39999999999418,
+      "samples": [
+        186.39999999999418,
+        160.3000000000029,
+        157.6999999999971,
+        161.3000000000029,
+        159.60000000000582,
+        159.5,
+        161.39999999999418,
+        161,
+        161.40000000000873,
+        160.1999999999971
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0.10000000000582077,
+      "p95": 0.3000000000029104,
+      "min": 0.09999999999126885,
+      "max": 0.3000000000029104,
+      "samples": [
+        0.29999999998835847,
+        0.10000000000582077,
+        0.10000000000582077,
+        0.19999999999708962,
+        0.19999999999708962,
+        0.10000000000582077,
+        0.09999999999126885,
+        0.3000000000029104,
+        0.10000000000582077,
+        0.09999999999126885
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 85.39999999999418,
+      "p95": 112.90000000000873,
+      "min": 74.59999999999127,
+      "max": 112.90000000000873,
+      "samples": [
+        90.5,
+        81.10000000000582,
+        85.39999999999418,
+        112.90000000000873,
+        97.59999999999127,
+        105.19999999999709,
+        76.20000000001164,
+        85.39999999999418,
+        77.10000000000582,
+        74.59999999999127
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 167.1999999999971,
+      "p95": 190.6999999999971,
+      "min": 164,
+      "max": 190.6999999999971,
+      "samples": [
+        166.70000000001164,
+        166,
+        164,
+        167.1999999999971,
+        190.6999999999971,
+        167.39999999999418,
+        169.1999999999971,
+        171.3000000000029,
+        164.10000000000582,
+        168
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 59.80000000000291,
+      "p95": 82.80000000000291,
+      "min": 57.89999999999418,
+      "max": 82.80000000000291,
+      "samples": [
+        82.80000000000291,
+        59.90000000000873,
+        62.29999999998836,
+        59.80000000000291,
+        60.69999999999709,
+        59.80000000000291,
+        58.09999999999127,
+        58.10000000000582,
+        58.5,
+        57.89999999999418
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 119.80000000000291,
+      "p95": 129.60000000000582,
+      "min": 116.19999999999709,
+      "max": 129.60000000000582,
+      "samples": [
+        119.5,
+        123.89999999999418,
+        129.60000000000582,
+        116.19999999999709,
+        120.60000000000582,
+        118.09999999999127,
+        120.10000000000582,
+        120,
+        119.80000000000291,
+        119.69999999999709
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_5x",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0.09999999999126885,
+      "p95": 0.19999999999708962,
+      "min": 0,
+      "max": 0.19999999999708962,
+      "samples": [
+        0.19999999999708962,
+        0.09999999999126885,
+        0.10000000000582077,
+        0,
+        0.10000000000582077,
+        0.09999999999126885,
+        0,
+        0.10000000000582077,
+        0,
+        0.19999999999708962
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 4.5,
+      "p95": 9.89999999999418,
+      "min": 4.399999999994179,
+      "max": 9.89999999999418,
+      "samples": [
+        9.89999999999418,
+        6.600000000005821,
+        5.30000000000291,
+        4.899999999994179,
+        4.5,
+        4.5,
+        4.399999999994179,
+        6.2000000000116415,
+        4.399999999994179,
+        4.5
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 8.69999999999709,
+      "p95": 12.89999999999418,
+      "min": 8.5,
+      "max": 12.89999999999418,
+      "samples": [
+        8.900000000008731,
+        12.89999999999418,
+        11.5,
+        9,
+        8.60000000000582,
+        11.599999999991269,
+        8.5,
+        8.5,
+        8.69999999999709,
+        8.5
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 22.69999999999709,
+      "p95": 24.39999999999418,
+      "min": 21.5,
+      "max": 24.39999999999418,
+      "samples": [
+        23.80000000000291,
+        22.69999999999709,
+        21.80000000000291,
+        23.19999999999709,
+        23.60000000000582,
+        22.5,
+        21.5,
+        24.39999999999418,
+        22.60000000000582,
+        23.39999999999418
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 43.19999999999709,
+      "p95": 47,
+      "min": 41.89999999999418,
+      "max": 47,
+      "samples": [
+        42.80000000000291,
+        47,
+        42.80000000000291,
+        43.19999999999709,
+        45.30000000000291,
+        41.89999999999418,
+        45.80000000000291,
+        43.60000000000582,
+        45.80000000000291,
+        43
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "ol_lz",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.10000000000582077,
+        0.10000000000582077,
+        0,
+        0,
+        0,
+        0.09999999999126885,
+        0,
+        0.10000000000582077,
+        0,
+        0
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "unit",
+      "name": "od_active_viewport",
+      "n": 10,
+      "p50": 1.1999999999970896,
+      "p95": 1.3000000000029104,
+      "min": 1,
+      "max": 1.3000000000029104,
+      "samples": [
+        1.3000000000029104,
+        1.1999999999970896,
+        1.1999999999970896,
+        1.1000000000058208,
+        1.0999999999912689,
+        1.1999999999970896,
+        1.2000000000116415,
+        1,
+        1.1999999999970896,
+        1.1999999999970896
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "unit",
+      "name": "od_active_arrow_toggle",
+      "n": 10,
+      "p50": 2.3000000000029104,
+      "p95": 2.8000000000029104,
+      "min": 2.1999999999970896,
+      "max": 2.8000000000029104,
+      "samples": [
+        2.8000000000029104,
+        2.3000000000029104,
+        2.1999999999970896,
+        2.3000000000029104,
+        2.2999999999883585,
+        2.3000000000029104,
+        2.3000000000029104,
+        2.3999999999941792,
+        2.3000000000029104,
+        2.3000000000029104
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "unit",
+      "name": "sg_active_viewport",
+      "n": 10,
+      "p50": 5.5,
+      "p95": 6.600000000005821,
+      "min": 5.2999999999883585,
+      "max": 6.600000000005821,
+      "samples": [
+        5.5,
+        6.600000000005821,
+        5.5,
+        5.5,
+        5.599999999991269,
+        6,
+        5.5,
+        5.400000000008731,
+        6.30000000000291,
+        5.2999999999883585
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "unit",
+      "name": "sg_active_arrow_toggle",
+      "n": 10,
+      "p50": 11.19999999999709,
+      "p95": 11.69999999999709,
+      "min": 10.5,
+      "max": 11.69999999999709,
+      "samples": [
+        11.60000000000582,
+        10.599999999991269,
+        11.19999999999709,
+        10.80000000000291,
+        11.19999999999709,
+        10.60000000000582,
+        11.39999999999418,
+        11.30000000000291,
+        10.5,
+        11.69999999999709
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "unit",
+      "name": "sg_inactive_viewport",
+      "n": 10,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.10000000000582077,
+        0.09999999999126885,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    }
+  ]
+}
