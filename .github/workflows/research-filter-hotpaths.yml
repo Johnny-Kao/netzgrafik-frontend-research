@@ -1,0 +1,82 @@
+name: FilterService hot paths 1615
+on:
+  push:
+    branches: [research/filter-hotpaths-1615]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: filter-hotpaths-1615
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      A: 59d18512da0d06ddded83e481054b09f35bc0a69
+      PROBE: 047fd0f419025979599c77a629d147941626ecc7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: One environment; native gate, operation counts, paired timings
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/filter-hotpaths"
+          mkdir -p "$results"
+          npm clean-install
+          src=src/app/services/ui/filter.service.ts
+          spec=src/app/services/ui/filter.service.spec.ts
+          probe=src/app/view/editor-main-view/data-views/section-store-call-frequency.research.spec.ts
+          run() {
+            local name="$1"; shift
+            local rc=0
+            "$@" > "$results/$name.log" 2>&1 || rc=$?
+            printf '%s\t%s\n' "$name" "$rc" | tee -a "$results/status.tsv"
+            tail -n 12 "$results/$name.log"
+            return "$rc"
+          }
+          variant() {
+            cp "$results/$1.ts" "$src"
+            git hash-object "$src" | tee "$results/$1.blob"
+          }
+          git restore --source="$A" --worktree "$src" "$spec"
+          for p in research/section-store-call-frequency.py research/section-store-final-ui.py; do
+            git show "$PROBE:$p" > "$p"
+          done
+          curl --retry 3 --max-time 60 -fsSL 'https://github.com/user-attachments/files/30783287/reticulaire.11.json' -o src/benchmarks/section-store-1421-maintainer.json
+          echo '2a7299bdf8d26473298db14b51ae5a5f05787f695df8f4d8d872171b0ccb3b56  src/benchmarks/section-store-1421-maintainer.json' | sha256sum -c -
+          python3 research/filter-hotpaths.py candidates "$results"
+          for v in A B C D; do
+            variant "$v"
+            sleep 5
+            run "$v-native" npm test -- --watch=false
+          done
+          python3 research/filter-hotpaths.py generate profile
+          for v in A B C D; do
+            variant "$v"
+            sleep 5
+            run "$v-profile" npm test -- --watch=false --code-coverage=false --include="$probe"
+          done
+          run profile-compare python3 research/filter-hotpaths.py compare "$results" profile
+          python3 research/filter-hotpaths.py generate timing
+          for entry in A-timing-1 B-timing-1 C-timing-1 D-timing-1 D-timing-2 C-timing-2 B-timing-2 A-timing-2; do
+            v="${entry:0:1}"
+            variant "$v"
+            sleep 5
+            run "$entry" /usr/bin/time -v -o "$results/$entry.resource" npm test -- --watch=false --code-coverage=false --include="$probe"
+          done
+          run timing-compare python3 research/filter-hotpaths.py compare "$results" timing
+          git restore --source=HEAD --worktree "$src" "$spec"
+          cat "$results/status.tsv"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: filter-hotpaths
+          path: ${{ runner.temp }}/filter-hotpaths/
