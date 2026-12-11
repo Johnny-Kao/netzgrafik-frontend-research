@@ -1,0 +1,64 @@
+name: Architecture R2 deep
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r2-deep.yml'
+      - 'research/architecture-readiness/r2-deep/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r2-deep-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scale:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, pr1521]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+      - name: Apply exact PR 1521 patch
+        if: matrix.variant == 'pr1521'
+        working-directory: baseline
+        run: |
+          git apply --check ../research/research/architecture-readiness/r2-deep/pr1521.patch
+          git apply ../research/research/architecture-readiness/r2-deep/pr1521.patch
+          git diff --stat
+      - name: Deep attribution and positive control probes
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          cp ../research/research/architecture-readiness/r2-deep/architecture-deep.spec.ts src/app/services/ui/architecture-deep.spec.ts
+          npm test -- --include=src/app/services/ui/architecture-deep.spec.ts --code-coverage=false --reporters=dots 2>&1 | tee ../deep-baseline.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r2e-deep-evidence-${{ matrix.variant }}
+          path: deep-baseline.log
+          if-no-files-found: warn
