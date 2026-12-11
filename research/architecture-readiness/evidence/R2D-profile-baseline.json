@@ -1,0 +1,3095 @@
+{
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "24bff105f57505f984b738fee1a9f0e2461f06e9",
+  "runId": 48850132763,
+  "jobId": 150213023818,
+  "probe": {
+    "passed": 2,
+    "total": 2
+  },
+  "data": [
+    {
+      "dataset": "demo_1x",
+      "nodes": 51,
+      "sections": 204,
+      "trainruns": 23,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 51,
+      "loadMs": 37
+    },
+    {
+      "dataset": "demo_10x",
+      "nodes": 510,
+      "sections": 2040,
+      "trainruns": 230,
+      "selectedTrainrunSections": 13,
+      "selectedNodePorts": 2,
+      "visibleNodes": 510,
+      "loadMs": 128.5
+    }
+  ],
+  "metrics": [
+    {
+      "dataset": "demo_1x",
+      "name": "viewport_selected",
+      "n": 6,
+      "p50": 2.5,
+      "p95": 2.7999999999883585,
+      "min": 1.7999999999883585,
+      "max": 2.7999999999883585,
+      "samples": [
+        2.5,
+        2.5,
+        2.7000000000116415,
+        2.3999999999941792,
+        2.7999999999883585,
+        1.7999999999883585
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 36614582,
+      "heapAfter": 35375102
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "actual_wheel_alternate",
+      "n": 6,
+      "p50": 4.100000000005821,
+      "p95": 5.2000000000116415,
+      "min": 3.3000000000174623,
+      "max": 5.2000000000116415,
+      "samples": [
+        4.100000000005821,
+        5.2000000000116415,
+        3.3000000000174623,
+        4.699999999982538,
+        3.3999999999941792,
+        4.2999999999883585
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 44538412,
+      "heapAfter": 38509682
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "actual_pan_gesture",
+      "n": 6,
+      "p50": 6,
+      "p95": 6.7999999999883585,
+      "min": 5.100000000005821,
+      "max": 6.7999999999883585,
+      "samples": [
+        5.699999999982538,
+        6.7999999999883585,
+        6.600000000005821,
+        6,
+        6.199999999982538,
+        5.100000000005821
+      ],
+      "counts": [
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 35736506,
+      "heapAfter": 37160742
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "selection_alternate",
+      "n": 6,
+      "p50": 3.8999999999941792,
+      "p95": 5.2000000000116415,
+      "min": 3,
+      "max": 5.2000000000116415,
+      "samples": [
+        3.8999999999941792,
+        5.2000000000116415,
+        3.2000000000116415,
+        4.600000000005821,
+        3,
+        4.800000000017462
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 45491855,
+      "heapAfter": 49556850
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "direction_arrow_toggle",
+      "n": 6,
+      "p50": 3.2000000000116415,
+      "p95": 3.8999999999941792,
+      "min": 2.7999999999883585,
+      "max": 3.8999999999941792,
+      "samples": [
+        3.8999999999941792,
+        3.3000000000174623,
+        3.099999999976717,
+        3.2000000000116415,
+        3.5,
+        2.7999999999883585
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 42480838,
+      "heapAfter": 41835808
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "viewport_selected",
+      "n": 6,
+      "p50": 13.400000000023283,
+      "p95": 23.39999999999418,
+      "min": 11.89999999999418,
+      "max": 23.39999999999418,
+      "samples": [
+        13.400000000023283,
+        15.099999999976717,
+        11.89999999999418,
+        15,
+        23.39999999999418,
+        12.89999999999418
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 1,
+          "attributes": 0,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 120164195,
+      "heapAfter": 96930739
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "actual_wheel_alternate",
+      "n": 6,
+      "p50": 21.79999999998836,
+      "p95": 28.89999999999418,
+      "min": 20.60000000000582,
+      "max": 28.89999999999418,
+      "samples": [
+        28.89999999999418,
+        25.199999999982538,
+        21.79999999998836,
+        24.70000000001164,
+        20.60000000000582,
+        21.79999999998836
+      ],
+      "counts": [
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 1,
+          "childList": 4
+        },
+        {
+          "post": 12,
+          "pk": 10,
+          "cull": 2,
+          "attributes": 229,
+          "childList": 38
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 97216597,
+      "heapAfter": 100592330
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "actual_pan_gesture",
+      "n": 6,
+      "p50": 32.29999999998836,
+      "p95": 36.10000000000582,
+      "min": 31.5,
+      "max": 36.10000000000582,
+      "samples": [
+        36.10000000000582,
+        32.39999999999418,
+        32.29999999998836,
+        32.5,
+        31.5,
+        32.20000000001164
+      ],
+      "counts": [
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        },
+        {
+          "post": 18,
+          "pk": 15,
+          "cull": 3,
+          "attributes": 42,
+          "childList": 0
+        }
+      ],
+      "dtoReads": 1,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 132681389,
+      "heapAfter": 122706049
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "selection_alternate",
+      "n": 6,
+      "p50": 18,
+      "p95": 21.699999999982538,
+      "min": 14.39999999999418,
+      "max": 21.699999999982538,
+      "samples": [
+        18,
+        21.699999999982538,
+        14.5,
+        19.20000000001164,
+        14.39999999999418,
+        19.60000000000582
+      ],
+      "counts": [
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        },
+        {
+          "post": 5,
+          "pk": 0,
+          "cull": 0,
+          "attributes": 552,
+          "childList": 90
+        },
+        {
+          "post": 6,
+          "pk": 6,
+          "cull": 0,
+          "attributes": 714,
+          "childList": 119
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 154632833,
+      "heapAfter": 167966207
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "direction_arrow_toggle",
+      "n": 6,
+      "p50": 11.300000000017462,
+      "p95": 12.400000000023283,
+      "min": 11.299999999988358,
+      "max": 12.400000000023283,
+      "samples": [
+        12.400000000023283,
+        11.60000000000582,
+        11.599999999976717,
+        11.300000000017462,
+        11.299999999988358,
+        11.299999999988358
+      ],
+      "counts": [
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        },
+        {
+          "post": 6,
+          "pk": 5,
+          "cull": 0,
+          "attributes": 519,
+          "childList": 80
+        }
+      ],
+      "dtoReads": 2,
+      "unchanged": true,
+      "svgElements": 114,
+      "heapBefore": 173802643,
+      "heapAfter": 190867061
+    }
+  ],
+  "compute": [
+    {
+      "dataset": "demo_1x",
+      "name": "single_node_occupancy",
+      "n": 6,
+      "p50": 0.10000000000582077,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.09999999997671694,
+        0.10000000000582077,
+        0,
+        0.10000000000582077,
+        0.10000000000582077,
+        0.10000000000582077
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 11.800000000017462,
+      "p95": 17.60000000000582,
+      "min": 9.299999999988358,
+      "max": 17.60000000000582,
+      "samples": [
+        17.60000000000582,
+        12.099999999976717,
+        12.300000000017462,
+        12.799999999988358,
+        11.800000000017462,
+        9.299999999988358,
+        9.60000000000582,
+        12,
+        9.60000000000582,
+        9.39999999999418
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_all_visible",
+      "n": 10,
+      "p50": 155.89999999999418,
+      "p95": 174.19999999998254,
+      "min": 152.29999999998836,
+      "max": 174.19999999998254,
+      "samples": [
+        155.89999999999418,
+        158,
+        156.20000000001164,
+        174.19999999998254,
+        172.80000000001746,
+        155.89999999999418,
+        155.70000000001164,
+        157.5,
+        152.29999999998836,
+        152.60000000000582
+      ],
+      "resultCount": 2550
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 15.599999999976717,
+      "p95": 21.10000000000582,
+      "min": 14.89999999999418,
+      "max": 21.10000000000582,
+      "samples": [
+        17.39999999999418,
+        15.200000000011642,
+        15.599999999976717,
+        18.10000000000582,
+        14.89999999999418,
+        15,
+        18.20000000001164,
+        15.299999999988358,
+        21.10000000000582,
+        15.700000000011642
+      ],
+      "resultCount": 2
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_node_occupancy",
+      "n": 6,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0,
+        0,
+        0,
+        0.10000000000582077,
+        0,
+        0
+      ],
+      "resultCount": 4
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "p50": 109.60000000000582,
+      "p95": 147.5,
+      "min": 94.79999999998836,
+      "max": 147.5,
+      "samples": [
+        103.89999999999418,
+        132.69999999998254,
+        110,
+        99,
+        99.5,
+        109.60000000000582,
+        117.60000000000582,
+        147.5,
+        111.10000000000582,
+        94.79999999998836
+      ],
+      "resultCount": 49
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "p50": 169,
+      "p95": 224.69999999998254,
+      "min": 144.70000000001164,
+      "max": 224.69999999998254,
+      "samples": [
+        174.39999999999418,
+        158.89999999999418,
+        224.69999999998254,
+        169,
+        175.10000000000582,
+        144.70000000001164,
+        176.29999999998836,
+        194.39999999999418,
+        164.70000000001164,
+        149.39999999999418
+      ],
+      "resultCount": 2
+    }
+  ],
+  "cross": [
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_viewport",
+      "n": 6,
+      "p50": 17.800000000017462,
+      "p95": 23.60000000000582,
+      "min": 16.199999999982538,
+      "max": 23.60000000000582,
+      "samples": [
+        17.10000000000582,
+        23.60000000000582,
+        20.099999999976717,
+        17.800000000017462,
+        20.5,
+        16.199999999982538
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_arrow_toggle",
+      "n": 6,
+      "p50": 33.90000000002328,
+      "p95": 35.20000000001164,
+      "min": 30.39999999999418,
+      "max": 35.20000000001164,
+      "samples": [
+        34.79999999998836,
+        30.39999999999418,
+        33.90000000002328,
+        34.59999999997672,
+        35.20000000001164,
+        30.60000000000582
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_viewport",
+      "n": 6,
+      "p50": 40.20000000001164,
+      "p95": 48.80000000001746,
+      "min": 38.5,
+      "max": 48.80000000001746,
+      "samples": [
+        48.80000000001746,
+        43.19999999998254,
+        42.5,
+        40.20000000001164,
+        39.10000000000582,
+        38.5
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_arrow_toggle",
+      "n": 6,
+      "p50": 73.20000000001164,
+      "p95": 81.89999999999418,
+      "min": 70.09999999997672,
+      "max": 81.89999999999418,
+      "samples": [
+        81.89999999999418,
+        76,
+        73.30000000001746,
+        71.79999999998836,
+        73.20000000001164,
+        70.09999999997672
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_inactive_viewport",
+      "n": 6,
+      "p50": 0.09999999997671694,
+      "p95": 0.10000000000582077,
+      "min": 0,
+      "max": 0.10000000000582077,
+      "samples": [
+        0.09999999997671694,
+        0.10000000000582077,
+        0.10000000000582077,
+        0,
+        0,
+        0.10000000000582077
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_viewport",
+      "n": 6,
+      "p50": 164.19999999998254,
+      "p95": 196.19999999998254,
+      "min": 158,
+      "max": 196.19999999998254,
+      "samples": [
+        181.29999999998836,
+        188.80000000001746,
+        164.19999999998254,
+        160.20000000001164,
+        158,
+        196.19999999998254
+      ],
+      "counts": [
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        },
+        {
+          "od": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_arrow_toggle",
+      "n": 6,
+      "p50": 359.3999999999942,
+      "p95": 380.5999999999767,
+      "min": 317.80000000001746,
+      "max": 380.5999999999767,
+      "samples": [
+        364.6000000000058,
+        380.5999999999767,
+        317.80000000001746,
+        368,
+        326,
+        359.3999999999942
+      ],
+      "counts": [
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        },
+        {
+          "od": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_viewport",
+      "n": 6,
+      "p50": 81.29999999998836,
+      "p95": 98.30000000001746,
+      "min": 76.70000000001164,
+      "max": 98.30000000001746,
+      "samples": [
+        98.30000000001746,
+        97.39999999999418,
+        81.29999999998836,
+        77.39999999999418,
+        76.70000000001164,
+        81.70000000001164
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        },
+        {
+          "sg1": 1,
+          "track": 2,
+          "outputs": 2
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_arrow_toggle",
+      "n": 6,
+      "p50": 150.79999999998836,
+      "p95": 159.80000000001746,
+      "min": 148.30000000001746,
+      "max": 159.80000000001746,
+      "samples": [
+        159.80000000001746,
+        150.79999999998836,
+        153.5,
+        149.29999999998836,
+        148.30000000001746,
+        152.39999999999418
+      ],
+      "counts": [
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        },
+        {
+          "sg1": 2,
+          "track": 4,
+          "outputs": 4
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_inactive_viewport",
+      "n": 6,
+      "p50": 0.20000000001164153,
+      "p95": 0.3000000000174623,
+      "min": 0.10000000000582077,
+      "max": 0.3000000000174623,
+      "samples": [
+        0.29999999998835847,
+        0.10000000000582077,
+        0.1999999999825377,
+        0.3000000000174623,
+        0.29999999998835847,
+        0.20000000001164153
+      ],
+      "counts": [
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        },
+        {
+          "sg1": 1,
+          "track": 0,
+          "outputs": 0
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "dataset": "demo_1x",
+      "name": "viewport_selected",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.8999999999650754,
+          "exclusive": 0.8999999999650754
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 612,
+          "inclusive": 0.7000000000407454,
+          "exclusive": 0.7000000000407454
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 2922,
+          "inclusive": 2.3999999999068677,
+          "exclusive": 2.3999999999068677
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 492,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 12,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 12,
+          "inclusive": 3.400000000023283,
+          "exclusive": 1.6000000000349246
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 36,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0.1999999999825377
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 30,
+          "inclusive": 0.09999999997671694,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 3.5000000000582077,
+          "exclusive": 2.6000000000349246
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 6,
+          "inclusive": 0.19999999995343387,
+          "exclusive": 0.19999999995343387
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 1224,
+          "inclusive": 2.400000000052387,
+          "exclusive": 2.400000000052387
+        },
+        {
+          "method": "filter.section",
+          "calls": 18,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 6,
+          "inclusive": 0.6999999999825377,
+          "exclusive": 0.5
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 6,
+          "inclusive": 5.7000000000116415,
+          "exclusive": 1.7000000000407454
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 14.699999999982538,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "actual_wheel_alternate",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 60,
+          "inclusive": 0.6000000000058208,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 1224,
+          "inclusive": 0.8999999999941792,
+          "exclusive": 0.8999999999941792
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 5844,
+          "inclusive": 2.6999999999825377,
+          "exclusive": 2.6999999999825377
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 852,
+          "inclusive": 0.6000000000058208,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 24,
+          "inclusive": 0.29999999998835847,
+          "exclusive": 0
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 24,
+          "inclusive": 3.5,
+          "exclusive": 1.5000000000291038
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 72,
+          "inclusive": 3.999999999970896,
+          "exclusive": 3.999999999970896
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 12,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 54,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 12,
+          "inclusive": 4.699999999953434,
+          "exclusive": 3.8999999999650754
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 12,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 2448,
+          "inclusive": 4.000000000029104,
+          "exclusive": 4.000000000029104
+        },
+        {
+          "method": "filter.section",
+          "calls": 30,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 12,
+          "inclusive": 0.8000000000174623,
+          "exclusive": 0.5
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 12,
+          "inclusive": 9.700000000011642,
+          "exclusive": 3.7999999999592546
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 12,
+          "inclusive": 23.79999999998836,
+          "exclusive": 0.7000000000116415
+        },
+        {
+          "method": "data.dto",
+          "calls": 1,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "actual_pan_gesture",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 90,
+          "inclusive": 2.3000000000174623,
+          "exclusive": 2.3000000000174623
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 1836,
+          "inclusive": 1.3999999999941792,
+          "exclusive": 1.3999999999941792
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 8766,
+          "inclusive": 5.099999999918509,
+          "exclusive": 5.099999999918509
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 1476,
+          "inclusive": 0.6000000000058208,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 36,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 36,
+          "inclusive": 5.099999999976717,
+          "exclusive": 2.5
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 108,
+          "inclusive": 5.499999999970896,
+          "exclusive": 5.499999999970896
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 18,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 90,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 18,
+          "inclusive": 6.500000000058208,
+          "exclusive": 4.800000000104774
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 18,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 3672,
+          "inclusive": 6.099999999918509,
+          "exclusive": 6.099999999918509
+        },
+        {
+          "method": "filter.section",
+          "calls": 54,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 18,
+          "inclusive": 1.6000000000058208,
+          "exclusive": 0.8999999999941792
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 18,
+          "inclusive": 13.999999999912689,
+          "exclusive": 3.599999999976717
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 18,
+          "inclusive": 34.799999999959255,
+          "exclusive": 0.7999999999883585
+        },
+        {
+          "method": "data.dto",
+          "calls": 1,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "selection_alternate",
+      "n": 6,
+      "methods": [
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 3060,
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 4452,
+          "inclusive": 1.7000000000407454,
+          "exclusive": 1.7000000000407454
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 939,
+          "inclusive": 0.49999999997089617,
+          "exclusive": 0.49999999997089617
+        },
+        {
+          "method": "filter.section",
+          "calls": 45,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0.1999999999825377
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 15,
+          "inclusive": 1.2999999999883585,
+          "exclusive": 0.8000000000174623
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 15,
+          "inclusive": 15.700000000040745,
+          "exclusive": 9.100000000034925
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 33,
+          "inclusive": 4.499999999941792,
+          "exclusive": 4.499999999941792
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 2.7000000000116415,
+          "exclusive": 2.2000000000116415
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 306,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 6,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 6,
+          "inclusive": 1.0000000000291038,
+          "exclusive": 0.6000000000349246
+        },
+        {
+          "method": "pk.build",
+          "calls": 18,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 27,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "direction_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.5,
+          "exclusive": 0.5
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 612,
+          "inclusive": 0.6000000000058208,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 2922,
+          "inclusive": 1.5000000000582077,
+          "exclusive": 1.5000000000582077
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 498,
+          "inclusive": 0.3999999999650754,
+          "exclusive": 0.3999999999650754
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 12,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 12,
+          "inclusive": 2.0000000000582077,
+          "exclusive": 0.9000000000232831
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 36,
+          "inclusive": 4.399999999965075,
+          "exclusive": 4.399999999965075
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 30,
+          "inclusive": 0.09999999997671694,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 2.1999999999825377,
+          "exclusive": 1.7999999999592546
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 6,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 1224,
+          "inclusive": 1.8999999999650754,
+          "exclusive": 1.8999999999650754
+        },
+        {
+          "method": "filter.section",
+          "calls": 18,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 6,
+          "inclusive": 0.69999999992433,
+          "exclusive": 0.29999999998835847
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 6,
+          "inclusive": 10.5,
+          "exclusive": 7.0000000000873115
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.29999999998835847,
+          "exclusive": 0.29999999998835847
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "single_node_occupancy",
+      "n": 6,
+      "methods": [
+        {
+          "method": "occupancy.compute",
+          "calls": 6,
+          "inclusive": 0.5,
+          "exclusive": 0.5
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "methods": [
+        {
+          "method": "filter.trainrun",
+          "calls": 230,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "analytics.shortestPath",
+          "calls": 10,
+          "inclusive": 116.39999999999418,
+          "exclusive": 116.19999999998254
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_all_visible",
+      "n": 10,
+      "methods": [
+        {
+          "method": "filter.trainrun",
+          "calls": 230,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "od.compute",
+          "calls": 10,
+          "inclusive": 1591,
+          "exclusive": 1590.5999999999767
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "methods": [
+        {
+          "method": "filter.trainrun",
+          "calls": 230,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "od.compute",
+          "calls": 10,
+          "inclusive": 166.39999999999418,
+          "exclusive": 166.29999999998836
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 138,
+          "inclusive": 0.29999999995925464,
+          "exclusive": 0.29999999995925464
+        },
+        {
+          "method": "od.compute",
+          "calls": 6,
+          "inclusive": 114.30000000001746,
+          "exclusive": 114.00000000005821
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 115.20000000001164,
+          "exclusive": 0.5
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0.1999999999825377
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "od_active_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 282,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "od.compute",
+          "calls": 12,
+          "inclusive": 197.70000000004075,
+          "exclusive": 197.60000000003492
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.29999999998835847,
+          "exclusive": 0.29999999998835847
+        },
+        {
+          "method": "sg1.loadItem",
+          "calls": 144,
+          "inclusive": 24.899999999877764,
+          "exclusive": 24.899999999877764
+        },
+        {
+          "method": "data.dto",
+          "calls": 14,
+          "inclusive": 0.7000000000407454,
+          "exclusive": 0.7000000000407454
+        },
+        {
+          "method": "sg6.trackAlignment",
+          "calls": 12,
+          "inclusive": 7.099999999947613,
+          "exclusive": 7.099999999947613
+        },
+        {
+          "method": "sg6.sectionTracks",
+          "calls": 12,
+          "inclusive": 209.29999999998836,
+          "exclusive": 209.29999999998836
+        },
+        {
+          "method": "sg6.mapTrack",
+          "calls": 12,
+          "inclusive": 2.2000000000116415,
+          "exclusive": 2.2000000000116415
+        },
+        {
+          "method": "sg6.render",
+          "calls": 12,
+          "inclusive": 218.69999999995343,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "sg5.render",
+          "calls": 12,
+          "inclusive": 219.70000000001164,
+          "exclusive": 0.5000000000291038
+        },
+        {
+          "method": "sg4.render",
+          "calls": 12,
+          "inclusive": 219.70000000001164,
+          "exclusive": 0
+        },
+        {
+          "method": "sg3.render",
+          "calls": 12,
+          "inclusive": 224.20000000004075,
+          "exclusive": 4.500000000029104
+        },
+        {
+          "method": "sg2.render",
+          "calls": 6,
+          "inclusive": 115,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 138,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "sg1.loadItems",
+          "calls": 6,
+          "inclusive": 26.39999999999418,
+          "exclusive": 1.6000000000640284
+        },
+        {
+          "method": "sg1.render",
+          "calls": 6,
+          "inclusive": 251.5000000000291,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 252.20000000001164,
+          "exclusive": 0.39999999999417923
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_active_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "sg1.loadItem",
+          "calls": 288,
+          "inclusive": 44.100000000034925,
+          "exclusive": 44.100000000034925
+        },
+        {
+          "method": "data.dto",
+          "calls": 26,
+          "inclusive": 1.3000000000174623,
+          "exclusive": 1.3000000000174623
+        },
+        {
+          "method": "sg6.trackAlignment",
+          "calls": 24,
+          "inclusive": 10.299999999988358,
+          "exclusive": 10.299999999988358
+        },
+        {
+          "method": "sg6.sectionTracks",
+          "calls": 24,
+          "inclusive": 377.3999999999651,
+          "exclusive": 377.3999999999651
+        },
+        {
+          "method": "sg6.mapTrack",
+          "calls": 24,
+          "inclusive": 2.000000000029104,
+          "exclusive": 2.000000000029104
+        },
+        {
+          "method": "sg6.render",
+          "calls": 24,
+          "inclusive": 389.8999999999942,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "sg5.render",
+          "calls": 24,
+          "inclusive": 391.70000000001164,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "sg4.render",
+          "calls": 24,
+          "inclusive": 391.80000000001746,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "sg3.render",
+          "calls": 24,
+          "inclusive": 397.5999999999767,
+          "exclusive": 5.799999999959255
+        },
+        {
+          "method": "sg2.render",
+          "calls": 12,
+          "inclusive": 199.69999999995343,
+          "exclusive": 0.29999999998835847
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 282,
+          "inclusive": 0.5000000000291038,
+          "exclusive": 0.5000000000291038
+        },
+        {
+          "method": "sg1.loadItems",
+          "calls": 12,
+          "inclusive": 46.80000000001746,
+          "exclusive": 2.999999999970896
+        },
+        {
+          "method": "sg1.render",
+          "calls": 12,
+          "inclusive": 445.79999999998836,
+          "exclusive": 0.29999999998835847
+        }
+      ]
+    },
+    {
+      "dataset": "demo_1x",
+      "name": "sg_inactive_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "sg1.render",
+          "calls": 6,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.1999999999825377
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "viewport_selected",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 1.1000000000058208,
+          "exclusive": 1.1000000000058208
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 6120,
+          "inclusive": 4.19999999992433,
+          "exclusive": 4.19999999992433
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 29220,
+          "inclusive": 12.600000000122236,
+          "exclusive": 12.600000000122236
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 492,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 12,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 12,
+          "inclusive": 13,
+          "exclusive": 5.30000000007567
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 36,
+          "inclusive": 0.29999999998835847,
+          "exclusive": 0.29999999998835847
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 30,
+          "inclusive": 0.09999999997671694,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 41.50000000005821,
+          "exclusive": 38.19999999998254
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 6,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 12240,
+          "inclusive": 16.200000000040745,
+          "exclusive": 16.200000000040745
+        },
+        {
+          "method": "filter.section",
+          "calls": 18,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 6,
+          "inclusive": 0.6999999999534339,
+          "exclusive": 0.3999999999650754
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 6,
+          "inclusive": 28.099999999976717,
+          "exclusive": 4.999999999941792
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 91.69999999998254,
+          "exclusive": 7.599999999947613
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 1.400000000023283,
+          "exclusive": 1.400000000023283
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "actual_wheel_alternate",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 60,
+          "inclusive": 1.2000000000116415,
+          "exclusive": 1.2000000000116415
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 12240,
+          "inclusive": 6.599999999976717,
+          "exclusive": 6.599999999976717
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 58440,
+          "inclusive": 20.9000000001397,
+          "exclusive": 20.9000000001397
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 852,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.39999999999417923
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 24,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 24,
+          "inclusive": 17.000000000058208,
+          "exclusive": 7.4000000001105946
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 72,
+          "inclusive": 4.499999999854481,
+          "exclusive": 4.499999999854481
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 12,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 54,
+          "inclusive": 0.09999999997671694,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 12,
+          "inclusive": 62.499999999970896,
+          "exclusive": 53.69999999992433
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 12,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 24480,
+          "inclusive": 30.79999999998836,
+          "exclusive": 30.79999999998836
+        },
+        {
+          "method": "filter.section",
+          "calls": 30,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 12,
+          "inclusive": 1.099999999976717,
+          "exclusive": 0.7999999999883585
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 12,
+          "inclusive": 53.500000000029104,
+          "exclusive": 12.099999999947613
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 12,
+          "inclusive": 142.20000000001164,
+          "exclusive": 3.1000000000640284
+        },
+        {
+          "method": "data.dto",
+          "calls": 1,
+          "inclusive": 0.5,
+          "exclusive": 0.5
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "actual_pan_gesture",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 90,
+          "inclusive": 0.9000000000523869,
+          "exclusive": 0.9000000000523869
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 18360,
+          "inclusive": 9.400000000197906,
+          "exclusive": 9.400000000197906
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 87660,
+          "inclusive": 28.00000000008731,
+          "exclusive": 28.00000000008731
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 1476,
+          "inclusive": 1.2999999998719431,
+          "exclusive": 1.2999999998719431
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 36,
+          "inclusive": 0.39999999999417923,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 36,
+          "inclusive": 24.199999999953434,
+          "exclusive": 9.299999999755528
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 108,
+          "inclusive": 5.099999999976717,
+          "exclusive": 5.099999999976717
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 18,
+          "inclusive": 0.5000000000291038,
+          "exclusive": 0.5000000000291038
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 90,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 18,
+          "inclusive": 86.39999999999418,
+          "exclusive": 75.59999999997672
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 18,
+          "inclusive": 0.49999999997089617,
+          "exclusive": 0.49999999997089617
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 36720,
+          "inclusive": 39.70000000001164,
+          "exclusive": 39.70000000001164
+        },
+        {
+          "method": "filter.section",
+          "calls": 54,
+          "inclusive": 0.19999999995343387,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 18,
+          "inclusive": 1.599999999947613,
+          "exclusive": 0.7999999999883585
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 18,
+          "inclusive": 70.99999999994179,
+          "exclusive": 17.29999999998836
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 18,
+          "inclusive": 195.39999999996508,
+          "exclusive": 6.800000000046566
+        },
+        {
+          "method": "data.dto",
+          "calls": 1,
+          "inclusive": 0.5,
+          "exclusive": 0.5
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "selection_alternate",
+      "n": 6,
+      "methods": [
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 30600,
+          "inclusive": 38.59999999994761,
+          "exclusive": 38.59999999994761
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 44520,
+          "inclusive": 15.599999999976717,
+          "exclusive": 15.599999999976717
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 939,
+          "inclusive": 0.5000000000291038,
+          "exclusive": 0.5000000000291038
+        },
+        {
+          "method": "filter.section",
+          "calls": 45,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 15,
+          "inclusive": 1.6000000000058208,
+          "exclusive": 1.0000000000291038
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 15,
+          "inclusive": 68.0000000000291,
+          "exclusive": 16.70000000006985
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 33,
+          "inclusive": 4.399999999965075,
+          "exclusive": 4.399999999965075
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 29.000000000029104,
+          "exclusive": 24.799999999959255
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 3060,
+          "inclusive": 1.6999999999825377,
+          "exclusive": 1.6999999999825377
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 6,
+          "inclusive": 0.1999999999825377,
+          "exclusive": 0.1999999999825377
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 6,
+          "inclusive": 4.2999999999883585,
+          "exclusive": 1.8000000001047738
+        },
+        {
+          "method": "pk.build",
+          "calls": 18,
+          "inclusive": 0.40000000002328306,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 27,
+          "inclusive": 0.29999999995925464,
+          "exclusive": 0.29999999995925464
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.9999999999708962,
+          "exclusive": 0.9999999999708962
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "direction_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "node.updateDisplayConstraints",
+          "calls": 6120,
+          "inclusive": 3.499999999970896,
+          "exclusive": 3.499999999970896
+        },
+        {
+          "method": "view.cullCheck",
+          "calls": 29220,
+          "inclusive": 9.200000000098953,
+          "exclusive": 9.200000000098953
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 498,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "view.nodeObjects",
+          "calls": 12,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0
+        },
+        {
+          "method": "view.displayNodes",
+          "calls": 12,
+          "inclusive": 8.399999999965075,
+          "exclusive": 3.3999999999359716
+        },
+        {
+          "method": "view.postDisplay",
+          "calls": 36,
+          "inclusive": 3.1999999999825377,
+          "exclusive": 3.1999999999825377
+        },
+        {
+          "method": "train.connectedIds",
+          "calls": 30,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.displayTransitions",
+          "calls": 6,
+          "inclusive": 28.400000000023283,
+          "exclusive": 26.099999999947613
+        },
+        {
+          "method": "view.displayConnections",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "view.displayNotes",
+          "calls": 6,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "section.routeEdgeAndPlaceText",
+          "calls": 12240,
+          "inclusive": 12.899999999935972,
+          "exclusive": 12.899999999935972
+        },
+        {
+          "method": "filter.section",
+          "calls": 18,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "view.sectionObjects",
+          "calls": 6,
+          "inclusive": 0.6000000000349246,
+          "exclusive": 0.40000000002328306
+        },
+        {
+          "method": "view.displaySections",
+          "calls": 6,
+          "inclusive": 27.300000000046566,
+          "exclusive": 8.300000000104774
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 1.5,
+          "exclusive": 1.5
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_node_occupancy",
+      "n": 6,
+      "methods": [
+        {
+          "method": "occupancy.compute",
+          "calls": 6,
+          "inclusive": 0.10000000000582077,
+          "exclusive": 0.10000000000582077
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "single_origin_shortest_paths",
+      "n": 10,
+      "methods": [
+        {
+          "method": "filter.trainrun",
+          "calls": 2300,
+          "inclusive": 1.5000000000582077,
+          "exclusive": 1.5000000000582077
+        },
+        {
+          "method": "analytics.shortestPath",
+          "calls": 10,
+          "inclusive": 1125.6000000000058,
+          "exclusive": 1124.0999999999476
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_two_outputs",
+      "n": 10,
+      "methods": [
+        {
+          "method": "filter.trainrun",
+          "calls": 2300,
+          "inclusive": 1.3000000000465661,
+          "exclusive": 1.3000000000465661
+        },
+        {
+          "method": "od.compute",
+          "calls": 10,
+          "inclusive": 1731.5999999999767,
+          "exclusive": 1730.2999999999302
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.8999999999650754,
+          "exclusive": 0.8999999999650754
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 1380,
+          "inclusive": 1.400000000052387,
+          "exclusive": 1.400000000052387
+        },
+        {
+          "method": "od.compute",
+          "calls": 6,
+          "inclusive": 1045.7000000000116,
+          "exclusive": 1044.2999999999593
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 1048.6999999999825,
+          "exclusive": 2.1000000000058208
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 1,
+          "exclusive": 1
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "od_active_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 2766,
+          "inclusive": 1.7999999999301508,
+          "exclusive": 1.7999999999301508
+        },
+        {
+          "method": "od.compute",
+          "calls": 12,
+          "inclusive": 2112.899999999994,
+          "exclusive": 2111.2000000000407
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.7000000000116415,
+          "exclusive": 0.7000000000116415
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.3000000000174623,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "sg1.loadItem",
+          "calls": 1386,
+          "inclusive": 240.70000000006985,
+          "exclusive": 240.70000000006985
+        },
+        {
+          "method": "data.dto",
+          "calls": 14,
+          "inclusive": 4.300000000046566,
+          "exclusive": 4.300000000046566
+        },
+        {
+          "method": "sg6.trackAlignment",
+          "calls": 12,
+          "inclusive": 6.900000000023283,
+          "exclusive": 6.900000000023283
+        },
+        {
+          "method": "sg6.sectionTracks",
+          "calls": 12,
+          "inclusive": 218.9999999999709,
+          "exclusive": 218.9999999999709
+        },
+        {
+          "method": "sg6.mapTrack",
+          "calls": 12,
+          "inclusive": 1.5000000000291038,
+          "exclusive": 1.5000000000291038
+        },
+        {
+          "method": "sg6.render",
+          "calls": 12,
+          "inclusive": 227.70000000004075,
+          "exclusive": 0.3000000000174623
+        },
+        {
+          "method": "sg5.render",
+          "calls": 12,
+          "inclusive": 231.9000000000815,
+          "exclusive": 0.6000000000058208
+        },
+        {
+          "method": "sg4.render",
+          "calls": 12,
+          "inclusive": 231.9000000000815,
+          "exclusive": 0
+        },
+        {
+          "method": "sg3.render",
+          "calls": 12,
+          "inclusive": 259.19999999998254,
+          "exclusive": 27.299999999901047
+        },
+        {
+          "method": "sg2.render",
+          "calls": 6,
+          "inclusive": 137.20000000001164,
+          "exclusive": 0.29999999998835847
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 1380,
+          "inclusive": 0.8999999999941792,
+          "exclusive": 0.8999999999941792
+        },
+        {
+          "method": "sg1.loadItems",
+          "calls": 6,
+          "inclusive": 250.19999999998254,
+          "exclusive": 8.899999999935972
+        },
+        {
+          "method": "sg1.render",
+          "calls": 6,
+          "inclusive": 510.19999999995343,
+          "exclusive": 0.1999999999825377
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 512.7000000000116,
+          "exclusive": 2.2000000000407454
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_active_arrow_toggle",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0.20000000001164153,
+          "exclusive": 0.20000000001164153
+        },
+        {
+          "method": "sg1.loadItem",
+          "calls": 2772,
+          "inclusive": 449.0999999998894,
+          "exclusive": 449.0999999998894
+        },
+        {
+          "method": "data.dto",
+          "calls": 26,
+          "inclusive": 7.200000000069849,
+          "exclusive": 7.200000000069849
+        },
+        {
+          "method": "sg6.trackAlignment",
+          "calls": 24,
+          "inclusive": 8.599999999889405,
+          "exclusive": 8.599999999889405
+        },
+        {
+          "method": "sg6.sectionTracks",
+          "calls": 24,
+          "inclusive": 394.4000000001106,
+          "exclusive": 394.4000000001106
+        },
+        {
+          "method": "sg6.mapTrack",
+          "calls": 24,
+          "inclusive": 1.9000000000814907,
+          "exclusive": 1.9000000000814907
+        },
+        {
+          "method": "sg6.render",
+          "calls": 24,
+          "inclusive": 405.0000000000582,
+          "exclusive": 0.09999999997671694
+        },
+        {
+          "method": "sg5.render",
+          "calls": 24,
+          "inclusive": 412.4000000000815,
+          "exclusive": 0.8999999999650754
+        },
+        {
+          "method": "sg4.render",
+          "calls": 24,
+          "inclusive": 412.4000000000815,
+          "exclusive": 0
+        },
+        {
+          "method": "sg3.render",
+          "calls": 24,
+          "inclusive": 452.8000000001048,
+          "exclusive": 40.40000000002328
+        },
+        {
+          "method": "sg2.render",
+          "calls": 12,
+          "inclusive": 230.00000000011642,
+          "exclusive": 0.10000000000582077
+        },
+        {
+          "method": "filter.trainrun",
+          "calls": 2766,
+          "inclusive": 2.300000000104774,
+          "exclusive": 2.300000000104774
+        },
+        {
+          "method": "sg1.loadItems",
+          "calls": 12,
+          "inclusive": 458.8999999999651,
+          "exclusive": 7.899999999965075
+        },
+        {
+          "method": "sg1.render",
+          "calls": 12,
+          "inclusive": 912.6000000000349,
+          "exclusive": 0.3999999999650754
+        }
+      ]
+    },
+    {
+      "dataset": "demo_10x",
+      "name": "sg_inactive_viewport",
+      "n": 6,
+      "methods": [
+        {
+          "method": "pk.build",
+          "calls": 30,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "sg1.render",
+          "calls": 6,
+          "inclusive": 0,
+          "exclusive": 0
+        },
+        {
+          "method": "viewport.refresh",
+          "calls": 6,
+          "inclusive": 1.3999999999941792,
+          "exclusive": 1.3999999999941792
+        },
+        {
+          "method": "data.dto",
+          "calls": 2,
+          "inclusive": 0.7999999999883585,
+          "exclusive": 0.7999999999883585
+        }
+      ]
+    }
+  ],
+  "equivalence": [
+    {
+      "dataset": "demo_1x",
+      "view": "OD",
+      "outputs": 5,
+      "allEqual": true,
+      "nonempty": 2
+    },
+    {
+      "dataset": "demo_1x",
+      "view": "SG",
+      "cull": [
+        true,
+        true
+      ],
+      "toggle": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "restore": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonempty": true
+    },
+    {
+      "dataset": "demo_10x",
+      "view": "OD",
+      "outputs": 5,
+      "allEqual": true,
+      "nonempty": 2
+    },
+    {
+      "dataset": "demo_10x",
+      "view": "SG",
+      "cull": [
+        true,
+        true
+      ],
+      "toggle": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "restore": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonempty": true
+    }
+  ]
+}
