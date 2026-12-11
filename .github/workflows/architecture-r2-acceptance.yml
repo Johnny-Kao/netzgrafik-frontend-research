@@ -1,0 +1,108 @@
+name: Architecture R2 acceptance inventory
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r2-acceptance.yml'
+      - 'research/architecture-readiness/r2-acceptance/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r2-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm clean-install
+      - name: Apply identical R2F test-only setup correction
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s = p.read_text()
+          old = "      beforeAll(() => {\n        dataService.loadNetzgrafikDto"
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, "      beforeEach(() => {\n        dataService.loadNetzgrafikDto", 1))
+          PY
+      - name: Record individual native assertions outcomes
+        run: |
+          set -o pipefail
+          cat >> karma.conf.cjs <<'EOF'
+          const originalConfig = module.exports;
+          module.exports = function(config) {
+            originalConfig(config);
+            function ResearchReporter(baseReporterDecorator) {
+              baseReporterDecorator(this);
+              this.specSuccess = this.specFailure = this.specSkipped = function(browser, result) {
+                console.log("R2H_CASE " + JSON.stringify({suite:result.suite,description:result.description,
+                  success:result.success,skipped:result.skipped,time:result.time}));
+              };
+            }
+            ResearchReporter.$inject = ["baseReporterDecorator"];
+            config.set({plugins: [...(config.plugins || []), {"reporter:research": ["type", ResearchReporter]}]});
+          };
+          EOF
+          npm test -- --reporters=dots,research --code-coverage=false 2>&1 | tee native-acceptance.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r2h-frontend-native-case-evidence
+          path: native-acceptance.log
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-backend
+          ref: a103a56ebb6943e037fae2dc7f01941c9d4d129b
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+      - name: Run upstream native Maven verify (H2 test DB)
+        run: |
+          test "$(git rev-parse HEAD)" = "a103a56ebb6943e037fae2dc7f01941c9d4d129b"
+          set -o pipefail
+          mvn --batch-mode --update-snapshots verify 2>&1 | tee backend-verify.log
+      - name: Collect individual native test results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, json
+          rows = []
+          for folder in ("target/surefire-reports", "target/failsafe-reports"):
+              for path in sorted(pathlib.Path(folder).glob("TEST-*.xml")):
+                  for case in ET.parse(path).getroot().iter("testcase"):
+                      status = next((x for x in ("failure","error","skipped") if case.find(x) is not None), "passed")
+                      row = {"class":case.get("classname"),"name":case.get("name"),"status":status,"time":case.get("time")}
+                      rows.append(row)
+                      print("R2H_BACKEND_CASE " + json.dumps(row))
+          pathlib.Path("backend-cases.json").write_text(json.dumps(rows, indent=2))
+          print("R2H_BACKEND_TOTAL " + json.dumps({s:sum(r["status"]==s for r in rows) for s in ("passed","failure","error","skipped")}))
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r2h-backend-native-evidence
+          path: |
+            backend-verify.log
+            backend-cases.json
+            target/surefire-reports/TEST-*.xml
+            target/failsafe-reports/TEST-*.xml
