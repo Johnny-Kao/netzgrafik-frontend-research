@@ -214,7 +214,7 @@ describe("R5 batch common contracts",()=>{
        expect([...document.adoptedStyleSheets]).toEqual(styles);
        expect(jsonDto(b.read())).toEqual(reference);
        const ids=b.node.getNodes().map(n=>n.getId()),q={nodeIds:ids,trainrunIds:b.train.getTrainruns().map(t=>t.getId()),connectionPenalty:5};
-       expect(b.od.originDestinationData(q)).toEqual(a.od.originDestinationData(q));
+       expect((b.od.originDestinationData as any)(q)).toEqual((a.od.originDestinationData as any)(q));
        // Explicit render installation later is still possible using the existing entry point.
        b.coloring.generateGlobalStyles(b.data.getTrainrunCategories(),b.section.getTrainrunSections());
        expect(document.adoptedStyleSheets.some(x=>!styles.includes(x))).toBeTrue();
