@@ -294,3 +294,7 @@ Acceptance principles: no loss of business capability; no forced AI adoption; no
 No independent benchmark, runtime trace, GC, cross-PR merge test, headless proof, user telemetry or upstream architecture agreement has been completed for this research. Source links to main are mutable; pin exact revisions in R1. Current conclusions are limited to source/documentation review and explicit hypotheses.
 
 Next action: R1 inventory and dependency audit, then R2 baseline. Do not change production logic at this stage.
+
+## R3/R4 research checkpoint (2026-12-12)
+
+R3 technical characterization: 12/12 targeted probes passed; 89×9 initial semantic dependency matrix, ten explicit unresolved cells retained. [R3 analysis](R3-dependency-analysis.md). R4 design comparison completed at initial scope: [R4 options](R4-architecture-options.md), [R5 validation plan](R5-prototype-validation-plan.md). Rechecked twelve relevant upstream PRs, all open and unmerged at this snapshot. Shortlist for R5: exact external #1522 reference and narrow semantic OD filter boundary; no broad redesign. No selected production architecture, implementation or full business acceptance. R5 not started.
