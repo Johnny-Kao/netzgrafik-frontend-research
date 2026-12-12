@@ -298,3 +298,7 @@ Next action: R1 inventory and dependency audit, then R2 baseline. Do not change 
 ## R3/R4 research checkpoint (2026-12-12)
 
 R3 technical characterization: 12/12 targeted probes passed; 89×9 initial semantic dependency matrix, ten explicit unresolved cells retained. [R3 analysis](R3-dependency-analysis.md). R4 design comparison completed at initial scope: [R4 options](R4-architecture-options.md), [R5 validation plan](R5-prototype-validation-plan.md). Rechecked twelve relevant upstream PRs, all open and unmerged at this snapshot. Shortlist for R5: exact external #1522 reference and narrow semantic OD filter boundary; no broad redesign. No selected production architecture, implementation or full business acceptance. R5 not started.
+
+### Revised R4 engineering direction
+
+[Engineering principles](R4-engineering-principles.md): correctness, stability, functionality as hard gates; efficiency, maintainability of adding/modifying/deleting, low accidental coupling and parameterized reusable business operations as design criteria. Upstream draft/WIP is integration context, not the design constraint. R5 includes bounded P1/P2 programmatic parity and change-impact probes in addition to A/B comparisons; no AI-specific implementation or selected architecture.
