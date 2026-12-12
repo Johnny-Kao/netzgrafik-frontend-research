@@ -180,11 +180,11 @@ function pkProjection(d:PerlenketteTrainrun|undefined){
     items:d.pathItems.map(item=>{
       if(item instanceof PerlenketteSection){
         const {fromNode,toNode,...fields}=item;
-        return {kind:"section",...fields,fromNode:fromNode.getDto(),toNode:toNode.getDto()};
+        return {kind:"section" as const,...fields,fromNode:fromNode.getDto(),toNode:toNode.getDto()};
       }
       if(item instanceof PerlenketteNode){
         const {connections,transition,...fields}=item;
-        return {kind:"node",...fields,transition:transition?.getDto(),connections:connections.map(c=>{
+        return {kind:"node" as const,...fields,transition:transition?.getDto(),connections:connections.map(c=>{
           const {connectedTrainrun,port,connection,node,...values}=c;
           return {...values,connectedTrainrun:connectedTrainrun.getDto(),port:port?.getDto(),connection:connection?.getDto(),node:node.getDto()};
         })};
