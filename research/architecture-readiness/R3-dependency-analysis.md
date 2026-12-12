@@ -1,0 +1,49 @@
+# R3 — Dependency and execution analysis
+
+Status: R3A initial source audit and R3B first candidate matrix recorded; R3C–F provisional analysis below; validation open. [State ownership](R3A-state-ownership.md), [89 x 9 semantic dependency matrix](evidence/R3B-dependency-matrix.json). 801 cells: 156 N necessary in relevant successful branch and demanded consumer; 471 C conditional; 10 U explicitly unresolved; 164 D no direct dependency identified (not proven removable). These are classification counts, not test pass rates or savings. R2H all 89 families have partial evidence; no full business acceptance. Pinned frontend 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d, backend a103a56ebb6943e037fae2dc7f01941c9d4d129b. No production changes or architecture decision.
+
+## R3C measured amplification (reconcile R2 evidence, not projected savings)
+
+[R2A](evidence/R2A-baseline.json) 5-node fixture: one selected viewport refresh broadcasts 6 layer events, PK builds 5 times, DTO reads 2 and undo push called once; DTO unchanged. Two culls in same task: 12 events, 10 PK builds, 2 DTO reads, one debounced change. Arrow toggle: 6 layer events, 5 PK builds, two DTO reads, one filter Operation, unchanged DTO. Stop-count edit: one section emission, one PK build, two DTO reads, one section Operation, changed DTO. Existing debouncing already coalesces snapshot attempts; do not count attempts as stored snapshots.
+
+[R2D](evidence/R2D-profile-baseline.json) actual mounted SVG 10x disconnected demo: one wheel = two culls, 12 post-render, 10 PK calls, 4080 route calls; five-move pan = three culls, 18 post-render, 15 PK calls, 6120 route calls. R2D method instrumentation affects latency; use R2F low-overhead medians: 10x baseline viewport 6.8ms, wheel 13.8ms, pan 21.0ms, selection 11.9ms, arrow 7.9ms. Exact #1521 patch comparison wheel 10.0ms, pan 15.7ms; separate CI runners, not guaranteed causal percentage. [R2F](evidence/R2F-resource-baseline.json).
+
+[R2E](R2E-deep-attribution.md) high-frequency nested transition scan eliminated by #1521; instrumentation-heavy timings not actual speedup. R2E/R2G cosmetic arrow controls show unchanged ordered OD outputs and selected SG projection while active consumers recompute. R2G 3 fixtures: four OD and eight SG emissions across toggle+restore, all scoped outputs equal. **Exception:** FilterService.filterChanged resets temporary global override by default, so a cosmetic toggle can change effective scope. Test this before deciding invalidation rules. R2D synthetic simultaneous cull + OD/SG is not normal UI path: views are mutually exclusive; do not claim actual pan triggers mounted OD matrix.
+
+[R2G](evidence/R2G-density-baseline.json) equal 612 sections and 69 trains: disconnected 142,517 OD edges / 46.2ms P50; shared hub 206,633 / 85.7ms; dense shared stations 395,771 / 152.4ms. Different dense query endpoints and visibility; no density-only latency attribution.
+
+## R3D transaction and consistency boundaries (candidate requirements, not current guarantees)
+
+- View-only action: no persisted edit; preserve public operations and active filter semantics; do not suppress solely by event name. Active filter override can change query input.
+- Gesture: intermediate preview/geometry allowed; commit final snapped positions once per meaningful gesture for undo grouping; inspect existing pause/resume behavior. Background drop may delete section or undock, not cancel.
+- Domain edit: preserve graph identities, port links, transition/connection and time lock invariants; distinguish intermediate synchronous emissions from stable externally consumed state. Debounce is not atomic transaction. Frequency edit mutates multiple sections before final Operation; observe state transitions.
+- Full load: migration, per-store initialization, links, routing/order, validation, consecutive times, style and final loaded event; undo/preview/variant context must remain coherent. Failure/rollback unproven.
+- Persistence: changed DTO is not necessarily an observed change event. Test direct metadata setter separately from UI handler. Dirty detection, undo and remote save are separate; existing snapshot queue/retry refreshes parent then uploads full local DTO, not a merge. Preserve explicit conflict semantics; real concurrent backend still open.
+- Embedded interface: stable DTO and public Operation contract, including note anti-echo; no generic automation protocol chosen.
+
+## R3E computation scope candidates
+
+| Changed semantic input | Candidate scope | Constraint to validate |
+|---|---|---|
+| Viewport/LOD | visibility and demanded rendering | full extent export, newly visible geometry, global styles |
+| Selection | highlight + selected projections | node selection changes OD scope; selected section constrains shortest-path query; SG template |
+| Position / port order | affected geometry, possibly global ordering | root/iterator orientation and nonlocal clutter optimization; cannot assert OD independent until checked |
+| Train frequency/time/direction/stop | affected train chain and station transfer edges, then affected OD paths | non-stop/locks/asymmetry/one-way and full 24h horizon; shortest paths may be global |
+| Explicit Connection | local visual/PK connection | passenger graph builds transfers from timetable and station transfer time; test indirect effects |
+| Minimum transfer time | station transfer candidates and OD paths | may change globally optimal route; no local-only path promise |
+| Filter membership | changed visible train/node/note sets; demanded projections | selected vs visible output scope, override side effects |
+| Note-only edit | note and associated labels/filter scope | z-order persisted, host anti-echo |
+| Scenario load | all state | identity, version, static routing/ID/CSS and lifetime boundaries |
+
+No implementation choice (cache, stores, signals, events, worker, command bus) implied. Incremental scope must produce equivalent outputs to full recomputation for matched fixtures, including density/transfer and positive controls.
+
+## R3F initial requirements for R4
+
+R4 candidates must demonstrate semantic state ownership and stable identity; precise changed-input and demanded-consumer semantics; coherent multi-store edits and undo/save/operation contracts; full-load migration and standalone/embedded compatibility; bounded computation under both scale and density; fallback to correct global recomputation when dependencies cannot be proven; equivalent outputs under all relevant R1C oracles. Compare complexity, maintainability, integration migration and real measured benefit, not merely number of changed files or projected speedup. No AI-specific requirement beyond optional future automation compatibility. Real planner frequency and business validation unknown; do not estimate daily savings.
+
+## Focused validation
+
+[Five boundary probes](r3-boundary/architecture-dependency.spec.ts), workflow commit b6113c23a4c3ffc7ac907191219d689950063cc8. Test cosmetic arrow with override active, explicit Connection deletion vs OD, geometry movement vs OD, metadata-only dirty detection, and synchronous frequency edit emissions. Characterize actual results rather than force a preferred architecture. Comparison of OD numeric rows keyed by IDs is not full graph equivalence or proof across all fixtures; geometry movement preserves topology by assertion. Direct metadata setter probe is not UI workflow. Observer snapshots themselves add cost, so no timing claim. No native full rerun, no production modifications.
+[GC #48936826077](https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/48936826077) initiated; results pending.
+
+Gate: reconcile results and update disputed matrix cells with evidence; distinguish supported facts from proposed semantic contracts. R3 not signed off; no R4 selection.
