@@ -1,0 +1,676 @@
+{
+  "runId": 48937785399,
+  "jobId": 150515195039,
+  "frontend": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "4e55d6911e16ac33d4f880bb5d10aa140f0f1112",
+  "workflowCommit": "b5654ac9904c40b11e6aa83503465062c8a4f4b1",
+  "passed": 7,
+  "total": 7,
+  "audit": [
+    "src/app/data-structures/business.data.structures.ts:261:  connectionPenalty: number; // the cost to add for each connection, in minutes",
+    "src/app/data-structures/business.data.structures.ts:265:  originDestinationSettings: OriginDestinationSettingsDto;",
+    "src/app/services/analytics/analytics.service.ts:58:    const connectionPenalty = 0;",
+    "src/app/services/analytics/analytics.service.ts:66:      connectionPenalty,",
+    "src/app/services/analytics/origin-destination/components/origin-destination.service.ts:66:    const connectionPenalty =",
+    "src/app/services/analytics/origin-destination/components/origin-destination.service.ts:67:      this.dataService.getAnalyticsSettings().originDestinationSettings.connectionPenalty;",
+    "src/app/services/analytics/origin-destination/components/origin-destination.service.ts:76:      connectionPenalty,",
+    "src/app/services/analytics/origin-destination/components/origin-destination.service.ts:121:          travelTime: MathUtils.round(totalCost - connections * connectionPenalty, 10),",
+    "src/app/services/data/data.service.ts:279:        originDestinationSettings: {connectionPenalty: DEFAULT_CONNECTION_PENALTY},",
+    "src/app/services/data/data.service.ts:284:  setAnalyticsSettings(analyticsSettings: AnalyticsSettingsDto) {",
+    "src/app/view/util/origin-destination-graph.ts:41:  connectionPenalty: number,",
+    "src/app/view/util/origin-destination-graph.ts:122:      connectionPenalty,",
+    "src/app/view/util/origin-destination-graph.ts:430:  connectionPenalty: number,",
+    "src/app/view/util/origin-destination-graph.ts:465:                cost += connectionPenalty;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:81:    const connectionPenalty = DEFAULT_CONNECTION_PENALTY;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:89:      connectionPenalty,",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:132:    const connectionPenalty = DEFAULT_CONNECTION_PENALTY;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:140:      connectionPenalty,",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:189:    const connectionPenalty = DEFAULT_CONNECTION_PENALTY;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:197:      connectionPenalty,",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:244:    const connectionPenalty = DEFAULT_CONNECTION_PENALTY;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:251:      connectionPenalty,",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:426:    const connectionPenalty = DEFAULT_CONNECTION_PENALTY;",
+    "src/integration-testing/origin.destination.csv.test.spec.ts:433:      connectionPenalty,"
+  ],
+  "rows": [
+    {
+      "id": "metadata_persistence",
+      "details": {
+        "direct": {
+          "dirty": false,
+          "changes": 0,
+          "operations": 0
+        },
+        "exportedPenalty": 22,
+        "loadedPenalty": 22,
+        "uiControl": {
+          "dirty": true,
+          "changes": 1,
+          "operations": 1
+        },
+        "explicitSnapshot": {
+          "parent": 12,
+          "latest": 13,
+          "penalty": 22
+        },
+        "boundary": "real export/load and snapshot service, local transport; no live server or OD penalty editor"
+      }
+    },
+    {
+      "id": "dense_one_way",
+      "details": {
+        "kind": "dense_shared_stations",
+        "oneWay": true,
+        "nodes": 51,
+        "sections": 612,
+        "hubPorts": 69,
+        "outputNodes": [
+          138,
+          163,
+          150,
+          128,
+          130,
+          132
+        ],
+        "baselineFound": 30,
+        "move": {
+          "graph": {
+            "before": 394883,
+            "after": 394883,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [],
+          "timesEqual": true
+        },
+        "add": {
+          "graph": {
+            "before": 394883,
+            "after": 394883,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "remove": {
+          "graph": {
+            "before": 394883,
+            "after": 394883,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "transfer": {
+          "graph": {
+            "before": 394883,
+            "after": 384599,
+            "changedGroups": 1,
+            "nonLocalGroups": 0,
+            "added": 85476,
+            "removed": 95760,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [
+            [
+              128,
+              138
+            ],
+            [
+              128,
+              150
+            ],
+            [
+              128,
+              163
+            ],
+            [
+              130,
+              138
+            ],
+            [
+              130,
+              163
+            ],
+            [
+              132,
+              138
+            ],
+            [
+              132,
+              163
+            ],
+            [
+              138,
+              128
+            ],
+            [
+              138,
+              130
+            ],
+            [
+              138,
+              132
+            ],
+            [
+              138,
+              150
+            ],
+            [
+              150,
+              128
+            ],
+            [
+              150,
+              138
+            ],
+            [
+              150,
+              163
+            ],
+            [
+              163,
+              128
+            ],
+            [
+              163,
+              130
+            ],
+            [
+              163,
+              132
+            ],
+            [
+              163,
+              150
+            ]
+          ]
+        },
+        "oldTransfer": 3,
+        "newTransfer": 183,
+        "scope": "30 selected OD rows and exact edge multiset; no full all-pairs or incremental implementation"
+      }
+    },
+    {
+      "id": "dense_shared_stations",
+      "details": {
+        "kind": "dense_shared_stations",
+        "oneWay": false,
+        "nodes": 51,
+        "sections": 612,
+        "hubPorts": 69,
+        "outputNodes": [
+          138,
+          163,
+          150,
+          128,
+          130,
+          132
+        ],
+        "baselineFound": 30,
+        "move": {
+          "graph": {
+            "before": 398655,
+            "after": 398655,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [],
+          "timesEqual": true
+        },
+        "add": {
+          "graph": {
+            "before": 398655,
+            "after": 398655,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "remove": {
+          "graph": {
+            "before": 398655,
+            "after": 398655,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "transfer": {
+          "graph": {
+            "before": 398655,
+            "after": 388371,
+            "changedGroups": 1,
+            "nonLocalGroups": 0,
+            "added": 85476,
+            "removed": 95760,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [
+            [
+              128,
+              138
+            ],
+            [
+              128,
+              150
+            ],
+            [
+              128,
+              163
+            ],
+            [
+              130,
+              138
+            ],
+            [
+              130,
+              163
+            ],
+            [
+              132,
+              138
+            ],
+            [
+              132,
+              163
+            ],
+            [
+              138,
+              128
+            ],
+            [
+              138,
+              130
+            ],
+            [
+              138,
+              132
+            ],
+            [
+              138,
+              150
+            ],
+            [
+              150,
+              128
+            ],
+            [
+              150,
+              138
+            ],
+            [
+              150,
+              163
+            ],
+            [
+              163,
+              128
+            ],
+            [
+              163,
+              130
+            ],
+            [
+              163,
+              132
+            ],
+            [
+              163,
+              150
+            ]
+          ]
+        },
+        "oldTransfer": 3,
+        "newTransfer": 183,
+        "scope": "30 selected OD rows and exact edge multiset; no full all-pairs or incremental implementation"
+      }
+    },
+    {
+      "id": "shared_hub",
+      "details": {
+        "kind": "shared_hub",
+        "oneWay": false,
+        "nodes": 151,
+        "sections": 612,
+        "hubPorts": 69,
+        "outputNodes": [
+          138,
+          163,
+          150,
+          10138,
+          10163,
+          20138
+        ],
+        "baselineFound": 30,
+        "move": {
+          "graph": {
+            "before": 207501,
+            "after": 207501,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [],
+          "timesEqual": true
+        },
+        "add": {
+          "graph": {
+            "before": 207501,
+            "after": 207501,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "remove": {
+          "graph": {
+            "before": 207501,
+            "after": 207501,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "transfer": {
+          "graph": {
+            "before": 207501,
+            "after": 196993,
+            "changedGroups": 1,
+            "nonLocalGroups": 0,
+            "added": 84390,
+            "removed": 94898,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [
+            [
+              138,
+              150
+            ],
+            [
+              138,
+              10138
+            ],
+            [
+              138,
+              10163
+            ],
+            [
+              138,
+              20138
+            ],
+            [
+              150,
+              138
+            ],
+            [
+              150,
+              163
+            ],
+            [
+              150,
+              10138
+            ],
+            [
+              150,
+              10163
+            ],
+            [
+              150,
+              20138
+            ],
+            [
+              163,
+              150
+            ],
+            [
+              163,
+              10138
+            ],
+            [
+              163,
+              10163
+            ],
+            [
+              163,
+              20138
+            ],
+            [
+              10138,
+              138
+            ],
+            [
+              10138,
+              150
+            ],
+            [
+              10138,
+              163
+            ],
+            [
+              10138,
+              20138
+            ],
+            [
+              10163,
+              138
+            ],
+            [
+              10163,
+              150
+            ],
+            [
+              10163,
+              163
+            ],
+            [
+              10163,
+              20138
+            ],
+            [
+              20138,
+              138
+            ],
+            [
+              20138,
+              150
+            ],
+            [
+              20138,
+              163
+            ],
+            [
+              20138,
+              10138
+            ],
+            [
+              20138,
+              10163
+            ]
+          ]
+        },
+        "oldTransfer": 3,
+        "newTransfer": 183,
+        "scope": "30 selected OD rows and exact edge multiset; no full all-pairs or incremental implementation"
+      }
+    },
+    {
+      "id": "frequency_unit",
+      "details": {
+        "trainrun": 0,
+        "sections": 2,
+        "changedSections": 2,
+        "offset": 7,
+        "old": 3,
+        "newFrequency": 0,
+        "streams": [
+          "sections",
+          "transitions",
+          "connections",
+          "nodes",
+          "trainruns",
+          "operation"
+        ],
+        "distinctObservedStates": 1,
+        "nonFinalEmissions": 0,
+        "nonFinalStreams": [],
+        "otherTrainTimesEqual": true,
+        "boundary": "synchronous domain stream observation, not rollback or browser-paint proof"
+      }
+    },
+    {
+      "id": "disconnected",
+      "details": {
+        "kind": "disconnected",
+        "oneWay": false,
+        "nodes": 153,
+        "sections": 612,
+        "hubPorts": 23,
+        "outputNodes": [
+          138,
+          163,
+          150,
+          10138,
+          10163,
+          20138
+        ],
+        "baselineFound": 8,
+        "move": {
+          "graph": {
+            "before": 143385,
+            "after": 143385,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [],
+          "timesEqual": true
+        },
+        "add": {
+          "graph": {
+            "before": 143385,
+            "after": 143385,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "remove": {
+          "graph": {
+            "before": 143385,
+            "after": 143385,
+            "changedGroups": 0,
+            "nonLocalGroups": 0,
+            "added": 0,
+            "removed": 0,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": []
+        },
+        "transfer": {
+          "graph": {
+            "before": 143385,
+            "after": 142269,
+            "changedGroups": 1,
+            "nonLocalGroups": 0,
+            "added": 9316,
+            "removed": 10432,
+            "successorsEqual": true,
+            "expansionEqual": true
+          },
+          "changedRows": [
+            [
+              138,
+              150
+            ],
+            [
+              150,
+              138
+            ],
+            [
+              150,
+              163
+            ],
+            [
+              163,
+              150
+            ]
+          ]
+        },
+        "oldTransfer": 3,
+        "newTransfer": 183,
+        "scope": "30 selected OD rows and exact edge multiset; no full all-pairs or incremental implementation"
+      }
+    },
+    {
+      "id": "frequency_dense",
+      "details": {
+        "trainrun": 75,
+        "sections": 13,
+        "changedSections": 13,
+        "offset": 7,
+        "old": 4,
+        "newFrequency": 0,
+        "streams": [
+          "sections",
+          "transitions",
+          "connections",
+          "nodes",
+          "trainruns",
+          "operation"
+        ],
+        "distinctObservedStates": 1,
+        "nonFinalEmissions": 0,
+        "nonFinalStreams": [],
+        "otherTrainTimesEqual": true,
+        "boundary": "synchronous domain stream observation, not rollback or browser-paint proof"
+      }
+    }
+  ]
+}
