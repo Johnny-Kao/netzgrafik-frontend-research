@@ -1,0 +1,33 @@
+{
+  "runId": 48975615090,
+  "baseline": {
+    "jobId": 150636261001,
+    "passed": 670,
+    "total": 670
+  },
+  "parameter": {
+    "jobId": 150636260605,
+    "passed": 670,
+    "total": 670
+  },
+  "nativeFixtureCorrection": "identical test-only beforeAll->beforeEach",
+  "standaloneNode": {
+    "document": "undefined",
+    "window": "undefined",
+    "stage": "load actual fixture",
+    "blocked": true,
+    "name": "ReferenceError",
+    "message": "document is not defined",
+    "stack": [
+      "ReferenceError: document is not defined",
+      "    at file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21080:7",
+      "    at Array.forEach (<anonymous>)",
+      "    at NetzgrafikColoringService.generateColors (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21078:48)",
+      "    at NetzgrafikColoringService.generateGlobalStyles (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21118:10)",
+      "    at DataService.initializeDataServices (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:11363:36)",
+      "    at DataService.loadNetzgrafikDto (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:11308:10)"
+    ],
+    "scope": "real Node runtime and service graph, no DOM polyfill"
+  },
+  "interpretation": "workflow pass; actual no-document load blocked by CSS generation"
+}
