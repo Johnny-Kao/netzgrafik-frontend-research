@@ -1,0 +1,83 @@
+name: R5 parameter regression and standalone Node
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r5-parameter-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, parameter]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+      - name: Apply candidate only in parameter job
+        if: matrix.variant == 'parameter'
+        working-directory: baseline
+        run: |
+          python3 ../research/research/architecture-readiness/r5-parameter/apply-prototype.py
+          git diff --stat
+          git diff > ../parameter-regression.patch
+      - name: Identical test-only setup correction documented in R2F
+        working-directory: baseline
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s=p.read_text()
+          old='describe("single section on non-stop node", () => {\n      let ts: TrainrunSection;\n      beforeAll(() => {'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,old.replace("beforeAll","beforeEach"),1))
+          PY
+      - name: Full native regression
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          npm test -- --code-coverage=false --reporters=dots 2>&1 | tee ../native-regression.log
+      - name: Standalone Node runtime probe
+        if: ${{ !cancelled() && matrix.variant == 'parameter' }}
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          # Mirror the upstream standalone build file replacement, not a DOM shim.
+          cp src/environments/environment.standalone.ts src/environments/environment.ts
+          cp ../research/research/architecture-readiness/r5-parameter/no-browser.ts ./r5-no-browser.ts
+          node --input-type=module -e 'import {createRequire} from "node:module"; const req=createRequire(import.meta.url); const esbuild=createRequire(req.resolve("@angular/build/package.json"))("esbuild"); await esbuild.build({entryPoints:["r5-no-browser.ts"],outfile:"r5-no-browser.mjs",bundle:true,packages:"external",platform:"node",format:"esm",tsconfig:"tsconfig.json"});'
+          node r5-no-browser.mjs 2>&1 | tee ../standalone-node.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r5-regression-${{ matrix.variant }}
+          path: |
+            native-regression.log
+            parameter-regression.patch
+            standalone-node.log
+          if-no-files-found: warn
