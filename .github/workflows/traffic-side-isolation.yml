@@ -152,7 +152,7 @@ jobs:
         working-directory: upstream
         run: |
           set -o pipefail
-          npm test -- --include=src/app/services/data/traffic-side-isolation.research.spec.ts --code-coverage=false --reporters=spec 2>&1 | tee traffic-side-test.log
+          npm test -- --include=src/app/services/data/traffic-side-isolation.research.spec.ts --code-coverage=false --reporters=dots 2>&1 | tee traffic-side-test.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
