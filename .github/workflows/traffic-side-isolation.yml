@@ -1,0 +1,160 @@
+name: Traffic side workflow characterization
+on:
+  push:
+    branches: [research/traffic-side-isolation]
+    paths: ['.github/workflows/traffic-side-isolation.yml']
+permissions:
+  contents: read
+jobs:
+  characterize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: upstream/.nvmrc
+          cache: npm
+          cache-dependency-path: upstream/package-lock.json
+      - working-directory: upstream
+        run: npm clean-install
+      - name: Add research-only test (no production changes)
+        working-directory: upstream
+        run: |
+          cat > src/app/services/data/traffic-side-isolation.research.spec.ts <<'SPEC'
+          import {DataService} from "./data.service";
+          import {NodeService} from "./node.service";
+          import {ResourceService} from "./resource.service";
+          import {TrainrunService} from "./trainrun.service";
+          import {TrainrunSectionService} from "./trainrunsection.service";
+          import {BaseDataService} from "./basedata.service";
+          import {NoteService} from "./note.service";
+          import {LogService} from "../../logger/log.service";
+          import {LogPublishersService} from "../../logger/log.publishers.service";
+          import {LabelGroupService} from "./labelgroup.service";
+          import {LabelService} from "./label.service";
+          import {FilterService} from "../ui/filter.service";
+          import {NetzgrafikColoringService} from "./netzgrafikColoring.service";
+          import {UndoService} from "./undo.service";
+          import {AutoSaveService} from "./auto-save.service";
+          import {PreviewService} from "./preview.service";
+          import {VersionControlService} from "./version-control.service";
+          import {NetzgrafikImportService} from "./netzgrafik-import.service";
+          import {UiInteractionService} from "../ui/ui.interaction.service";
+          import {LoadPerlenketteService} from "../../perlenkette/service/load-perlenkette.service";
+          import {OrthogonalTrainrunSectionRouter} from "../util/trainrunsection.orthogonal";
+          import {NetzgrafikUnitTesting} from "../../../integration-testing/netzgrafik.unit.testing";
+          import {TrafficSide, NetzgrafikDto} from "../../data-structures/business.data.structures";
+          import {of} from "rxjs";
+          const clone=<T>(x:T):T=>JSON.parse(JSON.stringify(x));
+          const fixture=(side:TrafficSide)=>{const d=NetzgrafikUnitTesting.getUnitTestNetzgrafik();d.metadata.trafficSide=side;return d;};
+          function scenario(){
+           const base=new BaseDataService(),resource=new ResourceService(),groups=new LabelGroupService(),labels=new LabelService(groups),filter=new FilterService(labels,groups);
+           const logger=new LogService(new LogPublishersService()),train=new TrainrunService(logger,labels,filter);
+           const section=new TrainrunSectionService(train,filter),node=new NodeService(resource,train,section,labels,filter),note=new NoteService(labels,filter),coloring=new NetzgrafikColoringService();
+           const data=new DataService(resource,node,section,train,base,note,labels,groups,filter,coloring);
+           const undo=new UndoService(data,train,filter),auto=new AutoSaveService(data);
+           const models=new Map<number,NetzgrafikDto>();
+           const vb={getVariant:(id:number)=>of({id,projectId:1,isWritable:false,latestVersion:{id,variantId:id}})};
+           const mb={getVersionModel:(id:number)=>of(clone(models.get(id)))};
+           const versions=new VersionControlService(vb as any,mb as any,data,auto,undo,logger);
+           const preview=new PreviewService(data,auto,mb as any,versions);
+           const pk=new LoadPerlenketteService(train,section,node,filter);
+           const ui=new UiInteractionService(filter,node,note,base,section,train,coloring,pk,data);
+           const importer=new NetzgrafikImportService(data,node,train,section,resource,filter,ui,logger);
+           const stored=()=>clone(data.getNetzgrafikDto());
+           const geometry=()=>section.getTrainrunSections().map(s=>({id:s.getId(),path:clone(s.getDto().path),orthogonal:clone(OrthogonalTrainrunSectionRouter.getTextPositions(s))}));
+           const redraw=()=>{section.updateText();return geometry();};
+           return {data,section,node,undo,ui,versions,preview,models,importer,stored,geometry,redraw,destroy:()=>{preview.ngOnDestroy();versions.ngOnDestroy();auto.ngOnDestroy();undo.ngOnDestroy();ui.ngOnDestroy();pk.ngOnDestroy();section.ngOnDestroy();data.ngOnDestroy();}};
+          }
+          type S=ReturnType<typeof scenario>;
+          const eq=(a:any,b:any)=>JSON.stringify(a)===JSON.stringify(b);
+          const log=(id:string,x:any)=>console.log("TRAFFIC_ISOLATION "+JSON.stringify({id,...x}));
+          function references(s:S){
+           s.data.loadNetzgrafikDto(fixture("leftHand"));const left=s.redraw();
+           s.data.loadNetzgrafikDto(fixture("rightHand"));const right=s.redraw();
+           expect(left.length).toBeGreaterThan(0);expect(eq(left,right)).toBeFalse();
+           expect(left.map(x=>x.path.path)).toEqual(right.map(x=>x.path.path));
+           return {left,right};
+          }
+          function check(id:string,s:S,side:TrafficSide,ref:any){
+           const before=s.geometry(),actual=s.redraw();
+           const matches=eq(actual,ref),meta=s.data.getTrafficSide();
+           log(id,{expectedSide:side,metadata:meta,geometryCorrect:matches,storedGeometryCorrect:before.every((x,i)=>eq(x.path,ref[i]?.path)),sectionCount:actual.length});
+           expect(meta).toBe(side);expect(matches).toBeTrue();
+          }
+          describe("Traffic-side workflow characterization (unmodified upstream)",()=>{
+           it("native Variant switching and historical preview, synchronous mock backend",()=>{
+             const s=scenario();try{
+               const {left,right}=references(s);
+               s.models.set(1,fixture("leftHand"));s.models.set(2,fixture("rightHand"));s.models.set(3,fixture("rightHand"));
+               s.versions.load(1,true);check("variant-left",s,"leftHand",left);
+               s.versions.load(2,true);check("variant-right",s,"rightHand",right);
+               s.versions.load(1,true);check("variant-back",s,"leftHand",left);
+               s.preview.enablePreview(3);check("preview-right",s,"rightHand",right);
+               s.preview.disablePreview();check("preview-return",s,"leftHand",left);
+             }finally{s.destroy();}
+           });
+           it("native import, traffic toggle, undo and JSON reload",()=>{
+             const s=scenario();try{
+               const {left,right}=references(s);
+               expect(s.importer.importNetzgrafikJson(JSON.stringify(fixture("leftHand")))).toBeTrue();
+               check("import-left",s,"leftHand",left);
+               expect(s.importer.importNetzgrafikJson(JSON.stringify(fixture("rightHand")))).toBeTrue();
+               check("import-right",s,"rightHand",right);
+               s.undo.reset(1);s.undo.pushCurrentVersion(true);
+               s.ui.setActiveTrafficSideType("leftHand");check("toggle-left",s,"leftHand",left);
+               s.undo.pushCurrentVersion(true);s.undo.undo();check("undo-right",s,"rightHand",right);
+               const exported=s.stored();s.data.loadNetzgrafikDto(clone(exported));check("reload-right",s,"rightHand",right);
+             }finally{s.destroy();}
+           });
+           for(const side of ["leftHand","rightHand"] as TrafficSide[]){
+             it("native merge and copy insertion with opposite-side exported data: "+side,()=>{
+               const s=scenario();try{
+                 const opposite=side==="leftHand"?"rightHand":"leftHand";
+                 s.data.loadNetzgrafikDto(fixture(opposite));s.redraw();const foreign=s.stored();
+                 for(const method of ["mergeNetzgrafikDto","insertCopyNetzgrafikDto"] as const){
+                   s.data.loadNetzgrafikDto(fixture(side));const initial=s.redraw();
+                   s.data[method](clone(foreign));const before=s.geometry(),actual=s.redraw();
+                   const metadataCorrect=s.data.getTrafficSide()===side;
+                   const saved=clone(s.stored());s.data.loadNetzgrafikDto(saved);const isolated=s.redraw();
+                   log(method+"-"+side,{metadataCorrect,initialCount:initial.length,afterCount:actual.length,storedGeometryChangedByRedraw:!eq(before,actual),matchesReload: eq(actual,isolated)});
+                   expect(metadataCorrect).toBeTrue();expect(actual.length).toBeGreaterThan(0);
+                 }
+               }finally{s.destroy();}
+             });
+           }
+           for(const aSide of ["leftHand","rightHand"] as TrafficSide[])for(const bSide of ["leftHand","rightHand"] as TrafficSide[]){
+             it("two service graphs "+aSide+" / "+bSide,()=>{
+               const a=scenario(),b=scenario();try{
+                 a.data.loadNetzgrafikDto(fixture(aSide));const before=a.redraw(),dtoBefore=a.stored();
+                 b.data.loadNetzgrafikDto(fixture(bSide));b.redraw();
+                 const after=a.redraw(),dtoAfter=a.stored();
+                 const changed=before.flatMap((x,i)=>Object.keys(x.path.textPositions).filter(k=>!eq((x.path.textPositions as any)[k],(after[i].path.textPositions as any)[k])));
+                 const waypointsEqual=eq(before.map(x=>x.path.path),after.map(x=>x.path.path));
+                 const withoutPath=(d:NetzgrafikDto)=>({...d,trainrunSections:d.trainrunSections.map(({path,...rest})=>rest)});
+                 log("cross-"+aSide+"-"+bSide,{metadata:a.data.getTrafficSide(),waypointsEqual,changedTextFields:[...new Set(changed)],obliqueChanged:!eq(before.map(x=>x.path),after.map(x=>x.path)),orthogonalChanged:!eq(before.map(x=>x.orthogonal),after.map(x=>x.orthogonal)),nonPathDtoEqual:eq(withoutPath(dtoBefore),withoutPath(dtoAfter)),exampleBefore:before[0],exampleAfter:after[0]});
+                 expect(a.data.getTrafficSide()).toBe(aSide);expect(waypointsEqual).toBeTrue();
+                 expect(changed.length>0).toBe(aSide!==bSide);
+               }finally{a.destroy();b.destroy();}
+             });
+           }
+          });
+          SPEC
+          git diff --exit-code
+          git status --short
+      - name: Run characterization
+        working-directory: upstream
+        run: |
+          set -o pipefail
+          npm test -- --include=src/app/services/data/traffic-side-isolation.research.spec.ts --code-coverage=false --reporters=spec 2>&1 | tee traffic-side-test.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: traffic-side-evidence
+          path: upstream/traffic-side-test.log
