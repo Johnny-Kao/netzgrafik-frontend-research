@@ -1,0 +1,88 @@
+{
+  "runId": 48880275859,
+  "jobId": 150319682857,
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "97de029f4935a10c5c54819267c8fd96694dee73",
+  "passed": 9,
+  "total": 9,
+  "rows": [
+    {
+      "id": "G05-positive",
+      "details": {
+        "node": 6,
+        "nonStop": true
+      }
+    },
+    {
+      "id": "K03",
+      "details": {
+        "nodeCorridorItems": 3,
+        "trainCorridorItems": 3
+      }
+    },
+    {
+      "id": "X16",
+      "details": {
+        "attemptedParents": [
+          12,
+          13
+        ],
+        "latest": 14,
+        "boundary": "simulated local conflict, real frontend service; no concurrent server"
+      }
+    },
+    {
+      "id": "F02-inside",
+      "details": {
+        "inside": true,
+        "before": 2,
+        "after": 2,
+        "boundary": "drag callbacks, not browser pointer trajectory"
+      }
+    },
+    {
+      "id": "F02-outside",
+      "details": {
+        "inside": false,
+        "before": 2,
+        "after": 1,
+        "boundary": "drag callbacks, not browser pointer trajectory"
+      }
+    },
+    {
+      "id": "B07-background",
+      "details": {
+        "before": 8,
+        "after": 7,
+        "behavior": "background deletion, not cancel"
+      }
+    },
+    {
+      "id": "B08",
+      "details": {
+        "nodePanel": [
+          true,
+          false
+        ],
+        "trainDialogs": 4,
+        "noteDialog": 1,
+        "close": 1,
+        "boundary": "actual controller and observable requests, not mounted dialog components"
+      }
+    },
+    {
+      "id": "B07-clean",
+      "details": {
+        "previewClean": true,
+        "disabledEventElements": 0
+      }
+    },
+    {
+      "id": "B01",
+      "details": {
+        "elements": 4,
+        "mode": "NetzgrafikEditing"
+      }
+    }
+  ]
+}
