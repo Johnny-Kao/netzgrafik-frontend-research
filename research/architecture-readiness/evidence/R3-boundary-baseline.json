@@ -1,0 +1,97 @@
+{
+  "runId": 48936826077,
+  "jobId": 150512036635,
+  "frontend": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "researchCommit": "b6113c23a4c3ffc7ac907191219d689950063cc8",
+  "passed": 5,
+  "total": 5,
+  "rows": [
+    {
+      "id": "frequency_emission_boundary",
+      "details": {
+        "trainrun": 0,
+        "sections": 2,
+        "old": 3,
+        "newFrequency": 0,
+        "changedTimes": false,
+        "synchronousEmissions": 6,
+        "counts": {
+          "sections": 1,
+          "transitions": 1,
+          "connections": 1,
+          "nodes": 1,
+          "trainruns": 1,
+          "operation": 1
+        },
+        "distinctObservedStates": 1,
+        "nonFinalEmissions": 0,
+        "lastStream": "operation",
+        "scope": "synchronous snapshots; not a performance measurement or invariant violation proof"
+      }
+    },
+    {
+      "id": "filter_override_cosmetic",
+      "details": {
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "scoped": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "overrideRows": 20,
+        "scopedRows": 20,
+        "odChanged": true,
+        "operationCount": 1,
+        "dtoUnchanged": true
+      }
+    },
+    {
+      "id": "metadata_dirty_signal",
+      "details": {
+        "metadataOnly": {
+          "changes": 0,
+          "dirty": false
+        },
+        "afterExplicitNotify": {
+          "changes": 1,
+          "dirty": true
+        },
+        "scope": "direct DataService setter, not UI penalty handler"
+      }
+    },
+    {
+      "id": "connection_vs_passenger_graph",
+      "details": {
+        "connectionRemoved": true,
+        "rows": 20,
+        "odEqual": true,
+        "timesEqual": true,
+        "topologyEqual": true
+      }
+    },
+    {
+      "id": "geometry_vs_OD",
+      "details": {
+        "moved": true,
+        "before": [
+          736,
+          64
+        ],
+        "after": [
+          1824,
+          384
+        ],
+        "rows": 20,
+        "odEqual": true,
+        "timesEqual": true
+      }
+    }
+  ]
+}
