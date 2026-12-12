@@ -1,0 +1,67 @@
+name: R5 parameter-first feasibility
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r5-parameter.yml'
+      - 'research/architecture-readiness/r5-parameter/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r5-parameter-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  parameter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies and apply research patch
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+          python3 ../research/research/architecture-readiness/r5-parameter/apply-prototype.py
+          git diff --stat
+          git diff > ../parameter.patch
+      - name: Actual no-browser runtime blocker probe
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          cp ../research/research/architecture-readiness/r5-parameter/no-browser.ts ./r5-no-browser.ts
+          node --input-type=module -e 'import {createRequire} from "node:module"; const req=createRequire(import.meta.url); const esbuild=createRequire(req.resolve("@angular/build/package.json"))("esbuild"); await esbuild.build({entryPoints:["r5-no-browser.ts"],outfile:"r5-no-browser.mjs",bundle:true,packages:"external",platform:"node",format:"esm",tsconfig:"tsconfig.json"});'
+          node r5-no-browser.mjs | tee ../no-browser.log
+      - name: Four parameter-first browser feasibility probes
+        if: ${{ !cancelled() }}
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          cp ../research/research/architecture-readiness/r5-parameter/architecture-parameter.spec.ts src/app/services/ui/architecture-parameter.spec.ts
+          npm test -- --include=src/app/services/ui/architecture-parameter.spec.ts --code-coverage=false --reporters=dots 2>&1 | tee ../parameter.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r5-parameter-evidence
+          path: |
+            parameter.patch
+            parameter.log
+            no-browser.log
+          if-no-files-found: warn
