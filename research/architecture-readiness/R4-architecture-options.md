@@ -73,3 +73,7 @@ No weighted composite score: planner frequency, product direction and maintenanc
 ## F. R5 entry and stop rules
 
 Shortlist A (external #1522 comparison and no-cache control where appropriate), B (narrow semantic filter notifications). B0 remains valid outcome. C/D design-only unless evidence justifies expansion. Do not implement all architecture alternatives simultaneously. [Prototype test contract](R5-prototype-validation-plan.md).
+
+## G. Revised decision basis (user direction, 2026-12-12)
+
+[Engineering principles and parameterized planning interface](R4-engineering-principles.md) supersedes the performance-first shortlist where inconsistent. Correctness, stability and functionality are hard gates; compare efficiency, add/update/delete maintainability, coupling and explicit reusable operations. Pending upstream WIP is integration context, not an architecture veto. R5 adds P1/P2 parameterized operation and change-impact probes, alongside A/B reference experiments. No need for a generalized transaction engine or AI-specific stack; reuse existing methods when sufficient. No final architecture selected.
