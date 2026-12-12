@@ -1,0 +1,230 @@
+name: R5 combined architecture acceptance
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r5-combined.yml'
+      - 'research/architecture-readiness/r5-combined/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, styles, combined]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies and isolated variant
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+          R=../research/research/architecture-readiness
+          if [ "$VARIANT" != baseline ]; then
+            python3 "$R/r5-parameter/apply-prototype.py"
+          fi
+          if [ "$VARIANT" != baseline ]; then
+            python3 "$R/r5-batch/apply-boundaries.py" styles
+          fi
+          if [ "$VARIANT" = combined ]; then
+            python3 "$R/r5-batch/apply-boundaries.py" viewport
+          fi
+          git diff --stat
+          git diff --numstat > ../production-numstat.txt
+          git diff > ../production.patch
+      - name: Identical R2F native fixture setup correction
+        working-directory: baseline
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s=p.read_text()
+          old='describe("single section on non-stop node", () => {\n      let ts: TrainrunSection;\n      beforeAll(() => {'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,old.replace("beforeAll","beforeEach"),1))
+          PY
+      - name: Full native suite
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          npm test -- --code-coverage=false --reporters=dots 2>&1 | tee ../native.log
+      - name: True Node standalone handoff and Undo characterization
+        if: ${{ !cancelled() && matrix.variant != 'baseline' }}
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -o pipefail
+          R=../research/research/architecture-readiness
+          cp src/environments/environment.standalone.ts src/environments/environment.ts
+          trap 'git restore -- src/environments/environment.ts' EXIT
+          cp "$R/r5-combined/headless-handoff.ts" r5-no-browser.ts
+          node --input-type=module -e 'import {createRequire} from "node:module"; const req=createRequire(import.meta.url); const esbuild=createRequire(req.resolve("@angular/build/package.json"))("esbuild"); await esbuild.build({entryPoints:["r5-no-browser.ts"],outfile:"r5-no-browser.mjs",bundle:true,packages:"external",platform:"node",format:"esm",tsconfig:"tsconfig.json"});'
+          node r5-no-browser.mjs 2>&1 | tee ../standalone-node.log
+          cp r5-headless-result.json src/app/services/ui/r5-headless-result.json
+          cp r5-headless-result.json ../headless-candidate.json
+      - name: R2 R3 R5 common contract matrix
+        if: ${{ !cancelled() }}
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -o pipefail
+          R=../research/research/architecture-readiness
+          U=src/app/services/ui
+          mkdir -p ../probe-logs
+          printf 'export const variant: string = "%s";\n' "$VARIANT" > "$U/r5-batch-variant.ts"
+          status=0
+          run_probe() {
+            local src="$1" key="$2" dest="$U/r5-probe-$2.spec.ts"
+            cp "$R/$src" "$dest" || { status=1; return; }
+            if [ "$key" = common ]; then
+              sed -i 's/variant==="viewport"/(variant==="viewport"||variant==="combined")/g; s/variant==="styles"/(variant==="styles"||variant==="combined")/g' "$dest"
+            fi
+            if npm test -- --include="$dest" --code-coverage=false --reporters=dots 2>&1 | tee "../probe-logs/$key.log"; then
+              echo "R5_BATCH_GROUP $key PASS"
+            else
+              echo "R5_BATCH_GROUP $key FAIL"
+              status=1
+            fi
+            rm -f "$dest"
+          }
+          run_probe r2-density/architecture-density.spec.ts density
+          run_probe r2-acceptance/architecture-compound.spec.ts compound
+          run_probe r2-batch/architecture-batch.spec.ts business
+          run_probe r2-remaining/architecture-remaining.spec.ts remaining
+          run_probe r3-boundary/architecture-dependency.spec.ts dependency
+          run_probe r3-positive/architecture-positive.spec.ts positive
+          run_probe r5-batch/architecture-batch.spec.ts common
+          if [ "$VARIANT" != baseline ]; then
+            run_probe r5-parameter/architecture-parameter.spec.ts parameter
+            run_probe r5-combined/architecture-combined.spec.ts handoff
+          fi
+          exit "$status"
+      - name: Audit production change surface and callers
+        if: ${{ !cancelled() }}
+        working-directory: baseline
+        run: |
+          git diff --numstat -- 'src/**/*.ts' ':!**/*.spec.ts' > ../change-impact.txt
+          git grep -n -E 'createTrainrunSection\(|createDefaultTrainrun\(|originDestinationData\(|loadNetzgrafikDto\(|initializeDataServices\(|generateGlobalStyles\(|enableViewportCheck\(|refreshViewportPresentation\(' -- 'src/**/*.ts' ':!**/*.spec.ts' >> ../change-impact.txt
+      - name: Upload all evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r5-combined-${{ matrix.variant }}
+          path: |
+            native.log
+            production-numstat.txt
+            production.patch
+            probe-logs/
+            standalone-node.log
+            headless-candidate.json
+            change-impact.txt
+          if-no-files-found: warn
+  paired-performance:
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [forward, reverse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install and configure local browser instrumentation
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+          cat >> karma.conf.cjs <<'EOF'
+          const originalConfig = module.exports;
+          module.exports = function(config) {
+            originalConfig(config);
+            config.set({customLaunchers: {...config.customLaunchers,
+              ResearchChrome: {base: "ChromeHeadless", flags: [
+                "--remote-debugging-port=9222", "--js-flags=--expose-gc", "--enable-precise-memory-info"
+              ]}
+            }});
+          };
+          EOF
+      - name: Same-runner reversed order CPU heap and latency comparisons
+        working-directory: baseline
+        env:
+          ORDER: ${{ matrix.order }}
+        run: |
+          set -o pipefail
+          R=../research/research/architecture-readiness
+          U=src/app/services/ui
+          mkdir -p ../paired-evidence
+          if [ "$ORDER" = forward ]; then
+            variants="baseline styles combined"
+          else
+            variants="combined styles baseline"
+          fi
+          status=0
+          for variant in $variants; do
+            echo "R5_PAIRED_BEGIN $variant"
+            git restore --source=HEAD --worktree -- src
+            if [ "$variant" != baseline ]; then
+              python3 "$R/r5-parameter/apply-prototype.py"
+              python3 "$R/r5-batch/apply-boundaries.py" styles
+            fi
+            if [ "$variant" = combined ]; then
+              python3 "$R/r5-batch/apply-boundaries.py" viewport
+            fi
+            cp "$R/r2-resource/architecture-resource.spec.ts" "$U/architecture-resource.spec.ts"
+            if node "$R/r2-resource/profile-local-chrome.mjs" 2>&1 | tee "../paired-evidence/$variant.log"; then
+              echo "R5_PAIRED_END $variant PASS"
+            else
+              echo "R5_PAIRED_END $variant FAIL"
+              status=1
+            fi
+            if [ -d ../r2f-profiles ]; then
+              mv ../r2f-profiles "../paired-evidence/$variant-profiles"
+            fi
+          done
+          exit "$status"
+      - name: Upload paired resource evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r5-paired-${{ matrix.order }}
+          path: paired-evidence/
+          if-no-files-found: warn
