@@ -1,0 +1,131 @@
+name: R5 architecture batch gate
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r5-batch.yml'
+      - 'research/architecture-readiness/r5-batch/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, parameter, styles, viewport]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned dependencies and isolated variant
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          test "$(git rev-parse HEAD)" = "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d"
+          node --version
+          google-chrome --version
+          npm clean-install
+          R=../research/research/architecture-readiness
+          if [ "$VARIANT" != baseline ]; then
+            python3 "$R/r5-parameter/apply-prototype.py"
+          fi
+          if [ "$VARIANT" = styles ] || [ "$VARIANT" = viewport ]; then
+            python3 "$R/r5-batch/apply-boundaries.py" "$VARIANT"
+          fi
+          git diff --stat
+          git diff --numstat > ../production-numstat.txt
+          git diff > ../production.patch
+      - name: Identical R2F native fixture setup correction
+        working-directory: baseline
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/app/services/util/trainrunsection.helper.spec.ts")
+          s=p.read_text()
+          old='describe("single section on non-stop node", () => {\n      let ts: TrainrunSection;\n      beforeAll(() => {'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,old.replace("beforeAll","beforeEach"),1))
+          PY
+      - name: Full native suite
+        working-directory: baseline
+        run: |
+          set -o pipefail
+          npm test -- --code-coverage=false --reporters=dots 2>&1 | tee ../native.log
+      - name: R2 R3 R5 common contract matrix
+        if: ${{ !cancelled() }}
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -o pipefail
+          R=../research/research/architecture-readiness
+          U=src/app/services/ui
+          mkdir -p ../probe-logs
+          printf 'export const variant: string = "%s";\n' "$VARIANT" > "$U/r5-batch-variant.ts"
+          status=0
+          run_probe() {
+            local src="$1" key="$2" dest="$U/r5-probe-$2.spec.ts"
+            cp "$R/$src" "$dest" || { status=1; return; }
+            if npm test -- --include="$dest" --code-coverage=false --reporters=dots 2>&1 | tee "../probe-logs/$key.log"; then
+              echo "R5_BATCH_GROUP $key PASS"
+            else
+              echo "R5_BATCH_GROUP $key FAIL"
+              status=1
+            fi
+            rm -f "$dest"
+          }
+          run_probe r2-density/architecture-density.spec.ts density
+          run_probe r2-acceptance/architecture-compound.spec.ts compound
+          run_probe r2-batch/architecture-batch.spec.ts business
+          run_probe r2-remaining/architecture-remaining.spec.ts remaining
+          run_probe r3-boundary/architecture-dependency.spec.ts dependency
+          run_probe r3-positive/architecture-positive.spec.ts positive
+          run_probe r5-batch/architecture-batch.spec.ts common
+          if [ "$VARIANT" != baseline ]; then
+            run_probe r5-parameter/architecture-parameter.spec.ts parameter
+          fi
+          exit "$status"
+      - name: True Node standalone end-to-end domain probe
+        if: ${{ !cancelled() && (matrix.variant == 'styles' || matrix.variant == 'parameter') }}
+        working-directory: baseline
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -o pipefail
+          R=../research/research/architecture-readiness
+          cp src/environments/environment.standalone.ts src/environments/environment.ts
+          if [ "$VARIANT" = styles ]; then
+            cp "$R/r5-batch/standalone-style-free.ts" r5-no-browser.ts
+          else
+            cp "$R/r5-parameter/no-browser.ts" r5-no-browser.ts
+          fi
+          node --input-type=module -e 'import {createRequire} from "node:module"; const req=createRequire(import.meta.url); const esbuild=createRequire(req.resolve("@angular/build/package.json"))("esbuild"); await esbuild.build({entryPoints:["r5-no-browser.ts"],outfile:"r5-no-browser.mjs",bundle:true,packages:"external",platform:"node",format:"esm",tsconfig:"tsconfig.json"});'
+          node r5-no-browser.mjs 2>&1 | tee ../standalone-node.log
+      - name: Upload all evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r5-batch-${{ matrix.variant }}
+          path: |
+            native.log
+            production-numstat.txt
+            production.patch
+            probe-logs/
+            standalone-node.log
+          if-no-files-found: warn
