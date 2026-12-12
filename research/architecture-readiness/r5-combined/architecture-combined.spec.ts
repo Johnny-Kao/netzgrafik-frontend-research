@@ -165,6 +165,35 @@ function svgProjection(svg:SVGSVGElement){
 
 
 import handoff from "./r5-headless-result.json";
+import {PerlenketteTrainrun} from "../../perlenkette/model/perlenketteTrainrun";
+import {PerlenketteSection} from "../../perlenkette/model/perlenketteSection";
+import {PerlenketteNode} from "../../perlenkette/model/perlenketteNode";
+
+// Snapshot actual presentation values and referenced model DTOs, not cyclic object graphs.
+// Preserve ordering, time/category data, editing flags, connection information, and identities.
+function pkProjection(d:PerlenketteTrainrun|undefined){
+  if(!d)return undefined;
+  return {
+    trainrunId:d.trainrunId,frequency:d.frequency,frequencyOffset:d.frequencyOffset,
+    timeCategory:d.trainrunTimeCategory,title:d.title,category:d.categoryShortName,
+    colorRef:d.colorRef,direction:d.direction,
+    items:d.pathItems.map(item=>{
+      if(item instanceof PerlenketteSection){
+        const {fromNode,toNode,...fields}=item;
+        return {kind:"section",...fields,fromNode:fromNode.getDto(),toNode:toNode.getDto()};
+      }
+      if(item instanceof PerlenketteNode){
+        const {connections,transition,...fields}=item;
+        return {kind:"node",...fields,transition:transition?.getDto(),connections:connections.map(c=>{
+          const {connectedTrainrun,port,connection,node,...values}=c;
+          return {...values,connectedTrainrun:connectedTrainrun.getDto(),port:port?.getDto(),connection:connection?.getDto(),node:node.getDto()};
+        })};
+      }
+      throw Error("Unexpected Perlenkette item");
+    })
+  };
+}
+
 
 describe("R5 combined cross-runtime and presentation contracts",()=>{
  it("real Node candidate to browser review/edit/export/undo/reload",async()=>{
@@ -227,10 +256,14 @@ describe("R5 combined cross-runtime and presentation contracts",()=>{
      const v=m.controller.editorView,sec=s.section.getTrainrunSections()[0],n=sec.getSourceNode();
      v.svgMouseController.moveNetzgrafikEditorViewFocalPoint(new Vec2D(n.getPositionX(),n.getPositionY()));
      v.setTrainrunSectionAsSelected(sec);await wait(420);
-     let pkData:unknown;const sub=m.pk.getPerlenketteData().subscribe(d=>pkData=JSON.stringify(d));
+     let pkData:ReturnType<typeof pkProjection>;const sub=m.pk.getPerlenketteData().subscribe(d=>pkData=structuredClone(pkProjection(d)));
      try{
        const before=JSON.stringify(s.read()),sel=selection(s);const viewbox=()=>JSON.stringify(v.svgMouseController.getViewboxProperties());
        const originalPk=pkData;
+       expect(originalPk).toBeDefined();
+       expect(originalPk?.trainrunId).toBe(sec.getTrainrunId());
+       expect(originalPk?.items.some(i=>i.kind==="section"&&i.trainrunSectionId===sec.getId())).toBeTrue();
+       expect(originalPk?.items.some(i=>i.kind==="node")).toBeTrue();
        const verify=(label:string,action:()=>void)=>{
          const oldBox=viewbox();
          action();
@@ -254,7 +287,13 @@ describe("R5 combined cross-runtime and presentation contracts",()=>{
        m.lod.enableLevelOfDetailRendering();
        verify("after full extent",()=>m!.svg.dispatchEvent(new WheelEvent("wheel",{deltaY:100,clientX:300,clientY:200,bubbles:true,cancelable:true})));
        expect(JSON.stringify(s.read())).toEqual(before);
-       log("gestures_"+size,{variant,nodes:s.node.getNodes().length,sections:s.section.getTrainrunSections().length,actualWheel:true,actualPan:true,postExportMode:true,svgProjectionParity:true,pkParity:true,selectionAndDtoUnchanged:true});
+       // Positive control: a real business edit must change the PK snapshot.
+       const tr=s.train.getTrainrunFromId(sec.getTrainrunId());
+       const frequency=s.data.getTrainrunFrequencies().find(f=>f.id!==tr.getTrainrunFrequency().id&&f.frequency>7)!;
+       s.train.updateTrainrunFrequency(tr,frequency,7);
+       expect(pkData?.frequency).toBe(frequency.frequency);
+       expect(pkData).not.toEqual(originalPk);
+       log("gestures_"+size,{variant,nodes:s.node.getNodes().length,sections:s.section.getTrainrunSections().length,actualWheel:true,actualPan:true,postExportMode:true,svgProjectionParity:true,pkParity:true,pkPositiveControl:true,selectionAndDtoUnchangedDuringGestures:true});
      }finally{sub.unsubscribe();}
    }finally{m?.destroy();s.destroy();}
  },60000);
