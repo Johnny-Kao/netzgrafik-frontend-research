@@ -47,3 +47,15 @@ R4 candidates must demonstrate semantic state ownership and stable identity; pre
 [GC #48936826077](https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/48936826077) initiated; results pending.
 
 Gate: reconcile results and update disputed matrix cells with evidence; distinguish supported facts from proposed semantic contracts. R3 not signed off; no R4 selection.
+
+## First boundary results — 5/5 PASS
+
+GC #48936826077, job 150512036635; [raw evidence](evidence/R3-boundary-baseline.json), [annotated matrix](evidence/R3B-dependency-review-01.json). All five probes executed and passed, but PASS means characterization, not necessarily desirable behavior.
+
+- Filter override: 5 visible trains under override → 4 after cosmetic arrow toggle; 20 OD rows in each, numeric output differs; DTO unchanged, one public Operation. This is a demonstrated conditional dependency, not a universally cosmetic operation.
+- Connection removal: explicit connection removed; all 20 OD numeric rows, time projection and topology unchanged in this fixture.
+- Geometry: moved node (736,64)→(1824,384); all 20 OD numeric rows and time projection unchanged; topology equality asserted. Supports local geometry/OD separation but no general guarantee.
+- Metadata-only: direct penalty setter changes serialized DTO, 0 debounced change events and dirty=false after 420ms. After explicit nodesUpdated, 1 event and dirty=true. Trace actual UI penalty handler before calling this a production bug.
+- Frequency: trainrun 0 with two sections, frequency ID 3→0, six synchronous emissions (sections, transitions, connections, nodes, trainruns, operation), one distinct observed frequency/time state, zero non-final emissions. However times did not change. Does not settle atomicity of multi-section time mutation; positive timing-changing control needed.
+
+R3 next: refine conditional matrix branches and check actual UI penalty handler, test a frequency change with nonzero offset and distinct section times plus local geometry/connection variants on dense/one-way fixtures. Then finish bounded R3C–F decision requirements. No native rerun or production changes; R3 remains open.
