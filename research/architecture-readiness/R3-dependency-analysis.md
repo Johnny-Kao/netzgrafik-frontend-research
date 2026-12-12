@@ -69,3 +69,24 @@ R3 next: refine conditional matrix branches and check actual UI penalty handler,
 - OD penalty UI correction: default branch search found only DataService setter definition and DTO TODO about a possible UI. Pinned git grep over tracked src TS/HTML before copying probe will record actual references; no UI editing handler established. Use actual JSON export handler (local download captured), native version DTO reload, actual traffic-side metadata interaction as notification positive control, and explicit version snapshot serialization with local transport stub. Direct setter dirty gap is not a confirmed production UI bug.
 
 Pending actual results. Any failed expectation is preserved and investigated before sign-off; no assumption of independence or atomicity.
+
+## Second boundary results — 7/7 PASS
+
+GC #48937785399 job 150515195039, 12.184s Jasmine. [Raw evidence and pinned call-site audit](evidence/R3-positive-baseline.json), [updated matrix](evidence/R3B-dependency-review-02.json). Both R3 batches now 12/12 scoped PASS.
+
+| Fixture | OD edges before transfer edit | after | removed | added | affected OD rows /30 |
+|---|---:|---:|---:|---:|---:|
+| disconnected | 143385 | 142269 | 10432 | 9316 | 4 |
+| shared hub | 207501 | 196993 | 94898 | 84390 | 26 |
+| dense | 398655 | 388371 | 95760 | 85476 | 18 |
+| dense with one one-way train | 394883 | 384599 | 95760 | 85476 | 18 |
+
+All four: station move, explicit graphical connection creation and removal produce zero changed OD edge groups, zero changed selected OD rows; successor and expansion mappings equal. Station move retains measured timetable fields and endpoint topology. Local transfer minimum 3→183min (deliberately extreme positive control, not normal operating change) changes only the hub-to-hub edge group, while up to 26 of 30 OD pairs whose endpoints exclude the hub change. Disconnected other component rows equal. Edge multiset removal/addition includes changed edge weights or vertex identities, not solely edge count decrease. The tests compare full recomputation, not an incremental implementation; no speedup inferred. Six output nodes per fixture, not exhaustive all pairs or real operating frequency. Dense one-way scenario changes one existing train only.
+
+Frequency offset 7: unit 2/2 and dense 13/13 sections genuinely change times. Other train timing fields and endpoint topology unchanged. Six synchronous notifications each (sections, transitions, connections, nodes, trainruns, Operation); all sampled frequency/time states equal final. Supports reusing existing successful edit boundary; does not establish atomicity of every field, every operation or rollback on failure.
+
+Penalty pinned git grep: setter definition only, no UI call site identified. Direct setter changed DTO with dirty=false, zero events/operations. Native JSON export and version DTO load retain penalty 22; load clean baseline. Actual traffic-side interaction positive control yields dirty=true, one change and one Operation. Real VersionControlService serializes penalty 22 to explicit snapshot with local transport (parent12→13), not actual server or autosave success. Correct R1C K01/X11 assumption: penalty is a DTO/config input, no established existing UI editor. Treat as potential interface gap, not proven production user bug.
+
+## R3 technical closeout recommendation
+
+R3A ownership, R3B initial 89×9 semantic matrix, R3C measured amplification, R3D successful edit boundary and persistence characterization, R3E local graph vs global result dependence, R3F candidate requirements are sufficient to begin R4 option comparison. Do not claim every matrix cell proven or all business acceptance signed off. Ten explicit unresolved cells and conditional branches remain conservative; matrix annotations do not upgrade all such cells. Remaining full rollback, scenario isolation, PostgreSQL/E2E, user workflow frequency and complete visual/business acceptance are R4/R5 constraints. R4 should compare minimal event segregation/coalescing, more explicit change-set/invalidation boundaries, and larger restructuring only if justified. Preserve existing domain methods, full recomputation correctness fallback, host operations, selection/filter semantics and version compatibility. No production edits or target chosen.
