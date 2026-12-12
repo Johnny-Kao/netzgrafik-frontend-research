@@ -1,0 +1,2277 @@
+{
+  "baseline": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "definition": "Candidate semantic dependency, not measured emissions or proven removable work. N=necessary semantic effect for successful relevant branch and demanded consumer; C=conditional on changed field/scope/branch/consumer; U=explicit unresolved direct dependency; D=no direct dependency identified, not proven independent. For O/S/P/V, N and C are demand-gated (active or requested); H means persisted change requires undo/dirty consideration, not necessarily new stack entry or network save. W remote version/save contract is conditional unless the action is itself remote. E external operation contract; preserve actual emissions even for cosmetic filters unless separately agreed. No frequency assumptions. R1C/R2H are partial evidence, not full acceptance.",
+  "consumers": {
+    "V": "presentation and interaction",
+    "G": "port/routing/geometry",
+    "O": "OD passenger graph/result",
+    "S": "SG corridor/track projection",
+    "P": "Perlenkette",
+    "Q": "effective query/operation target scope or export",
+    "H": "undo and dirty-state consideration",
+    "W": "remote persistence and version lifecycle",
+    "E": "external Operation contract"
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "action": "G; pan over dense and empty regions",
+      "oracle": "DTO unchanged; visible elements/culling match viewport",
+      "stateTouched": "viewport",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Only cull newly visible geometry if missing; no semantic query scope from pan.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "A02",
+      "action": "G; zoom across and within LOD threshold",
+      "oracle": "Correct focal point and detail; DTO unchanged",
+      "stateTouched": "viewport,LOD",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Threshold crossing changes detail; viewport not OD membership.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "A03",
+      "action": "G; zoom reset and recenter",
+      "oracle": "Correct center and reset; no persisted edit",
+      "stateTouched": "viewport",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Reset/recenter; SG reset belongs to its own viewport.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "A04",
+      "action": "G; cross each LOD threshold, then export",
+      "oracle": "Correct detail at each level; export full required extent",
+      "stateTouched": "LOD,export request",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Export uses full required extent and filter scope; no business mutation.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B01",
+      "action": "G; hover and leave node, section, connection, note in each applicable mode",
+      "oracle": "Highlights clear; no unintended domain change",
+      "stateTouched": "hover",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Highlight and clear in applicable modes, not domain write.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B02",
+      "action": "G; select/deselect node, then shortest-path mode",
+      "oracle": "Correct selected node and mode-specific query; other model values unchanged",
+      "stateTouched": "node selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "OD selected output scope and mode-specific shortest path/corridor; not every node click.",
+      "sourceCandidates": "N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B03",
+      "action": "G; select T1 then T2 then clear",
+      "oracle": "Linked trainrun highlights, Perlenkette and other active views agree",
+      "stateTouched": "train selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "N",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "SG template and section-constrained query only when applicable; ordinary OD matrix uses visible trains not selected train.",
+      "sourceCandidates": "T+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B04",
+      "action": "G; click section then different section of same trainrun",
+      "oracle": "Selected section and parent trainrun consistent; no unintended time edit",
+      "stateTouched": "section selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "N",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Parent train selection, constrained path; same-train second selection may be cheaper.",
+      "sourceCandidates": "S+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B05",
+      "action": "G; select/deselect notes, then mixed selection",
+      "oracle": "Selection state correct and unaffected note content unchanged",
+      "stateTouched": "note selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Selection determines future mixed copy/delete/move target.",
+      "sourceCandidates": "O+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B06",
+      "action": "G; box-select, Ctrl+A with active filter, clear",
+      "oracle": "Expected visible subset; no hidden item selected unintentionally",
+      "stateTouched": "multi-selection,mode",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Selected nodes can define OD/corridor; no model edit.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B07",
+      "action": "G; begin section/connection/transition preview; toggle Ctrl; terminate without a valid commit",
+      "oracle": "Correct preview mode and cleanup; characterize each termination branch (background drop may delete/undock)",
+      "stateTouched": "preview,modifier; conditional graph commit",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Separate cleanup/no-op from background section deletion/transition undock; temporary empty/nonstop override affects scope.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "B08",
+      "action": "G; open/close node, trainrun, section and note details",
+      "oracle": "Correct target, panel lifecycle and selection; note layering change separately recorded",
+      "stateTouched": "panel,selection; note z-order",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Node/train selection; opening note moves layer and may persist.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "C01",
+      "action": "G; create node; delete node with and without preserving attached route",
+      "oracle": "Expected graph, references, labels, resources; no orphan references",
+      "stateTouched": "node,resource,ports,sections,labels",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Delete may remove or undock sections; graph reachability may change; new empty node changes OD outputs.",
+      "sourceCandidates": "N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "C02",
+      "action": "G; drag single node through 20 pointer updates, release",
+      "oracle": "Final raster snap, affected routes, undo grouping and connection consistency",
+      "stateTouched": "node position,port geometry",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Coordinate changes may alter root ordering/path orientation or derived selection; OD position invariance not yet proven.",
+      "sourceCandidates": "N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Move node 2 (736,64)→(1824,384) preserves topology, time projection and all 20 OD numeric rows. Not proof for all orientation and layout operations."
+      }
+    },
+    {
+      "id": "C03",
+      "action": "G; select two nodes and note, drag together",
+      "oracle": "Relative layout and selection preserved; unrelated nodes unchanged",
+      "stateTouched": "node/note positions",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Mixed drag and relative positions; same orientation caveat.",
+      "sourceCandidates": "N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "C04",
+      "action": "G; edit names, capacity, connection time, dwell and labels independently",
+      "oracle": "Correct persisted values, validation and dependent display; no unrelated field changes",
+      "stateTouched": "node names,capacity,transfer,dwell,labels",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Split fields: name output label; transfer minimum changes OD; capacity affects occupancy; dwell may only change configuration; labels change filter scope.",
+      "sourceCandidates": "N+R+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "C05",
+      "action": "CSV; import create=1 new station with coordinates, existing station and create=0 row; reimport",
+      "oracle": "No duplicate station; correct labels, dwell, transfer and non-stop fields; legacy headers supported",
+      "stateTouched": "base data,node attributes,new nodes",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "BaseData not standalone returned DTO field; import may create station and update metadata.",
+      "sourceCandidates": "B+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "C06",
+      "action": "G; switch each ordering algorithm, including legacy value on load",
+      "oracle": "Correct port alignment/order, routes and metadata; topology unchanged",
+      "stateTouched": "ordering algorithm,ports,route",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "D",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Global clutter optimizer; topology unchanged in fixture; check derived traversal/order effects.",
+      "sourceCandidates": "P+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D01",
+      "action": "G; create first section without selected trainrun; delete full trainrun",
+      "oracle": "New trainrun/section and consistent references; deletion removes unused objects",
+      "stateTouched": "train,section,ports,transitions,resources",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Create/delete whole train; graph/times/filter membership and operation identity.",
+      "sourceCandidates": "T+S+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D02",
+      "action": "G; add and remove a section at each endpoint",
+      "oracle": "Correct section identity/ports/transitions; preserve unaffected chains",
+      "stateTouched": "section,endpoint ports,transitions",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Both endpoints and train chain; clean connection refs.",
+      "sourceCandidates": "S+N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D03",
+      "action": "G; reconnect section to a valid alternative endpoint; try cyclic/invalid alternative",
+      "oracle": "Graph remains consistent; record expected rejection and time propagation",
+      "stateTouched": "section endpoints,ports,times",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Reconnect changes chain, time and transfer feasibility; rejection/no-op branch.",
+      "sourceCandidates": "RC+N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D04",
+      "action": "G; split at transition and combine compatible trainruns, including disconnected part",
+      "oracle": "Section membership/index, IDs, times, locks and operation output match baseline",
+      "stateTouched": "train membership,sections,transitions,times",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Split/combine may change all affected chains, IDs and labels.",
+      "sourceCandidates": "T+N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D05",
+      "action": "G; dock/undock transition, drop on same node, valid new node, background",
+      "oracle": "Correct no-op/reconnect/undock branch, preserve time locks and clean preview",
+      "stateTouched": "transition,section,ports,times",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Same-node no-op versus real reconnect/undock.",
+      "sourceCandidates": "N+RC+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D06",
+      "action": "G; increase/decrease stop count and replace intermediate stop with a node",
+      "oracle": "Expected stop count, graph, time distribution and resource integrity",
+      "stateTouched": "stop count; optional new node/sections",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Pure count may not alter passenger edges; inserted station topology does.",
+      "sourceCandidates": "N+S+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "D07",
+      "action": "G; change name/category/time category/frequency/direction/labels separately",
+      "oracle": "Fields and dependent times/order/label references correct; no-op update characterized",
+      "stateTouched": "train name/category/frequency/direction/labels",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Per-field; frequency propagates times, category/labels alter filters, name affects outputs; same frequency ID no-op.",
+      "sourceCandidates": "T+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Frequency ID 3→0 on two-section trainrun; six synchronous emissions, all sampled frequency/time states already equal final, but times did not change. Nontrivial timing-changing edit still required for transaction boundary."
+      }
+    },
+    {
+      "id": "E01",
+      "action": "G; edit each of four arrival/departure fields across hour boundary and offsets",
+      "oracle": "Correct direction, modulo-hour and lock/symmetry behavior; cross-view agreement",
+      "stateTouched": "arrival/departure,consecutive time",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Both directions, offset/locks; geometry if label layout changes.",
+      "sourceCandidates": "TT+S+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "E02",
+      "action": "G; edit forward and backward travel time on direct and non-stop chain, including >60 min",
+      "oracle": "Correct cumulative times, rounding, locks and connection validation",
+      "stateTouched": "forward/back travel/consecutive time",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Nonstop chain and transfer impact; label layout conditional.",
+      "sourceCandidates": "TT+S+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "E03",
+      "action": "G; change category dwell and no-halt fields; separately invoke explicit propagation",
+      "oracle": "Dwell values persist; distinguish immediate notifications from explicit propagation results",
+      "stateTouched": "dwell config; explicit propagation",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "R2 immediate nodes only, explicit propagation section+operation; distinguish future rule from applied time.",
+      "sourceCandidates": "N+TT+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "E04",
+      "action": "G; toggle left/right symmetry, asymmetric side and re-enable",
+      "oracle": "Direction-sensitive propagation, valid times and correct non-stop chain behavior",
+      "stateTouched": "symmetry,time fields",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Symmetry filter membership and actual timing can change.",
+      "sourceCandidates": "TT+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "E05",
+      "action": "G; toggle left/right/travel locks in all 8 combinations, both direction orders",
+      "oracle": "Correct directed endpoint and both travel locks; expected edits/warnings for conflicts",
+      "stateTouched": "locks; conditional time change",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Lock-only state vs actual timing change; preserve editing constraints.",
+      "sourceCandidates": "TT+N+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "E06",
+      "action": "G; toggle stop/non-stop at intermediate node in NGE and Perlenkette",
+      "oracle": "Transition state and timing consistent across both interfaces",
+      "stateTouched": "transition stop flag,times",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Passenger non-stop expansion, station filtering, propagation.",
+      "sourceCandidates": "N+TT+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "F01",
+      "action": "G; add/remove valid transfer, include one-way pairs",
+      "oracle": "Correct connection set, warnings and route scope; unaffected transitions unchanged",
+      "stateTouched": "explicit connection set",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "OD passenger transfer builder ignores explicit connection; indirect time/scope effects require validation.",
+      "sourceCandidates": "N+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Connection removal from fixture node 2, all 20 OD rows, times and topology equal. Supports direct independence for this deletion only, not all indirect effects."
+      }
+    },
+    {
+      "id": "F02",
+      "action": "G; drag connection pin inside node then outside",
+      "oracle": "Inside restores coordinates/selection; outside removal matches current behavior; preview does not persist",
+      "stateTouched": "pin preview; conditional connection removal,selection",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Inside no persisted change; outside deletes, selects train; check indirect OD only.",
+      "sourceCandidates": "CV+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Connection deletion boundary tested independently from drag; all 20 OD rows equal for tested connection. R2H inside/outside drag evidence remains."
+      }
+    },
+    {
+      "id": "G01",
+      "action": "G; toggle each category/frequency with two matching and nonmatching trains",
+      "oracle": "Visible set and analysis/copy scope correct",
+      "stateTouched": "active category/frequency filter",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Effective visible trains and dependent visible nodes; saved settings separate.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G02",
+      "action": "G; toggle time category and direction separately",
+      "oracle": "Correct visible sets including one-way trains",
+      "stateTouched": "active time category/direction",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Membership predicate, not cosmetic.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G03",
+      "action": "G; toggle symmetry on mixed trainruns",
+      "oracle": "Correct selection of symmetric/asymmetric trains",
+      "stateTouched": "active symmetry filter",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Membership uses section symmetry.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G04",
+      "action": "G; label filters for nodes/trains/notes, AND/OR and reset",
+      "oracle": "Correct group semantics and downstream scope",
+      "stateTouched": "active label predicates/groups",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Separate train, node, note membership; node endpoints OR for section display.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G05",
+      "action": "G; hide empty/non-stop nodes, then restore",
+      "oracle": "Correct endpoints/route labels; graph remains intact",
+      "stateTouched": "active empty/nonstop node filter",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "OD output fallback to visible nodes; SG projection filters nodes; underlying graph remains.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G06",
+      "action": "G; direction/asymmetry arrow toggles at multiple LODs",
+      "oracle": "Correct style; preserve timetable and required operation output",
+      "stateTouched": "active arrow/asymmetry display",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Ordinarily no OD/SG change; clearing temporary override can change membership.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Override active: arrow toggle restores filtered trains [1,2,3,4] from all [0,1,2,3,4]; OD numeric rows change, DTO unchanged, 1 Operation. Conditional dependency confirmed for this branch."
+      }
+    },
+    {
+      "id": "G07",
+      "action": "G; toggle arrival/departure, forward/backward and non-stop time labels",
+      "oracle": "Correct label visibility; record paired setter events",
+      "stateTouched": "active time-label flags",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Text geometry and override-reset caveat.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G08",
+      "action": "G; switch full/short node and trainrun names",
+      "oracle": "Text and dependent geometry correct; domain names unchanged",
+      "stateTouched": "active name visibility/display",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Display label layout, not domain name; override-reset caveat.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G09",
+      "action": "G; hide/show notes and transfers, copy visible subset",
+      "oracle": "Correct display and visible-copy behavior",
+      "stateTouched": "active note/connection flags",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Visible copy scope; override reset may change train/node scope.",
+      "sourceCandidates": "F+C+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G10",
+      "action": "G; change precision then edit fractional time",
+      "oracle": "Correct labels and actual rounding in time edit; no silent precision policy change",
+      "stateTouched": "precision setting; optional time edit",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Display precision vs persisted rounded time; check override reset and actual edit.",
+      "sourceCandidates": "TT+F+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G11",
+      "action": "G; temporary disable filter then restore",
+      "oracle": "Original saved filter remains; temporary visible/analysis scope correct",
+      "stateTouched": "temporary filter override",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "C"
+      },
+      "rationale": "Changes effective membership, saved settings unchanged; operation still emitted.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "G12",
+      "action": "G; save new setting, edit, switch, reset",
+      "oracle": "Saved/active setting separation, DTO roundtrip and scope correct",
+      "stateTouched": "saved filter definitions,active scope",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Save/edit/delete persisted; activate/reset runtime; preserve distinction.",
+      "sourceCandidates": "F+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "H01",
+      "action": "G; create note, edit title/text/size, delete; repeat external note methods",
+      "oracle": "Local callbacks and operation output; external anti-echo; correct label cleanup and sanitized display",
+      "stateTouched": "note content,position,size,labels",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Local operation vs external anti-echo; note labels affect note scope not train membership ordinarily.",
+      "sourceCandidates": "O+A+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "H02",
+      "action": "G; drag note alone and with nodes",
+      "oracle": "Final positions, snap, undo and selection correct",
+      "stateTouched": "note position; possibly mixed node move",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Note-only vs mixed node drag and final undo.",
+      "sourceCandidates": "O+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "I01",
+      "action": "G; auto-layout both orientations and selected subset",
+      "oracle": "Valid topology, port ordering, deterministic baseline geometry where specified",
+      "stateTouched": "node positions,ordering",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Layout optimizer may globalize changes; OD orientation invariance open.",
+      "sourceCandidates": "L+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "I02",
+      "action": "G; scale around chosen center",
+      "oracle": "Expected positions/routes, metadata and undo; unrelated topology unchanged",
+      "stateTouched": "node/note positions",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Scaling around center, routing, undo; OD orientation invariance open.",
+      "sourceCandidates": "PT+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "I03",
+      "action": "G; align selected elements to each border using keyboard and toolbar",
+      "oracle": "Same alignment semantics, not directional nudging",
+      "stateTouched": "selected positions",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Alignment geometry and root orientation caveat.",
+      "sourceCandidates": "PT+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "J01",
+      "action": "G; perform two edits; Ctrl+Z then Ctrl+Y; inspect history",
+      "oracle": "Both current keys undo; DTO restored, selected trainrun/filter restored as applicable",
+      "stateTouched": "restore DTO,selection,active filter",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Full load and restore context; current Ctrl+Y also undo; outbound events need audit.",
+      "sourceCandidates": "UN+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "J02",
+      "action": "G; copy visible subset, paste, duplicate trainrun/node/note",
+      "oracle": "New IDs, valid mappings, no changes to original; clipboard semantics",
+      "stateTouched": "copy buffer; optional copied entities",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Copy read-only; paste/duplicate creates IDs, graph and labels.",
+      "sourceCandidates": "C+T+N+O+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "J03",
+      "action": "G; delete selected vs visible vs non-visible under filters",
+      "oracle": "Exact target set and dependent cleanup; confirmations/mode restrictions retained",
+      "stateTouched": "selected/visible/nonvisible target set,deleted entities",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Compute exact targets, cleanup based on entity kind; cancel/no-op.",
+      "sourceCandidates": "N+S+O+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "J04",
+      "action": "G+I; import same graph using merge and insert-copy separately",
+      "oracle": "Merge identity mapping vs copied IDs; malformed/cancelled import behavior characterized",
+      "stateTouched": "merge/copy identity maps,graph",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Different identity and connection/note semantics; failure atomicity open.",
+      "sourceCandidates": "C+IM+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "K01",
+      "action": "G; select OD output nodes, change penalty, query reachable/unreachable pair and section-constrained path",
+      "oracle": "Correct output subset, graph traversal, costs/transfers, distinct time horizons",
+      "stateTouched": "OD scope/penalty,query result",
+      "dependencies": {
+        "V": "C",
+        "G": "D",
+        "O": "N",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Penalty persisted metadata; selected nodes else visible; graph built for 24h; constrained path distinct 16h.",
+      "sourceCandidates": "OD+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Direct penalty setter changes DTO but emits no observed change in 420ms; explicit nodesUpdated leads to dirty=true. UI handler path untested."
+      }
+    },
+    {
+      "id": "K02",
+      "action": "G; open graphic timetable from selected trainrun then switch filter/time",
+      "oracle": "Correct corridor/trainrun projection and times; inactive-mode guard",
+      "stateTouched": "SG mode/template/scope",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "N",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Active projection; no domain write from opening/slider itself.",
+      "sourceCandidates": "SG+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "K03",
+      "action": "G; select node corridor with branch/gap then switch to trainrun corridor",
+      "oracle": "Correct order, path and projection; no unintended model edit",
+      "stateTouched": "corridor mode,selected nodes/train",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "D",
+        "S": "N",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Node template consumes selection then clears; path gaps/branch and alternate templates.",
+      "sourceCandidates": "SG+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "K04",
+      "action": "G; open Perlenkette; edit time, stop and transfer-related state, switch trainrun",
+      "oracle": "Correct chain, filtered transfers, updated timing and linked selection; no stale panel",
+      "stateTouched": "PK selection; optional time/stop/transfer edits",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "N",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Opening read-only; actual edits require domain mutation and dependent analysis.",
+      "sourceCandidates": "PK+TT+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "K05",
+      "action": "G; show station occupancy and toggle graphic track occupancy",
+      "oracle": "Correct track/capacity display and computed assignment for fixture",
+      "stateTouched": "occupancy query,track display flag",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "D",
+        "S": "N",
+        "P": "D",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Track display and estimates distinct from capacity edit.",
+      "sourceCandidates": "SG+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "K06",
+      "action": "G; compare infrastructure estimate before/after known timetable change",
+      "oracle": "Expected node/section track counts from fixture; distinguish estimate from certification",
+      "stateTouched": "infrastructure query; optional timetable mutation",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "N",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Compare estimate against expected timetable; underlying edit follows own contract.",
+      "sourceCandidates": "SG+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L01",
+      "action": "V; create project and variant, load; also standalone default",
+      "oracle": "Correct initial model, IDs and version metadata; no backend required in standalone",
+      "stateTouched": "project,variant,loaded DTO",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Remote creation/load versus standalone; full load and version identity.",
+      "sourceCandidates": "BE+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L02",
+      "action": "V; save historical version as new variant; switch; archive/delete authorized disposable variant",
+      "oracle": "Independent model/version lineage, route navigation and confirmation semantics",
+      "stateTouched": "variant/version lineage,loaded DTO",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Copy historical version vs switch/archive/delete; no local graph mutation for every branch.",
+      "sourceCandidates": "BE+VH+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L03",
+      "action": "G+I; import current/legacy JSON and roundtrip export; invalid JSON",
+      "oracle": "Model equivalence under documented migration; invalid behavior characterized",
+      "stateTouched": "loaded/exported DTO",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Read-only export vs full import/migration; invalid pre-parse rejection vs partial failure.",
+      "sourceCandidates": "IM+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L04",
+      "action": "G; export SVG/PNG from zoomed/culled state and active filter",
+      "oracle": "Correct export extent, visible semantics, CSS/text, restored LOD/viewport",
+      "stateTouched": "export,LOD override,viewport",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Full extent and style output; restore view; no model edit.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L05",
+      "action": "V; perform no-op view changes, actual edit, save and simulate transient failure using test stub",
+      "oracle": "Correct save/queue/retry, no unintended duplicate history; model and version lineage verified",
+      "stateTouched": "dirty state,snapshot queue/retry",
+      "dependencies": {
+        "V": "D",
+        "G": "D",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "D",
+        "H": "C",
+        "W": "N",
+        "E": "D"
+      },
+      "rationale": "Serialize real edits, not view-only; queued latest local DTO; no duplicate history contract.",
+      "sourceCandidates": "BE+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L06",
+      "action": "V; exercise normal read-only/editor roles in isolated test fixture; archive/unarchive",
+      "oracle": "Expected visible controls and documented permitted actions; persistence contract preserved",
+      "stateTouched": "role,writable/archive state",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "D",
+        "W": "N",
+        "E": "D"
+      },
+      "rationale": "Normal permitted operations and controls, preserve remote lifecycle; not all actions mutate graph.",
+      "sourceCandidates": "BE+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "L07",
+      "action": "G; switch editing/topology/note/multi/OD/SG modes",
+      "oracle": "Expected mode, selections and panels; no unintended domain change",
+      "stateTouched": "editor mode,selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Mode guards, selection cleanup, active consumer transitions.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X01",
+      "action": "Station/trainrun search and focus: G; search existing and missing names under filters; select result",
+      "oracle": "Correct searchable scope and navigation",
+      "stateTouched": "search text,focus,selection",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Search scope uses filters; selected train/node side effects.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X02",
+      "action": "Labels and groups lifecycle: G; create, rename, associate, remove and change grouping",
+      "oracle": "No dangling labels; correct filter semantics",
+      "stateTouched": "label/group association and definitions",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Affected members and group predicates; cleanup; note-only vs train/node labels.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X03",
+      "action": "Note rich text and layer order: G; edit rich text/color/size, open overlapping notes",
+      "oracle": "Sanitized rendering and correct z-order/DTO",
+      "stateTouched": "note rich text,layer,size,color",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Persist z-order, sanitize output; local vs external payload.",
+      "sourceCandidates": "O+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X04",
+      "action": "Base data export/import: CSV; export and import legacy/current headers",
+      "oracle": "Supported columns and station properties preserved",
+      "stateTouched": "base data CSV,optional imported node fields",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Export read-only; import branch C05; no implicit full replacement.",
+      "sourceCandidates": "B+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X05",
+      "action": "Resource/track capacity: G; adjust capacity independently from geometry",
+      "oracle": "Persisted capacity and occupancy output correct",
+      "stateTouched": "resource capacity",
+      "dependencies": {
+        "V": "C",
+        "G": "D",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "D",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Capacity is not passenger graph weight in inspected code; check indirect filters/output.",
+      "sourceCandidates": "R+SG+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X06",
+      "action": "Traffic side and rendering style: G; toggle traffic side, orthogonal style, reload",
+      "oracle": "Metadata, routes and operation output correct",
+      "stateTouched": "traffic side,render style metadata",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "U",
+        "S": "C",
+        "P": "C",
+        "Q": "D",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Routing geometry; metadata and operations; check orientation-dependent queries.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X07",
+      "action": "Theme/language: G; switch theme/language and return",
+      "oracle": "Correct locale/appearance; no timetable mutation",
+      "stateTouched": "theme,language",
+      "dependencies": {
+        "V": "N",
+        "G": "D",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Translated output labels, style; no numeric analytics recalculation needed by language alone.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X08",
+      "action": "Travel time creation estimator: G; create section using available estimator modes",
+      "oracle": "Expected initial time and constraints",
+      "stateTouched": "creation estimator preference,section creation",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Preference vs real creation; retrieve edge travel time by same category else max or default.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X09",
+      "action": "Explicit propagation: G; propagate times from both ends of asymmetric/non-stop chain",
+      "oracle": "Directional propagation and locks correct",
+      "stateTouched": "explicit directional propagation",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Chain and lock boundary; actual changed timing drives downstream invalidation.",
+      "sourceCandidates": "TT+S+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X10",
+      "action": "Graphic time/path sliders: G; change time/path window and zoom",
+      "oracle": "Correct viewport/projection, no unintended model edits",
+      "stateTouched": "SG time/path viewport",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "N",
+        "P": "D",
+        "Q": "D",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Separate time/path display from train/track computation; track estimate dependency on visible range open.",
+      "sourceCandidates": "SG+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X11",
+      "action": "OD export and penalty: G; set penalty, export matrix CSV",
+      "oracle": "Rows/costs/transfers equal displayed query semantics",
+      "stateTouched": "OD penalty,CSV",
+      "dependencies": {
+        "V": "C",
+        "G": "D",
+        "O": "N",
+        "S": "D",
+        "P": "D",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Persist penalty and query changed; export read-only; graph weights and result cost.",
+      "sourceCandidates": "OD+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated",
+      "r3Evidence": {
+        "runId": 48936826077,
+        "source": "evidence/R3-boundary-baseline.json",
+        "finding": "Direct penalty setter changes DTO without dirty notification in tested window; explicit node notification detected it. UI handler and actual persistence untested."
+      }
+    },
+    {
+      "id": "X12",
+      "action": "Trainrun CSV export: G; export with selected scope and active filter",
+      "oracle": "Correct trainruns, stops and times",
+      "stateTouched": "trainrun CSV",
+      "dependencies": {
+        "V": "D",
+        "G": "D",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Read effective visible trains and times; no model mutation.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X13",
+      "action": "Print: G; print current diagram with filter panel open",
+      "oracle": "Print layout and UI restoration as baseline",
+      "stateTouched": "print request,panel state",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "D",
+        "S": "D",
+        "P": "D",
+        "Q": "N",
+        "H": "D",
+        "W": "D",
+        "E": "D"
+      },
+      "rationale": "Current diagram/extent and restore; print not domain mutation.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X14",
+      "action": "Preview history: V; preview old version then exit",
+      "oracle": "Autosave paused during preview; restore latest model/history context",
+      "stateTouched": "preview version,loaded DTO,autosave",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Disable autosave then latest load; local history preservation not proven across branches.",
+      "sourceCandidates": "VH+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X15",
+      "action": "Release and restore: V; publish personal snapshot then restore earlier version",
+      "oracle": "Expected new version and preserved history",
+      "stateTouched": "release/restore version lineage",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Release metadata only vs restore loads model.",
+      "sourceCandidates": "BE+VH+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X16",
+      "action": "Version conflict/recovery: V; use isolated concurrent-editor fixture; exercise documented conflict resolution",
+      "oracle": "Existing conflict semantics, model integrity and user confirmation",
+      "stateTouched": "conflict/retry,remote lineage",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Current retry refresh parent and posts local DTO; no demonstrated merge; UI/real server open.",
+      "sourceCandidates": "BE+U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X17",
+      "action": "Drop snapshots: V; cancel then confirm discard personal changes",
+      "oracle": "Correct scope and restoration per current contract",
+      "stateTouched": "discard snapshots,loaded latest",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Cancel no-op; confirm remote deletion and reload.",
+      "sourceCandidates": "BE+VH+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X18",
+      "action": "Project lifecycle: V; create/update/archive/unarchive/delete disposable project",
+      "oracle": "Correct lifecycle, confirmation and version associations",
+      "stateTouched": "project metadata/lifecycle",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "N",
+        "E": "C"
+      },
+      "rationale": "Only loaded scenario change requires full model refresh.",
+      "sourceCandidates": "BE+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X19",
+      "action": "Embedding API lifecycle: G; initialized/uninitialized host, DTO roundtrip, incremental note sync",
+      "oracle": "Public interface, anti-echo, operation payload and host state preserved",
+      "stateTouched": "host DTO/active filter/note sync",
+      "dependencies": {
+        "V": "N",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Uninitialized guard; external notes no outbound echo; load full; active scope separate.",
+      "sourceCandidates": "A+O+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X20",
+      "action": "Standalone URL fragment import: I; valid compressed fragment, invalid fragment",
+      "oracle": "Load correct model or documented error; address fragment behavior",
+      "stateTouched": "fragment load",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "N",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Parse valid fragment then import; invalid before mutation.",
+      "sourceCandidates": "IM+U",
+      "baselineEvidence": {
+        "researchStatus": "not_mapped",
+        "nativeStatus": "partial_assertion_reviewed",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X21",
+      "action": "Two scenario isolation: G; load two different scenario fixtures sequentially; optional independent service instances",
+      "oracle": "Measure static routing/ID interactions; characterize supported concurrency, not impose new contract",
+      "stateTouched": "scenario load/isolation",
+      "dependencies": {
+        "V": "N",
+        "G": "N",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "N",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Full scenario replacement; concurrent service/static state isolation open.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    },
+    {
+      "id": "X22",
+      "action": "Compound edit failure: G+I; run authorized local fixture with invalid input/cancel in multi-step edit",
+      "oracle": "Characterize intermediate DTO/events/rollback; separate existing behavior from proposed requirement",
+      "stateTouched": "compound failure/rollback outcome",
+      "dependencies": {
+        "V": "C",
+        "G": "C",
+        "O": "C",
+        "S": "C",
+        "P": "C",
+        "Q": "C",
+        "H": "C",
+        "W": "C",
+        "E": "C"
+      },
+      "rationale": "Reject before mutation tested only; partial changes/rollback semantics unknown.",
+      "sourceCandidates": "U",
+      "baselineEvidence": {
+        "researchStatus": "partial",
+        "nativeStatus": "pending_case_level_review",
+        "ledger": "evidence/R2H-coverage-review-05.json"
+      },
+      "reviewStatus": "initial_semantic_candidate_not_validated"
+    }
+  ]
+}
