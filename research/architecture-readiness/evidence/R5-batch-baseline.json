@@ -1,0 +1,1051 @@
+{
+  "runId": 48976607601,
+  "frontend": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+  "variants": {
+    "baseline": {
+      "jobId": 150639409771,
+      "passed": 719,
+      "groups": [
+        "density",
+        "compound",
+        "business",
+        "remaining",
+        "dependency",
+        "positive",
+        "common"
+      ],
+      "executions": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4
+      ],
+      "rows": [
+        {
+          "id": "viewport_1",
+          "details": {
+            "variant": "baseline",
+            "nodes": 51,
+            "sections": 204,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 51,
+            "fullSections": 408,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                4,
+                2.799999999930151,
+                3.200000000069849,
+                2.599999999976717,
+                3.199999999953434,
+                2.5,
+                2.200000000069849,
+                2.5,
+                3.099999999976717,
+                3.900000000023283,
+                3,
+                2.5,
+                3.400000000023283,
+                4,
+                3.599999999976717,
+                2.5,
+                2.299999999930151,
+                3.300000000046566,
+                2.699999999953434,
+                3.400000000023283,
+                2.300000000046566,
+                2.099999999976717,
+                2.400000000023283,
+                2.299999999930151,
+                2.200000000069849,
+                1.900000000023283,
+                2,
+                2.3999999999068677,
+                2.1000000000931323,
+                2.199999999953434,
+                3.099999999976717,
+                2.300000000046566,
+                2.400000000023283,
+                2.3999999999068677,
+                3.5,
+                2.5,
+                2.700000000069849,
+                3.699999999953434,
+                3,
+                3.099999999976717
+              ],
+              "p50": 2.5,
+              "p95": 3.900000000023283
+            },
+            "heapSnapshot": 49810062,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "viewport_10",
+          "details": {
+            "variant": "baseline",
+            "nodes": 510,
+            "sections": 2040,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 510,
+            "fullSections": 4080,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                15.399999999906868,
+                14,
+                14.70000000006985,
+                14.699999999953434,
+                15,
+                14.20000000006985,
+                15.099999999976717,
+                14.900000000023283,
+                15.399999999906868,
+                15.5,
+                14.300000000046566,
+                15.300000000046566,
+                14.5,
+                15.599999999976717,
+                17.400000000023283,
+                18.199999999953434,
+                18.900000000023283,
+                17.900000000023283,
+                16.699999999953434,
+                15.800000000046566,
+                16.5,
+                16.899999999906868,
+                16.600000000093132,
+                16.29999999993015,
+                16.70000000006985,
+                14.79999999993015,
+                14.599999999976717,
+                15.300000000046566,
+                13.900000000023283,
+                16.5,
+                18,
+                17.29999999993015,
+                20.600000000093132,
+                18.699999999953434,
+                17.099999999976717,
+                18.800000000046566,
+                17.300000000046566,
+                18.699999999953434,
+                16.900000000023283,
+                16.099999999976717
+              ],
+              "p50": 16.099999999976717,
+              "p95": 18.800000000046566
+            },
+            "heapSnapshot": 93518006,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "styles",
+          "details": {
+            "variant": "baseline",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "baseline",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                90179
+              ],
+              [
+                "update",
+                90179
+              ],
+              [
+                "delete",
+                90179
+              ]
+            ]
+          }
+        }
+      ],
+      "headless": null,
+      "patchStats": []
+    },
+    "parameter": {
+      "jobId": 150639410012,
+      "passed": 723,
+      "groups": [
+        "density",
+        "compound",
+        "business",
+        "remaining",
+        "dependency",
+        "positive",
+        "common",
+        "parameter"
+      ],
+      "executions": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        4
+      ],
+      "rows": [
+        {
+          "id": "styles",
+          "details": {
+            "variant": "parameter",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "id": "viewport_10",
+          "details": {
+            "variant": "parameter",
+            "nodes": 510,
+            "sections": 2040,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 510,
+            "fullSections": 4080,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                22.39999999999418,
+                22.900000000023283,
+                21.89999999999418,
+                22.10000000000582,
+                22.599999999976717,
+                21.5,
+                20.5,
+                21.70000000001164,
+                22.10000000000582,
+                21.699999999982538,
+                22,
+                21.900000000023283,
+                21.699999999982538,
+                21.60000000000582,
+                21.20000000001164,
+                22.599999999976717,
+                22.20000000001164,
+                21.89999999999418,
+                21.89999999999418,
+                22.300000000017462,
+                22,
+                21.89999999999418,
+                21,
+                22,
+                22.89999999999418,
+                22.10000000000582,
+                22.60000000000582,
+                22.199999999982538,
+                22,
+                21.800000000017462,
+                21.099999999976717,
+                22.300000000017462,
+                22.29999999998836,
+                21.800000000017462,
+                21.89999999999418,
+                22.199999999982538,
+                21.900000000023283,
+                21.099999999976717,
+                22.10000000000582,
+                22.10000000000582
+              ],
+              "p50": 22,
+              "p95": 22.60000000000582
+            },
+            "heapSnapshot": 93272055,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "viewport_1",
+          "details": {
+            "variant": "parameter",
+            "nodes": 51,
+            "sections": 204,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 51,
+            "fullSections": 408,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                2.1000000000058208,
+                2.2999999999883585,
+                2.1000000000058208,
+                2.2000000000116415,
+                2.099999999976717,
+                3.7000000000116415,
+                2.1000000000058208,
+                2.1000000000058208,
+                2.099999999976717,
+                2,
+                1.900000000023283,
+                2.099999999976717,
+                1.900000000023283,
+                1.900000000023283,
+                2,
+                2,
+                2.5,
+                2.099999999976717,
+                2,
+                2,
+                2,
+                2,
+                2.1000000000058208,
+                2,
+                2,
+                2.1000000000058208,
+                2.3999999999941792,
+                2.6000000000058208,
+                3.6000000000058208,
+                3.5,
+                3.2999999999883585,
+                2.6000000000058208,
+                2.1000000000058208,
+                2.1000000000058208,
+                3.099999999976717,
+                3.7000000000116415,
+                3,
+                2.2999999999883585,
+                2.7000000000116415,
+                2
+              ],
+              "p50": 2.1000000000058208,
+              "p95": 3.6000000000058208
+            },
+            "heapSnapshot": 91186989,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "parameter",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                90179
+              ],
+              [
+                "update",
+                90179
+              ],
+              [
+                "delete",
+                90179
+              ]
+            ]
+          }
+        },
+        {
+          "id": "P1a",
+          "details": {
+            "target": 0,
+            "unrelatedSelected": 1,
+            "legacyParity": true,
+            "selectionPreserved": true,
+            "invalidRejectedWithoutMutation": 2,
+            "added": 1,
+            "deleted": 1,
+            "sectionOperations": [
+              [
+                "update",
+                "trainrun",
+                0
+              ],
+              [
+                "update",
+                "trainrun",
+                0
+              ]
+            ],
+            "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+          }
+        },
+        {
+          "id": "P1c",
+          "details": {
+            "candidateTrain": 5,
+            "candidateSections": 2,
+            "odRows": 6,
+            "candidateRenderedNodes": 3,
+            "candidateRenderedSections": 2,
+            "manualFrequency": 0,
+            "dirtyBeforeSave": true,
+            "exportEqualsEdited": true,
+            "roundtripProjectionEqual": true,
+            "operations": 1,
+            "boundary": "browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"
+          }
+        },
+        {
+          "id": "P2",
+          "details": {
+            "domainAndOdBeforeRerouteEqual": true,
+            "styleReplaced": true,
+            "routeChanged": true,
+            "restoredByResettingGlobalTrafficSide": true,
+            "scenarioATrafficSide": "leftHand",
+            "scenarioBTrafficSide": "rightHand",
+            "foreignHighId": 1000000,
+            "newAId": 1000001,
+            "sharedIdCounterObserved": true,
+            "boundary": "two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"
+          }
+        },
+        {
+          "id": "P1b",
+          "details": {
+            "allRows": 20,
+            "pairRows": 2,
+            "explicitTrainruns": 5,
+            "activeTrainruns": 4,
+            "invalidRejected": 4,
+            "emptyExplicitScope": true,
+            "dtoAndUiStateUnchanged": true
+          }
+        }
+      ],
+      "headless": {
+        "document": "undefined",
+        "window": "undefined",
+        "stage": "load actual fixture",
+        "blocked": true,
+        "name": "ReferenceError",
+        "message": "document is not defined",
+        "stack": [
+          "ReferenceError: document is not defined",
+          "    at file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21080:7",
+          "    at Array.forEach (<anonymous>)",
+          "    at NetzgrafikColoringService.generateColors (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21078:48)",
+          "    at NetzgrafikColoringService.generateGlobalStyles (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:21118:10)",
+          "    at DataService.initializeDataServices (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:11363:36)",
+          "    at DataService.loadNetzgrafikDto (file:///home/runner/work/netzgrafik-frontend-research/netzgrafik-frontend-research/baseline/r5-no-browser.mjs:11308:10)"
+        ],
+        "scope": "real Node runtime and service graph, no DOM polyfill"
+      },
+      "patchStats": [
+        "2026-12-12T12:54:12.1402948Z  3 files changed, 53 insertions(+), 21 deletions(-)"
+      ]
+    },
+    "styles": {
+      "jobId": 150639410000,
+      "passed": 723,
+      "groups": [
+        "density",
+        "compound",
+        "business",
+        "remaining",
+        "dependency",
+        "positive",
+        "common",
+        "parameter"
+      ],
+      "executions": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        4
+      ],
+      "rows": [
+        {
+          "id": "styles",
+          "details": {
+            "variant": "styles",
+            "skippedStyles": true,
+            "metadataAndDtoEqual": true,
+            "odEqual": true,
+            "lateStyleInstall": true
+          }
+        },
+        {
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "styles",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                5
+              ],
+              [
+                "update",
+                5
+              ],
+              [
+                "delete",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "viewport_1",
+          "details": {
+            "variant": "styles",
+            "nodes": 51,
+            "sections": 204,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 51,
+            "fullSections": 408,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                3.7999999999883585,
+                3.2000000000116415,
+                4,
+                5,
+                5.399999999965075,
+                4.800000000046566,
+                5.099999999976717,
+                4,
+                2.800000000046566,
+                3.2999999999883585,
+                4.5,
+                4.399999999965075,
+                7.600000000034925,
+                7.7999999999883585,
+                5.5,
+                5.400000000023283,
+                4,
+                4.099999999976717,
+                5,
+                5.2000000000116415,
+                5.2999999999883585,
+                2.800000000046566,
+                2.7999999999883585,
+                3.099999999976717,
+                3.2999999999883585,
+                3.2000000000116415,
+                3.1000000000349246,
+                2.7999999999883585,
+                3.5,
+                3.7000000000116415,
+                4.599999999976717,
+                3.099999999976717,
+                3,
+                3.7000000000116415,
+                5,
+                3.400000000023283,
+                4.7999999999883585,
+                4.2999999999883585,
+                2.7000000000116415,
+                2.7999999999883585
+              ],
+              "p50": 4,
+              "p95": 5.5
+            },
+            "heapSnapshot": 34927492,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "viewport_10",
+          "details": {
+            "variant": "styles",
+            "nodes": 510,
+            "sections": 2040,
+            "work": {
+              "nodes": 4,
+              "connections": 2,
+              "transitions": 2,
+              "notes": 2,
+              "sections": 2,
+              "pk": 10,
+              "post": 12
+            },
+            "fullNodes": 510,
+            "fullSections": 4080,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                24,
+                22.29999999998836,
+                21.79999999998836,
+                20.79999999998836,
+                30,
+                23.400000000023283,
+                23.899999999965075,
+                25.100000000034925,
+                23.599999999976717,
+                23.70000000001164,
+                21.400000000023283,
+                20.29999999998836,
+                21.20000000001164,
+                21.5,
+                27.5,
+                21.699999999953434,
+                21.300000000046566,
+                21.199999999953434,
+                27.70000000001164,
+                29.79999999998836,
+                22.20000000001164,
+                21.899999999965075,
+                21.70000000001164,
+                21.79999999998836,
+                22.5,
+                21.400000000023283,
+                20.29999999998836,
+                21.5,
+                21.29999999998836,
+                21.400000000023283,
+                21.5,
+                25.70000000001164,
+                21.5,
+                21.29999999998836,
+                20.70000000001164,
+                21.699999999953434,
+                22,
+                21.800000000046566,
+                21.899999999965075,
+                21.70000000001164
+              ],
+              "p50": 21.70000000001164,
+              "p95": 27.70000000001164
+            },
+            "heapSnapshot": 123920674,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "P1a",
+          "details": {
+            "target": 0,
+            "unrelatedSelected": 1,
+            "legacyParity": true,
+            "selectionPreserved": true,
+            "invalidRejectedWithoutMutation": 2,
+            "added": 1,
+            "deleted": 1,
+            "sectionOperations": [
+              [
+                "update",
+                "trainrun",
+                0
+              ],
+              [
+                "update",
+                "trainrun",
+                0
+              ]
+            ],
+            "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+          }
+        },
+        {
+          "id": "P1c",
+          "details": {
+            "candidateTrain": 5,
+            "candidateSections": 2,
+            "odRows": 6,
+            "candidateRenderedNodes": 3,
+            "candidateRenderedSections": 2,
+            "manualFrequency": 0,
+            "dirtyBeforeSave": true,
+            "exportEqualsEdited": true,
+            "roundtripProjectionEqual": true,
+            "operations": 1,
+            "boundary": "browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"
+          }
+        },
+        {
+          "id": "P1b",
+          "details": {
+            "allRows": 20,
+            "pairRows": 2,
+            "explicitTrainruns": 5,
+            "activeTrainruns": 4,
+            "invalidRejected": 4,
+            "emptyExplicitScope": true,
+            "dtoAndUiStateUnchanged": true
+          }
+        },
+        {
+          "id": "P2",
+          "details": {
+            "domainAndOdBeforeRerouteEqual": true,
+            "styleReplaced": true,
+            "routeChanged": true,
+            "restoredByResettingGlobalTrafficSide": true,
+            "scenarioATrafficSide": "leftHand",
+            "scenarioBTrafficSide": "rightHand",
+            "foreignHighId": 1000000,
+            "newAId": 1000001,
+            "sharedIdCounterObserved": true,
+            "boundary": "two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"
+          }
+        }
+      ],
+      "headless": {
+        "document": "undefined",
+        "window": "undefined",
+        "stage": "complete",
+        "blocked": false,
+        "nodes": 5,
+        "rows": 20,
+        "candidateRows": 6,
+        "createdSections": 2,
+        "frequencyEdit": true,
+        "reloadODParity": true,
+        "deletedSectionCleanup": true,
+        "scope": "one scenario with explicitly disabled stylesheet installation; no DOM shim; no multi-scenario or general undo guarantee"
+      },
+      "patchStats": [
+        "2026-12-12T12:54:12.7847351Z  5 files changed, 60 insertions(+), 24 deletions(-)"
+      ]
+    },
+    "viewport": {
+      "jobId": 150639410001,
+      "passed": 723,
+      "groups": [
+        "density",
+        "compound",
+        "business",
+        "remaining",
+        "dependency",
+        "positive",
+        "common",
+        "parameter"
+      ],
+      "executions": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        4
+      ],
+      "rows": [
+        {
+          "id": "viewport_1",
+          "details": {
+            "variant": "viewport",
+            "nodes": 51,
+            "sections": 204,
+            "work": {
+              "nodes": 0,
+              "connections": 0,
+              "transitions": 0,
+              "notes": 0,
+              "sections": 0,
+              "pk": 0,
+              "post": 2
+            },
+            "fullNodes": 51,
+            "fullSections": 408,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                2.7000000000116415,
+                2.7999999999883585,
+                2.1000000000058208,
+                1.8999999999941792,
+                2.1000000000058208,
+                2.2999999999883585,
+                1.900000000023283,
+                2.099999999976717,
+                2,
+                2.5,
+                3.900000000023283,
+                2.099999999976717,
+                2,
+                1.8000000000174623,
+                2.1000000000058208,
+                2.3999999999941792,
+                1.8999999999941792,
+                2,
+                2.2000000000116415,
+                2,
+                2.3000000000174623,
+                3.3999999999941792,
+                2.1000000000058208,
+                2.1000000000058208,
+                2.3999999999941792,
+                2.2999999999883585,
+                2,
+                1.8999999999941792,
+                4.800000000017462,
+                3.1999999999825377,
+                4.900000000023283,
+                4.099999999976717,
+                3.900000000023283,
+                4.099999999976717,
+                5.100000000005821,
+                3.6000000000058208,
+                3.7999999999883585,
+                3,
+                2.3999999999941792,
+                1.8000000000174623
+              ],
+              "p50": 2.2999999999883585,
+              "p95": 4.800000000017462
+            },
+            "heapSnapshot": 52388728,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "viewport_10",
+          "details": {
+            "variant": "viewport",
+            "nodes": 510,
+            "sections": 2040,
+            "work": {
+              "nodes": 0,
+              "connections": 0,
+              "transitions": 0,
+              "notes": 0,
+              "sections": 0,
+              "pk": 0,
+              "post": 2
+            },
+            "fullNodes": 510,
+            "fullSections": 4080,
+            "visibleNodes": 2,
+            "visibleSections": 10,
+            "dtoUnchangedOnZoom": true,
+            "legacyProjectionEqual": true,
+            "zoomTiming": {
+              "samples": [
+                17.5,
+                18.39999999999418,
+                18.5,
+                17.5,
+                18.60000000000582,
+                18.099999999976717,
+                17.900000000023283,
+                18,
+                18.39999999999418,
+                18,
+                16.89999999999418,
+                17.79999999998836,
+                17.900000000023283,
+                17.89999999999418,
+                16.699999999982538,
+                17.70000000001164,
+                17.89999999999418,
+                16.800000000017462,
+                17.699999999982538,
+                17.70000000001164,
+                18.89999999999418,
+                17,
+                18.5,
+                18,
+                17.89999999999418,
+                16.800000000017462,
+                17.89999999999418,
+                17.89999999999418,
+                17,
+                18.20000000001164,
+                18,
+                17.89999999999418,
+                17.60000000000582,
+                17.79999999998836,
+                18,
+                16.89999999999418,
+                18.10000000000582,
+                18.10000000000582,
+                17.699999999982538,
+                17
+              ],
+              "p50": 17.89999999999418,
+              "p95": 18.5
+            },
+            "heapSnapshot": 146518483,
+            "scope": "sync zoom handler, spy overhead on post/PK, no input-to-paint or retained heap proof"
+          }
+        },
+        {
+          "id": "styles",
+          "details": {
+            "variant": "viewport",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "viewport",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                90179
+              ],
+              [
+                "update",
+                90179
+              ],
+              [
+                "delete",
+                90179
+              ]
+            ]
+          }
+        },
+        {
+          "id": "P2",
+          "details": {
+            "domainAndOdBeforeRerouteEqual": true,
+            "styleReplaced": true,
+            "routeChanged": true,
+            "restoredByResettingGlobalTrafficSide": true,
+            "scenarioATrafficSide": "leftHand",
+            "scenarioBTrafficSide": "rightHand",
+            "foreignHighId": 1000000,
+            "newAId": 1000001,
+            "sharedIdCounterObserved": true,
+            "boundary": "two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"
+          }
+        },
+        {
+          "id": "P1c",
+          "details": {
+            "candidateTrain": 5,
+            "candidateSections": 2,
+            "odRows": 6,
+            "candidateRenderedNodes": 3,
+            "candidateRenderedSections": 2,
+            "manualFrequency": 0,
+            "dirtyBeforeSave": true,
+            "exportEqualsEdited": true,
+            "roundtripProjectionEqual": true,
+            "operations": 1,
+            "boundary": "browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"
+          }
+        },
+        {
+          "id": "P1b",
+          "details": {
+            "allRows": 20,
+            "pairRows": 2,
+            "explicitTrainruns": 5,
+            "activeTrainruns": 4,
+            "invalidRejected": 4,
+            "emptyExplicitScope": true,
+            "dtoAndUiStateUnchanged": true
+          }
+        },
+        {
+          "id": "P1a",
+          "details": {
+            "target": 0,
+            "unrelatedSelected": 1,
+            "legacyParity": true,
+            "selectionPreserved": true,
+            "invalidRejectedWithoutMutation": 2,
+            "added": 1,
+            "deleted": 1,
+            "sectionOperations": [
+              [
+                "update",
+                "trainrun",
+                0
+              ],
+              [
+                "update",
+                "trainrun",
+                0
+              ]
+            ],
+            "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+          }
+        }
+      ],
+      "headless": null,
+      "patchStats": [
+        "2026-12-12T12:54:10.4871703Z  5 files changed, 75 insertions(+), 23 deletions(-)"
+      ]
+    }
+  }
+}
