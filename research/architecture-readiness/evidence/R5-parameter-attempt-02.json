@@ -1,0 +1,86 @@
+{
+  "runId": 48943233696,
+  "jobId": 150533026399,
+  "browser": {
+    "passed": 4,
+    "total": 4,
+    "rows": [
+      {
+        "id": "P1a",
+        "details": {
+          "target": 0,
+          "unrelatedSelected": 1,
+          "legacyParity": true,
+          "selectionPreserved": true,
+          "invalidRejectedWithoutMutation": 2,
+          "added": 1,
+          "deleted": 1,
+          "sectionOperations": [
+            [
+              "update",
+              "trainrun",
+              0
+            ],
+            [
+              "update",
+              "trainrun",
+              0
+            ]
+          ],
+          "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+        }
+      },
+      {
+        "id": "P2",
+        "details": {
+          "domainAndOdBeforeRerouteEqual": true,
+          "styleReplaced": true,
+          "routeChanged": true,
+          "restoredByResettingGlobalTrafficSide": true,
+          "scenarioATrafficSide": "leftHand",
+          "scenarioBTrafficSide": "rightHand",
+          "foreignHighId": 1000000,
+          "newAId": 1000001,
+          "sharedIdCounterObserved": true,
+          "boundary": "two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"
+        }
+      },
+      {
+        "id": "P1b",
+        "details": {
+          "allRows": 20,
+          "pairRows": 2,
+          "explicitTrainruns": 5,
+          "activeTrainruns": 4,
+          "invalidRejected": 4,
+          "emptyExplicitScope": true,
+          "dtoAndUiStateUnchanged": true
+        }
+      },
+      {
+        "id": "P1c",
+        "details": {
+          "candidateTrain": 5,
+          "candidateSections": 2,
+          "odRows": 6,
+          "candidateRenderedNodes": 3,
+          "candidateRenderedSections": 2,
+          "manualFrequency": 0,
+          "dirtyBeforeSave": true,
+          "exportEqualsEdited": true,
+          "roundtripProjectionEqual": true,
+          "operations": 1,
+          "boundary": "browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"
+        }
+      }
+    ]
+  },
+  "headless": {
+    "status": "FAIL",
+    "stage": "module evaluation before probe body",
+    "error": "ReferenceError: location is not defined",
+    "source": "src/environments/environment.ts:16",
+    "scope": "default local environment, not standalone"
+  },
+  "fullWorkflow": "failure"
+}
