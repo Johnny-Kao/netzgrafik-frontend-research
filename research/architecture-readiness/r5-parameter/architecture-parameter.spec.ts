@@ -80,7 +80,7 @@ function mount(s:S){
   controller.init();
   const importer=new NetzgrafikImportService(data,node,train,section,s.resource,filter,ui,s.logger);
   const tools=new EditorToolsViewComponent(data,train,node,filter,ui,base,s.labels,s.logger,versions,cull,lod,s.od,importer);
-  return {controller,svg,ui,importer,tools,destroy:()=>{controller.ngOnDestroy();cull.ngOnDestroy();lod.ngOnDestroy();ui.ngOnDestroy();pk.ngOnDestroy();root.remove();}};
+  return {controller,svg,ui,importer,tools,fullRender:()=>{lod.disableLevelOfDetailRendering();cull.onViewportChangeUpdateRendering(false);},destroy:()=>{controller.ngOnDestroy();cull.ngOnDestroy();lod.ngOnDestroy();ui.ngOnDestroy();pk.ngOnDestroy();root.remove();}};
 }
 function validate(d:NetzgrafikDto){
   const nodes=new Map(d.nodes.map(n=>[n.id,n])),sections=new Map(d.trainrunSections.map(s=>[s.id,s])),trains=new Set(d.trainruns.map(t=>t.id)),resources=new Set(d.resources.map(r=>r.id));
@@ -99,6 +99,9 @@ function validate(d:NetzgrafikDto){
 const projection=(d:NetzgrafikDto)=>({trains:d.trainruns.map(t=>({...t})).sort((a,b)=>a.id-b.id),sections:d.trainrunSections.map(s=>({trainrunId:s.trainrunId,source:s.sourceNodeId,target:s.targetNodeId,sourceArrival:s.sourceArrival,sourceDeparture:s.sourceDeparture,targetArrival:s.targetArrival,targetDeparture:s.targetDeparture,travelTime:s.travelTime,backwardTravelTime:s.backwardTravelTime,numberOfStops:s.numberOfStops,sourceSymmetry:s.sourceSymmetry,targetSymmetry:s.targetSymmetry})).sort((a,b)=>a.trainrunId-b.trainrunId||a.source-b.source||a.target-b.target),
  nodes:d.nodes.map(n=>({id:n.id,ports:n.ports.map(p=>{const s=d.trainrunSections.find(s=>s.id===p.trainrunSectionId)!;return [s.trainrunId,s.sourceNodeId,s.targetNodeId]}).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),
  transitions:n.transitions.map(t=>[t.port1Id,t.port2Id].map(id=>{const p=n.ports.find(p=>p.id===id)!;const s=d.trainrunSections.find(s=>s.id===p.trainrunSectionId)!;return [s.trainrunId,s.sourceNodeId,s.targetNodeId]}).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))})).sort((a,b)=>a.id-b.id)});
+// JSON contract omits undefined properties; retain full serialized fields, including warnings when present.
+const jsonDto=(d:NetzgrafikDto):NetzgrafikDto=>JSON.parse(JSON.stringify(d));
+const filterState=(s:S)=>{const {id:copyId,...attributes}=s.filter.getActiveFilterSetting().getDto();return {activeId:s.filter.getActiveFilterSettingId(),attributes,override:s.filter.isTemporaryDisableFilteringOfItemsInViewEnabled(),emptyOverride:s.filter.isTemporaryEmptyAndNonStopFilteringSwitchedOff()};};
 const selection=(s:S)=>({train:s.train.getSelectedTrainrun()?.getId(),section:s.section.getSelectedTrainrunSection()?.getId(),nodes:s.node.getSelectedNodes().map(n=>n.getId())});
 const log=(id:string,details:any)=>console.log("R5_PARAMETER "+JSON.stringify({id,details}));
 
@@ -146,13 +149,13 @@ describe("R5 parameter-first prototypes",()=>{
      const pairQuery={...query,nodeIds:ids.slice(0,2)};expect(s.od.originDestinationData(pairQuery)).toEqual(pair);
      s.node.unselectAllNodes();s.node.selectNode(ids.at(-1)!,false);
      s.filter.disableFilterTrainrunCategory(s.train.getVisibleTrainruns()[0].getTrainrunCategory());
-     const savedSelection=selection(s),savedFilter=s.filter.getActiveFilterSetting().getDto(),before=s.read();
+     const savedSelection=selection(s),savedFilter=filterState(s),before=s.read();
      expect(s.train.getVisibleTrainruns().length).toBeLessThan(trains.length);
      expect(s.od.originDestinationData(query)).toEqual(native);expect(s.od.originDestinationData(pairQuery)).toEqual(pair);
      expect(s.od.originDestinationData({...query,nodeIds:[]})).toEqual([]);
      const noTrains=s.od.originDestinationData({...query,trainrunIds:[]});expect(noTrains.length).toBe(native.length);expect(noTrains.every(r=>!r.found)).toBeTrue();
      for(const invalid of [{...query,nodeIds:[-1]},{...query,trainrunIds:[-1]},{...query,nodeIds:[ids[0],ids[0]]},{...query,connectionPenalty:NaN}])expect(()=>s.od.originDestinationData(invalid)).toThrow();
-     expect(s.read()).toEqual(before);expect(selection(s)).toEqual(savedSelection);expect(s.filter.getActiveFilterSetting().getDto()).toEqual(savedFilter);
+     expect(s.read()).toEqual(before);expect(selection(s)).toEqual(savedSelection);expect(filterState(s)).toEqual(savedFilter);
      log("P1b",{allRows:native.length,pairRows:pair.length,explicitTrainruns:trains.length,activeTrainruns:s.train.getVisibleTrainruns().length,invalidRejected:4,emptyExplicitScope:true,dtoAndUiStateUnchanged:true});
    }finally{s.destroy();}
  });
@@ -173,8 +176,13 @@ describe("R5 parameter-first prototypes",()=>{
      const sourceRows=source.od.originDestinationData(q);expect(sourceRows.length).toBe(6);expect(sourceRows.every(r=>r.found)).toBeTrue();
      review.data.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());ui=mount(review);
      expect(ui.importer.importNetzgrafikJson(JSON.stringify(candidate))).toBeTrue();
-     await wait(420);validate(review.read());expect(projection(review.read())).toEqual(projection(candidate));expect(review.od.originDestinationData(q)).toEqual(sourceRows);
-     expect(ui.svg.querySelectorAll("*").length).toBeGreaterThan(0);
+     await wait(420);validate(review.read());expect(projection(jsonDto(review.read()))).toEqual(projection(jsonDto(candidate)));expect(review.od.originDestinationData(q)).toEqual(sourceRows);
+     ui.fullRender();
+     const renderedNodes=new Set(Array.from(ui.svg.querySelectorAll(T.NODE_ROOT_DOM_REF)).map(e=>(e as any).__data__?.node?.getId()));
+     const renderedSections=new Set(Array.from(ui.svg.querySelectorAll(T.EDGE_LINE_DOM_REF)).map(e=>(e as any).__data__?.trainrunSection?.getId()));
+     const plannedSections=candidate.trainrunSections.filter(x=>x.trainrunId===tid).map(x=>x.id);
+     for(const n of nodes)expect(renderedNodes.has(n.getId())).toBeTrue();
+     for(const id of plannedSections)expect(renderedSections.has(id)).toBeTrue();
      review.versions.loadNetzgrafikDTO(review.read());await wait(420);
      const pre=review.read();review.train.setTrainrunAsSelected(tid);
      const tr=review.train.getTrainrunFromId(tid),freq=review.data.getTrainrunFrequencies().find(f=>f.id!==tr.getTrainrunFrequency().id)!;
@@ -185,10 +193,10 @@ describe("R5 parameter-first prototypes",()=>{
        const edited=review.read();expect(edited).not.toEqual(pre);validate(edited);
        const blobs:Blob[]=[];const native=URL.createObjectURL.bind(URL);spyOn(URL,"createObjectURL").and.callFake((o:Blob|MediaSource)=>{if(o instanceof Blob)blobs.push(o);return native(o)});spyOn(HTMLAnchorElement.prototype,"click").and.stub();
        ui.tools.onSave();const exported=JSON.parse(await blobs.find(b=>b.type==="application/json")!.text()) as NetzgrafikDto;
-       expect(exported).toEqual(edited);
+       expect(exported).toEqual(jsonDto(edited));
        const editedRows=review.od.originDestinationData(q);review.versions.loadNetzgrafikDTO(exported);await wait(420);validate(review.read());
-       expect(projection(review.read())).toEqual(projection(edited));expect(review.od.originDestinationData(q)).toEqual(editedRows);expect(dirty.at(-1)).toBeFalse();
-       log("P1c",{candidateTrain:tid,candidateSections:2,odRows:sourceRows.length,svgElements:ui.svg.querySelectorAll("*").length,manualFrequency:freq.id,dirtyBeforeSave:true,exportEqualsEdited:true,roundtripProjectionEqual:true,operations:events.length,boundary:"browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"});
+       expect(projection(jsonDto(review.read()))).toEqual(projection(jsonDto(edited)));expect(review.od.originDestinationData(q)).toEqual(editedRows);expect(dirty.at(-1)).toBeFalse();
+       log("P1c",{candidateTrain:tid,candidateSections:2,odRows:sourceRows.length,candidateRenderedNodes:nodes.filter(n=>renderedNodes.has(n.getId())).length,candidateRenderedSections:plannedSections.filter(id=>renderedSections.has(id)).length,manualFrequency:freq.id,dirtyBeforeSave:true,exportEqualsEdited:true,roundtripProjectionEqual:true,operations:events.length,boundary:"browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"});
      }finally{sub.unsubscribe();ds.unsubscribe();}
    }finally{ui?.destroy();review.destroy();source.destroy();}
  },30000);
@@ -205,9 +213,11 @@ describe("R5 parameter-first prototypes",()=>{
      const styleReplaced=styles.some(x=>!document.adoptedStyleSheets.includes(x));
      sec.routeEdgeAndPlaceText();const afterOther=JSON.stringify(sec.getDto().path);
      const routeChanged=left!==afterOther;
+     expect(routeChanged).toBeTrue();expect(styleReplaced).toBeTrue();
+     a.data.setTrafficSide("leftHand");sec.routeEdgeAndPlaceText();expect(JSON.stringify(sec.getDto().path)).toEqual(left);
      const newA=a.node.addNodeWithPosition(7000,7000,"A_ONLY","A only");expect(b.node.getNodes().some(n=>n.getBetriebspunktName()==="A_ONLY")).toBeFalse();
      validate(a.read());validate(b.read());
-     log("P2",{domainAndOdBeforeRerouteEqual:true,styleReplaced,routeChanged,scenarioATrafficSide:a.data.getTrafficSide(),scenarioBTrafficSide:b.data.getTrafficSide(),foreignHighId:high,newAId:newA.getId(),sharedIdCounterObserved:newA.getId()>high,boundary:"two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"});
+     log("P2",{domainAndOdBeforeRerouteEqual:true,styleReplaced,routeChanged,restoredByResettingGlobalTrafficSide:true,scenarioATrafficSide:a.data.getTrafficSide(),scenarioBTrafficSide:b.data.getTrafficSide(),foreignHighId:high,newAId:newA.getId(),sharedIdCounterObserved:newA.getId()>high,boundary:"two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"});
    }finally{a.destroy();b.destroy();}
  });
 });
