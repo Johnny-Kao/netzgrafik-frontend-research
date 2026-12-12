@@ -46,3 +46,7 @@ C. Decision:
 ## Revised scope — principles-led, not PR-led
 
 Follow [R4 engineering principles](R4-engineering-principles.md) where they supersede the initial shortlist. A0 can be independently assessed regardless of #1522/#654 WIP; A1 is only an external control. Add P1 (existing service signatures vs minimal explicit parameterized seam) and P2 (add/update/delete lifecycle and change-impact test). Require GUI/programmatic parity, explicit target independent of unrelated selection/viewport, operation-specific validation, reference cleanup, undo/dirty/host contract, and scenario context isolation where feasible. Separate unmounted UI from actual headless runtime. Compare real code/change footprint and hidden coupling; no automatic full rewrite, generic command bus or AI implementation. Batch representative tests, retain all unresolved gates, no production or upstream action.
+
+## Parameter-first planning workflow
+
+See [R4 parameter-first planning](R4-parameter-first-planning.md). Compare DTO-first existing editor, explicit domain seam, and browser-independent core feasibility. P1a explicit train target for section creation, P1b explicit OD query scope, P1c candidate DTO/manual edit roundtrip, P2 isolated lifecycle and no-document feasibility. Maintain distinct planning request, operation parameters and actual scenario DTO. No optimizer/AI or full rewrite implied; no new CI started.
