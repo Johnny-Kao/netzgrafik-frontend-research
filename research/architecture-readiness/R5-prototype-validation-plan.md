@@ -42,3 +42,7 @@ C. Decision:
 - If B1 is correct but cost/usage benefit negligible, retain B0/accepted upstream improvements, no broadened refactor. B2 only after independent positive benefit evidence and sufficient SG oracle.
 - If remaining repeated dependency ambiguity demonstrably prevents substantial improvement, compare C limited prototype; D only with concrete product requirements (not speculative AI).
 - R5 passing subset is not R6 migration authorization or upstream PR gate. R6 requires selected candidate review, rebase against then-current upstream, full changed-surface tests, compatibility/deprecation plan, and user decision.
+
+## Revised scope — principles-led, not PR-led
+
+Follow [R4 engineering principles](R4-engineering-principles.md) where they supersede the initial shortlist. A0 can be independently assessed regardless of #1522/#654 WIP; A1 is only an external control. Add P1 (existing service signatures vs minimal explicit parameterized seam) and P2 (add/update/delete lifecycle and change-impact test). Require GUI/programmatic parity, explicit target independent of unrelated selection/viewport, operation-specific validation, reference cleanup, undo/dirty/host contract, and scenario context isolation where feasible. Separate unmounted UI from actual headless runtime. Compare real code/change footprint and hidden coupling; no automatic full rewrite, generic command bus or AI implementation. Batch representative tests, retain all unresolved gates, no production or upstream action.
