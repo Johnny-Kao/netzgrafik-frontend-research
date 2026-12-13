@@ -1,0 +1,1286 @@
+{
+  "run": 49062517997,
+  "commit": "d8588af4b0e74e95c100fd1670059d08b2705222",
+  "jobs": {
+    "section": {
+      "id": 150917211969,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        2
+      ],
+      "total": 721,
+      "diff": [
+        2,
+        33,
+        17
+      ],
+      "metrics": [],
+      "details": [
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "section",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "section",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                5
+              ],
+              [
+                "update",
+                5
+              ],
+              [
+                "delete",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "R6_new_train",
+          "details": {
+            "explicit": true,
+            "selectionPreserved": true,
+            "deleteCleanup": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P1a",
+          "details": {
+            "target": 0,
+            "unrelatedSelected": 1,
+            "legacyParity": true,
+            "selectionPreserved": true,
+            "invalidRejectedWithoutMutation": 2,
+            "added": 1,
+            "deleted": 1,
+            "sectionOperations": [
+              [
+                "update",
+                "trainrun",
+                0
+              ],
+              [
+                "update",
+                "trainrun",
+                0
+              ]
+            ],
+            "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+          }
+        }
+      ]
+    },
+    "combined": {
+      "id": 150917212020,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        4,
+        4
+      ],
+      "total": 727,
+      "diff": [
+        7,
+        85,
+        26
+      ],
+      "metrics": [],
+      "details": [
+        {
+          "type": "R5_HEADLESS_UNDO",
+          "blocked": false,
+          "restored": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "combined",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                5
+              ],
+              [
+                "update",
+                5
+              ],
+              [
+                "delete",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 0,
+            "connections": 0,
+            "transitions": 0,
+            "notes": 0,
+            "sections": 0,
+            "pk": 0,
+            "post": 2
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "combined",
+            "skippedStyles": true,
+            "metadataAndDtoEqual": true,
+            "odEqual": true,
+            "lateStyleInstall": true
+          }
+        },
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 0,
+            "connections": 0,
+            "transitions": 0,
+            "notes": 0,
+            "sections": 0,
+            "pk": 0,
+            "post": 2
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P2",
+          "details": {
+            "domainAndOdBeforeRerouteEqual": true,
+            "styleReplaced": true,
+            "routeChanged": true,
+            "restoredByResettingGlobalTrafficSide": true,
+            "scenarioATrafficSide": "leftHand",
+            "scenarioBTrafficSide": "rightHand",
+            "foreignHighId": 1000000,
+            "newAId": 1000001,
+            "sharedIdCounterObserved": true,
+            "boundary": "two independent service graphs in same browser, no DOM mounted, characterize global state rather than assert full isolation"
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P1c",
+          "details": {
+            "candidateTrain": 5,
+            "candidateSections": 2,
+            "odRows": 6,
+            "candidateRenderedNodes": 3,
+            "candidateRenderedSections": 2,
+            "manualFrequency": 0,
+            "dirtyBeforeSave": true,
+            "exportEqualsEdited": true,
+            "roundtripProjectionEqual": true,
+            "operations": 1,
+            "boundary": "browser without mounted UI for generation; actual import/controller and UI handler, not full dialog clicks, JSON local download"
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P1b",
+          "details": {
+            "allRows": 20,
+            "pairRows": 2,
+            "explicitTrainruns": 5,
+            "activeTrainruns": 4,
+            "invalidRejected": 4,
+            "emptyExplicitScope": true,
+            "dtoAndUiStateUnchanged": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P1a",
+          "details": {
+            "target": 0,
+            "unrelatedSelected": 1,
+            "legacyParity": true,
+            "selectionPreserved": true,
+            "invalidRejectedWithoutMutation": 2,
+            "added": 1,
+            "deleted": 1,
+            "sectionOperations": [
+              [
+                "update",
+                "trainrun",
+                0
+              ],
+              [
+                "update",
+                "trainrun",
+                0
+              ]
+            ],
+            "scope": "semantic topology/time and operation parity, generated IDs/geometry not required identical"
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_1",
+          "details": {
+            "variant": "combined",
+            "nodes": 51,
+            "sections": 204,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_10",
+          "details": {
+            "variant": "combined",
+            "nodes": 510,
+            "sections": 2040,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "failure_cleanup",
+          "details": {
+            "variant": "combined",
+            "invalidInputs": 4,
+            "mutationOnRejection": false,
+            "lastSectionAndTrainRemoved": true,
+            "referenceIntegrity": true,
+            "scope": "validation-before-mutation, not arbitrary mid-operation rollback"
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "cross_runtime",
+          "details": {
+            "variant": "combined",
+            "actualNodeArtifact": true,
+            "renderedCandidateNodes": 3,
+            "renderedCandidateSections": 2,
+            "manualEdit": true,
+            "saveParity": true,
+            "undoParity": true,
+            "reloadParity": true,
+            "svgBytes": 153164,
+            "pngBytes": 391961,
+            "pngDimensions": [
+              4768,
+              3484
+            ]
+          }
+        }
+      ]
+    },
+    "baseline": {
+      "id": 150917211979,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        2
+      ],
+      "total": 721,
+      "diff": null,
+      "metrics": [],
+      "details": [
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "baseline",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                179
+              ],
+              [
+                "update",
+                179
+              ],
+              [
+                "delete",
+                179
+              ]
+            ]
+          }
+        },
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "baseline",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_10",
+          "details": {
+            "variant": "baseline",
+            "nodes": 510,
+            "sections": 2040,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_1",
+          "details": {
+            "variant": "baseline",
+            "nodes": 51,
+            "sections": 204,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        }
+      ]
+    },
+    "viewport": {
+      "id": 150917212023,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        2
+      ],
+      "total": 721,
+      "diff": [
+        2,
+        22,
+        2
+      ],
+      "metrics": [],
+      "details": [
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 0,
+            "connections": 0,
+            "transitions": 0,
+            "notes": 0,
+            "sections": 0,
+            "pk": 0,
+            "post": 2
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "viewport",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                179
+              ],
+              [
+                "update",
+                179
+              ],
+              [
+                "delete",
+                179
+              ]
+            ]
+          }
+        },
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 0,
+            "connections": 0,
+            "transitions": 0,
+            "notes": 0,
+            "sections": 0,
+            "pk": 0,
+            "post": 2
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "viewport",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_10",
+          "details": {
+            "variant": "viewport",
+            "nodes": 510,
+            "sections": 2040,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "gestures_1",
+          "details": {
+            "variant": "viewport",
+            "nodes": 51,
+            "sections": 204,
+            "actualWheel": true,
+            "actualPan": true,
+            "postExportMode": true,
+            "svgProjectionParity": true,
+            "pkParity": true,
+            "pkPositiveControl": true,
+            "selectionAndDtoUnchangedDuringGestures": true
+          }
+        }
+      ]
+    },
+    "styles": {
+      "id": 150917212054,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        1
+      ],
+      "total": 720,
+      "diff": [
+        2,
+        10,
+        3
+      ],
+      "metrics": [],
+      "details": [
+        {
+          "type": "R6_STYLES_NODE",
+          "noDocument": true,
+          "nativeOD": true,
+          "reload": true
+        },
+        {
+          "type": "R5_HEADLESS_UNDO",
+          "blocked": false,
+          "restored": true
+        },
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "styles",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                90179
+              ],
+              [
+                "update",
+                90179
+              ],
+              [
+                "delete",
+                90179
+              ]
+            ]
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "styles",
+            "skippedStyles": true,
+            "metadataAndDtoEqual": true,
+            "odEqual": true,
+            "lateStyleInstall": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "R6_style_policy",
+          "details": {
+            "reload": true,
+            "reenable": true,
+            "dtoParity": true
+          }
+        }
+      ]
+    },
+    "od": {
+      "id": 150917212141,
+      "counts": [
+        670,
+        3,
+        3,
+        18,
+        9,
+        5,
+        7,
+        4,
+        1
+      ],
+      "total": 720,
+      "diff": [
+        1,
+        20,
+        4
+      ],
+      "metrics": [],
+      "details": [
+        {
+          "id": "viewport_10",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "id": "viewport_1",
+          "work": {
+            "nodes": 4,
+            "connections": 2,
+            "transitions": 2,
+            "notes": 2,
+            "sections": 2,
+            "pk": 10,
+            "post": 12
+          },
+          "dtoUnchanged": true,
+          "legacyProjectionEqual": true
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "node_lifecycle",
+          "details": {
+            "variant": "od",
+            "createUpdateUndoDelete": true,
+            "nodeCountRestored": true,
+            "resourceStillPresent": false,
+            "operations": [
+              [
+                "create",
+                90179
+              ],
+              [
+                "update",
+                90179
+              ],
+              [
+                "delete",
+                90179
+              ]
+            ]
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "styles",
+          "details": {
+            "variant": "od",
+            "defaultLoadParity": true
+          }
+        },
+        {
+          "type": "R5_PARAMETER",
+          "id": "P1b",
+          "details": {
+            "allRows": 20,
+            "pairRows": 2,
+            "explicitTrainruns": 5,
+            "activeTrainruns": 4,
+            "invalidRejected": 4,
+            "emptyExplicitScope": true,
+            "dtoAndUiStateUnchanged": true
+          }
+        }
+      ]
+    },
+    "forward": {
+      "id": 150917212066,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "diff": null,
+      "metrics": [
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 10.9,
+          "p95": 16,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 21.2,
+          "p95": 22.5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 31.2,
+          "p95": 32.2,
+          "frameP95": 33.3
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 16.8,
+          "p95": 19.5,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 11.4,
+          "p95": 13.4,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.1,
+          "p95": 1.2,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.2,
+          "p95": 4,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 3.6,
+          "p95": 4.3,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 3.4,
+          "p95": 4.4,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.5,
+          "p95": 3.1,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.6,
+          "p95": 2.5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.4,
+          "p95": 4.9,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 3.5,
+          "p95": 5.3,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 3.6,
+          "p95": 5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.6,
+          "p95": 5.2,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 9.8,
+          "p95": 10.3,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 19.5,
+          "p95": 23.1,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 28.2,
+          "p95": 29,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 16.5,
+          "p95": 19,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 11.2,
+          "p95": 13.2,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.6,
+          "p95": 2.7,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.2,
+          "p95": 4.7,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 3.5,
+          "p95": 5.3,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 4,
+          "p95": 5.5,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.8,
+          "p95": 4.9,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 10.1,
+          "p95": 10.9,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 20,
+          "p95": 21.7,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 29.5,
+          "p95": 30.6,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 18.4,
+          "p95": 20,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 11.5,
+          "p95": 12.2,
+          "frameP95": 16.8
+        }
+      ],
+      "details": []
+    },
+    "reverse": {
+      "id": 150917211737,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "diff": null,
+      "metrics": [
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 11.9,
+          "p95": 16.4,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 22.3,
+          "p95": 23.6,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 33.1,
+          "p95": 35.1,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 20.1,
+          "p95": 30.3,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 12.7,
+          "p95": 13.1,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.3,
+          "p95": 1.8,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.1,
+          "p95": 3.8,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 3.8,
+          "p95": 4.8,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 4.4,
+          "p95": 5.9,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "combined",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.8,
+          "p95": 3.8,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 10.9,
+          "p95": 16.5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 21.4,
+          "p95": 22.8,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 31.8,
+          "p95": 37.1,
+          "frameP95": 33.3
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 19.5,
+          "p95": 23.9,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 12.6,
+          "p95": 17.5,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.4,
+          "p95": 2.1,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.1,
+          "p95": 4.1,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 3.8,
+          "p95": 4.5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 4.4,
+          "p95": 5.3,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "viewport",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.9,
+          "p95": 4,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "viewport",
+          "p50": 11,
+          "p95": 15,
+          "frameP95": 33.3
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "wheel",
+          "p50": 22.5,
+          "p95": 24.1,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "pan",
+          "p50": 34.2,
+          "p95": 42,
+          "frameP95": 33.4
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "selection",
+          "p50": 18.7,
+          "p95": 23.2,
+          "frameP95": 33.3
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_10x",
+          "name": "arrows",
+          "p50": 12.1,
+          "p95": 12.5,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "viewport",
+          "p50": 1.3,
+          "p95": 1.4,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "wheel",
+          "p50": 3.7,
+          "p95": 4.7,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "pan",
+          "p50": 4.4,
+          "p95": 4.6,
+          "frameP95": 16.7
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "selection",
+          "p50": 4.5,
+          "p95": 4.7,
+          "frameP95": 16.8
+        },
+        {
+          "variant": "baseline",
+          "dataset": "demo_1x",
+          "name": "arrows",
+          "p50": 2.8,
+          "p95": 3,
+          "frameP95": 16.7
+        }
+      ],
+      "details": []
+    }
+  }
+}
