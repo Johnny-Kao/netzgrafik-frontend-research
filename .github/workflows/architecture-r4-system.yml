@@ -1,0 +1,51 @@
+name: Architecture R4 whole system inventory
+on:
+  push:
+    branches: [research/architecture-readiness]
+    paths:
+      - '.github/workflows/architecture-r4-system.yml'
+      - 'research/architecture-readiness/r4-system/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-r4-system-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-backend
+          ref: a103a56ebb6943e037fae2dc7f01941c9d4d129b
+          path: backend
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: npm
+          cache-dependency-path: baseline/package-lock.json
+      - name: Install pinned frontend dependencies
+        working-directory: baseline
+        run: npm clean-install
+      - name: Index full tracked source and existing research evidence
+        run: node --max-old-space-size=6144 research/research/architecture-readiness/r4-system/inventory.mjs baseline backend research r4-evidence
+      - name: Upload whole-system inventory
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r4-system-inventory
+          path: r4-evidence/
+          if-no-files-found: warn
