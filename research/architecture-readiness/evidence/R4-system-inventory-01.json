@@ -1,0 +1,384 @@
+{
+  "runId": 49060352385,
+  "jobId": 150910210036,
+  "commit": "a3adbfa853c9b8ad4423ee2b857eb772e510f485",
+  "conclusion": "success",
+  "artifact": {
+    "id": 16652968055,
+    "url": "https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/49060352385/artifacts/16652968055"
+  },
+  "note": "Parsed console summary; import cycle file lists and cross-module matrices are deliberately truncated by inventory.mjs logging. Full lists and site-level records are in artifact; no runtime correctness or architecture sign-off. The sourceTs definition includes src/test.ts, generated API and any non-spec TS matched by the script; not strictly production LOC.",
+  "summary": {
+    "frontSha": "60d1b71a9cdd9f84dc0b4e58f5da68744a49e59d",
+    "backSha": "a103a56ebb6943e037fae2dc7f01941c9d4d129b",
+    "typescript": "6.0.3",
+    "frontendTrackedFiles": 646,
+    "backendTrackedFiles": 101,
+    "sourceTs": 272,
+    "sourceHtml": 79,
+    "backendMainFiles": 43,
+    "frontendTestTs": 72,
+    "modules": {
+      "src/app/streckengrafik": 52,
+      "src/app/api": 24,
+      "src/app/services/data": 18,
+      "src/app/services/util": 18,
+      "src/app/view/dialogs": 17,
+      "src/app/view/editor-main-view": 17,
+      "src/app/models": 14,
+      "src/app/view/variant": 13,
+      "src/app/view/themes": 11,
+      "src/app/utils": 10,
+      "src/app/perlenkette": 9,
+      "src/app/services/ui": 5,
+      "src/app/logger": 4,
+      "src/app/services/analytics": 4,
+      "src/app/view/project": 4,
+      "src/app/view/util": 4,
+      "src/app/core": 3,
+      "src/app/view/editor-search-view": 3,
+      "src/app/data-structures": 2,
+      "src/app/view/card-grid": 2,
+      "src/app/view/editor-edit-tools-view-component": 2,
+      "src/app/view/editor-filter-view": 2,
+      "src/app/view/editor-menu": 2,
+      "src/app/view/editor-side-view": 2,
+      "src/app/view/filter-main-side-view": 2,
+      "src/app/view/knoten-auslastung-view": 2,
+      "src/app/view/slots-view": 2,
+      "src/app/app-routing.module.ts": 1,
+      "src/app/app.component.ts": 1,
+      "src/app/app.interface.ts": 1,
+      "src/app/app.module.ts": 1,
+      "src/app/netzgrafik-application": 1,
+      "src/app/sample-netzgrafik": 1,
+      "src/app/services/auth": 1,
+      "src/app/view/action-menu": 1,
+      "src/app/view/column-layout": 1,
+      "src/app/view/editor-properties-view-component": 1,
+      "src/app/view/editor-tools-view-component": 1,
+      "src/app/view/error-view": 1,
+      "src/app/view/language-selector": 1,
+      "src/app/view/navigation-bar": 1,
+      "src/app/view/page-layout": 1,
+      "src/app/view/rastering": 1,
+      "src/app/view/toggle-switch-button": 1,
+      "src/environments/environment.model.ts": 1,
+      "src/environments/environment.standalone.ts": 1,
+      "src/environments/environment.standalonedemo.ts": 1,
+      "src/environments/environment.ts": 1,
+      "src/main.ts": 1,
+      "src/test.ts": 1,
+      "src/types.ts": 1
+    },
+    "declarations": 5046,
+    "calls": {
+      "project": 10561,
+      "external-or-library": 6128,
+      "unresolved": 35
+    },
+    "fieldAccess": {
+      "read": 21985,
+      "write": 1451,
+      "possible-mutator-call": 589,
+      "read-write": 66
+    },
+    "eventSites": {
+      "pipe": 201,
+      "subscribe": 197,
+      "next": 180,
+      "takeUntil": 175,
+      "emit": 71,
+      "combineLatest": 4,
+      "debounceTime": 4,
+      "merge": 2,
+      "distinctUntilChanged": 1
+    },
+    "browserReferences": 100,
+    "importCycles": [
+      {
+        "size": 39,
+        "files": [
+          "src/app/models/node.model.ts",
+          "src/app/models/note.model.ts",
+          "src/app/models/operation.model.ts",
+          "src/app/models/port.model.ts",
+          "src/app/models/trainrun.model.ts",
+          "src/app/models/trainrunsection.model.ts",
+          "src/app/models/transition.model.ts",
+          "src/app/perlenkette/model/perlenketteConnection.ts"
+        ]
+      },
+      {
+        "size": 27,
+        "files": [
+          "src/app/services/data/copy.service.ts",
+          "src/app/services/ui/level.of.detail.service.ts",
+          "src/app/services/ui/ui.interaction.service.ts",
+          "src/app/services/ui/viewport.cull.service.ts",
+          "src/app/services/util/auto-layout.service.ts",
+          "src/app/services/util/position.transformation.service.ts",
+          "src/app/streckengrafik/model/util/streckengrafik.drawing.context.ts",
+          "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts"
+        ]
+      },
+      {
+        "size": 8,
+        "files": [
+          "src/app/streckengrafik/model/streckengrafik-model/sg-path-node.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-path-section.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-path.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-selected-trainrun.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-trainrun-item.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-trainrun-node.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-trainrun-section.ts",
+          "src/app/streckengrafik/model/streckengrafik-model/sg-trainrun.ts"
+        ]
+      },
+      {
+        "size": 3,
+        "files": [
+          "src/app/logger/log.publishers.service.ts",
+          "src/app/logger/log.publishers.ts",
+          "src/app/logger/log.service.ts"
+        ]
+      },
+      {
+        "size": 3,
+        "files": [
+          "src/app/streckengrafik/model/index/index.ts",
+          "src/app/streckengrafik/model/index/indexNode.ts",
+          "src/app/streckengrafik/model/index/indexSection.ts"
+        ]
+      },
+      {
+        "size": 3,
+        "files": [
+          "src/app/streckengrafik/model/pathItem.ts",
+          "src/app/streckengrafik/model/pathNode.ts",
+          "src/app/streckengrafik/model/pathSection.ts"
+        ]
+      }
+    ],
+    "crossModuleImports": [
+      [
+        "src/app/view/editor-main-view -> src/app/models",
+        44
+      ],
+      [
+        "src/app/services/data -> src/app/models",
+        40
+      ],
+      [
+        "src/app/services/util -> src/app/models",
+        36
+      ],
+      [
+        "src/app/view/dialogs -> src/app/services/data",
+        29
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/services/data",
+        25
+      ],
+      [
+        "src/app/services/data -> src/app/data-structures",
+        19
+      ],
+      [
+        "src/app/models -> src/app/data-structures",
+        18
+      ],
+      [
+        "src/app/streckengrafik -> src/app/services/data",
+        18
+      ],
+      [
+        "src/app/app.module.ts -> src/app/view/dialogs",
+        16
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/services/ui",
+        15
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/utils",
+        15
+      ],
+      [
+        "src/app/perlenkette -> src/app/services/data",
+        14
+      ],
+      [
+        "src/app/services/data -> src/app/services/util",
+        14
+      ],
+      [
+        "src/app/app.module.ts -> src/app/streckengrafik",
+        13
+      ],
+      [
+        "src/app/services/ui -> src/app/services/data",
+        13
+      ],
+      [
+        "src/app/services/util -> src/app/data-structures",
+        13
+      ],
+      [
+        "src/app/app.module.ts -> src/app/view/variant",
+        12
+      ],
+      [
+        "src/app/perlenkette -> src/app/models",
+        12
+      ],
+      [
+        "src/app/services/ui -> src/app/models",
+        12
+      ],
+      [
+        "src/app/view/editor-edit-tools-view-component -> src/app/services/data",
+        12
+      ],
+      [
+        "src/app/services/data -> src/app/services/ui",
+        11
+      ],
+      [
+        "src/app/services/ui -> src/app/view/themes",
+        11
+      ],
+      [
+        "src/app/view/dialogs -> src/app/data-structures",
+        11
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/services/util",
+        11
+      ],
+      [
+        "src/app/services/analytics -> src/app/services/data",
+        10
+      ]
+    ],
+    "crossModuleCalls": [
+      [
+        "src/app/services/data -> src/app/models",
+        1150
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/models",
+        1028
+      ],
+      [
+        "src/app/services/util -> src/app/models",
+        582
+      ],
+      [
+        "src/app/services/util -> src/app/utils",
+        271
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/utils",
+        238
+      ],
+      [
+        "src/app/perlenkette -> src/app/models",
+        195
+      ],
+      [
+        "src/app/streckengrafik -> src/app/models",
+        187
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/services/data",
+        157
+      ],
+      [
+        "src/app/view/editor-filter-view -> src/app/services/ui",
+        133
+      ],
+      [
+        "src/app/services/data -> src/app/services/util",
+        104
+      ],
+      [
+        "src/app/streckengrafik -> src/app/utils",
+        97
+      ],
+      [
+        "src/app/view/knoten-auslastung-view -> src/app/models",
+        97
+      ],
+      [
+        "src/app/view/dialogs -> src/app/models",
+        91
+      ],
+      [
+        "src/app/services/ui -> src/app/models",
+        83
+      ],
+      [
+        "src/app/view/editor-main-view -> src/app/services/ui",
+        75
+      ],
+      [
+        "src/app/services/data -> src/app/utils",
+        74
+      ],
+      [
+        "src/app/view/dialogs -> src/app/services/data",
+        73
+      ],
+      [
+        "src/app/perlenkette -> src/app/services/data",
+        71
+      ],
+      [
+        "src/app/view/editor-tools-view-component -> src/app/models",
+        56
+      ],
+      [
+        "src/app/services/ui -> src/app/services/data",
+        54
+      ],
+      [
+        "src/app/streckengrafik -> src/app/services/data",
+        53
+      ],
+      [
+        "src/app/view/util -> src/app/utils",
+        53
+      ],
+      [
+        "src/app/view/util -> src/app/models",
+        51
+      ],
+      [
+        "src/app/view/editor-menu -> src/app/services/ui",
+        48
+      ],
+      [
+        "src/app/services/data -> src/app/services/ui",
+        47
+      ]
+    ],
+    "scenarios": 89,
+    "acceptance": {
+      "total": 89,
+      "fullyClosed": 0,
+      "partial": 89,
+      "notYetMapped": 0,
+      "nativeReviewed": 56,
+      "researchPartial": 45,
+      "secondReviewFamilies": 41
+    },
+    "dependencyCells": {
+      "C": 471,
+      "D": 164,
+      "N": 156,
+      "U": 10
+    }
+  }
+}
