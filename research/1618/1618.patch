@@ -1,0 +1,24 @@
+diff --git a/src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss b/src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss
+index fc70662..b7d1b8d 100644
+--- a/src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss
++++ b/src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss
+@@ -42,3 +42,7 @@ span.smallstation {
+ span.smallstation:hover {
+   color: var(--COLOR_Edit);
+ }
++
++input[sbbInput] {
++  min-width: 0;
++}
+diff --git a/src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss b/src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss
+index 0d49044..1170ad8 100644
+--- a/src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss
++++ b/src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss
+@@ -141,3 +141,7 @@ span.smallstation:hover {
+ .timeline-gap-with-hidden-node .timeline-hidden-connector::before {
+   border-left-style: solid;
+ }
++
++input[sbbInput] {
++  min-width: 0;
++}
