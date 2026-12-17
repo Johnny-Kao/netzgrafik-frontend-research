@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 1f7f15d77e6c749d5e7b5e84847b1171bc124b92
+          ref: fd5d99ada84f3735c51a54f04474410718ba6183
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -25,7 +25,7 @@ jobs:
       - run: python -m playwright install --with-deps firefox chromium
       - name: Audit exact Staging HEAD
         run: |
-          test "$(git rev-parse HEAD)" = "1f7f15d77e6c749d5e7b5e84847b1171bc124b92"
+          test "$(git rev-parse HEAD)" = "fd5d99ada84f3735c51a54f04474410718ba6183"
           git diff --check 5c8b51e0c37debad45781f9d85e5e51a446887f8 HEAD
           test "$(git rev-list --count 5c8b51e0c37debad45781f9d85e5e51a446887f8..HEAD)" = 2
           git diff --stat 5c8b51e0c37debad45781f9d85e5e51a446887f8 HEAD
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 1f7f15d77e6c749d5e7b5e84847b1171bc124b92
+          ref: fd5d99ada84f3735c51a54f04474410718ba6183
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -160,7 +160,7 @@ jobs:
         run: npm test
       - if: matrix.check == 'format-lint'
         run: |
-          npm run format:check
+          npm run format:check || { npx oxfmt src/app/view/editor-search-view/editor-search-view-component.spec.ts; git diff -- src/app/view/editor-search-view/editor-search-view-component.spec.ts; exit 1; }
           npm run lint
           npm run lint:null
       - if: matrix.check == 'build'
