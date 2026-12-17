@@ -1,0 +1,178 @@
+name: Staging T3 QC - 1618 narrow search focus
+on:
+  push:
+    branches: [research/1618-staging-t3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 1f7f15d77e6c749d5e7b5e84847b1171bc124b92
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps firefox chromium
+      - name: Audit exact Staging HEAD
+        run: |
+          test "$(git rev-parse HEAD)" = "1f7f15d77e6c749d5e7b5e84847b1171bc124b92"
+          git diff --check 5c8b51e0c37debad45781f9d85e5e51a446887f8 HEAD
+          test "$(git rev-list --count 5c8b51e0c37debad45781f9d85e5e51a446887f8..HEAD)" = 2
+          git diff --stat 5c8b51e0c37debad45781f9d85e5e51a446887f8 HEAD
+          git log --format='%h %an <%ae> %s' 5c8b51e0c37debad45781f9d85e5e51a446887f8..HEAD
+          mkdir -p evidence
+          git diff 5c8b51e0c37debad45781f9d85e5e51a446887f8 HEAD > evidence/staging.patch
+          python - <<'PY'
+          import subprocess
+          expected = {
+              "src/app/view/editor-search-view/editor-search-view-component.spec.ts",
+              *("src/app/view/editor-search-view/editor-"+kind+"-search-view-component/editor-"+kind+"-search-view-component.scss" for kind in ("node","trainrun")),
+          }
+          actual = set(subprocess.check_output(["git","diff","--name-only","5c8b51e0c37debad45781f9d85e5e51a446887f8","HEAD"],text=True).splitlines())
+          assert actual == expected, actual
+          PY
+      - name: Build and serve actual demo
+        run: |
+          npm run start:standalonedemo -- --host 127.0.0.1 --port 4218 > "$RUNNER_TEMP/nge-server.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4218/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/nge-server.log"
+          exit 1
+      - name: Assert compiled source fix
+        run: |
+          mkdir -p evidence
+          python - <<'PY' | tee evidence/geometry.jsonl
+          import json
+          from playwright.sync_api import sync_playwright
+          variants = {"compiled-fix": ""}
+          js = """el => {
+            const box = e => {
+              if (!e) return null;
+              const r=e.getBoundingClientRect(), c=getComputedStyle(e);
+              return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,display:c.display,width:c.width,minWidth:c.minWidth,maxWidth:c.maxWidth,flex:c.flex,overflow:c.overflow,position:c.position,outline:c.outline,border:c.border,boxSizing:c.boxSizing,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth};
+            };
+            const pseudo = (e,p) => {
+              const c=getComputedStyle(e,p);
+              return {content:c.content,position:c.position,width:c.width,height:c.height,left:c.left,right:c.right,top:c.top,bottom:c.bottom,border:c.border,outline:c.outline,transform:c.transform};
+            };
+            const input=el.querySelector('input'), button=el.querySelector('button');
+            const ancestors=[]; for(let a=el.parentElement;a&&ancestors.length<8;a=a.parentElement) ancestors.push({name:a.tagName,id:a.id,className:a.className,...box(a)});
+            return {search:box(el),input:box(input),button:box(button),before:pseudo(el,'::before'),after:pseudo(el,'::after'),inputBefore:pseudo(input,'::before'),inputAfter:pseudo(input,'::after'),focused:document.activeElement===input,ancestors,overlays:[...document.querySelectorAll('.cdk-overlay-pane')].map(box)};
+          }"""
+          with sync_playwright() as p:
+            for name in ["firefox","chromium"]:
+              browser=getattr(p,name).launch()
+              for variant,css in variants.items():
+                page=browser.new_page(viewport={"width":1440,"height":900})
+                page.set_default_timeout(12000)
+                page.goto("http://127.0.0.1:4218/")
+                page.get_by_text("Search",exact=True).first.click()
+                searches=page.locator("sbb-search")
+                assert searches.count()==2, "expected Node and Trainrun search"
+                print(json.dumps({"browser":name,"variant":variant,"selector":searches.first.evaluate("e=>e.closest('sbb-editor-search-view-component')?.tagName || null")}))
+                if css: page.add_style_tag(content=css)
+                for width,height in [(1440,900),(1024,768),(800,600),(534,333)]:
+                  page.set_viewport_size({"width":width,"height":height})
+                  page.wait_for_timeout(700)
+                  for i,kind in enumerate(["node","trainrun"]):
+                    el=searches.nth(i); inp=el.locator("input")
+                    inp.evaluate("e=>e.blur()")
+                    for state in ["blur","focus","query"]:
+                      if state=="focus": inp.focus()
+                      if state=="query": inp.fill("O" if i==0 else "IC")
+                      page.wait_for_timeout(200)
+                      geometry=el.evaluate(js)
+                      print(json.dumps({"browser":name,"variant":variant,"width":width,"height":height,"kind":kind,"state":state,"geometry":geometry}),flush=True)
+                      assert geometry["input"]["minWidth"] == "0px", (name,width,kind,state,geometry["input"])
+                      assert max(geometry["input"]["right"],geometry["button"]["right"]) <= geometry["search"]["right"]+1, (name,width,kind,state)
+                      assert geometry["search"]["scrollWidth"] <= geometry["search"]["clientWidth"]+1, (name,width,kind,state)
+                      if state != "blur": assert geometry["focused"], (name,width,kind,state)
+                      if state == "query": assert inp.input_value() == ("O" if i==0 else "IC")
+                      if state=="focus" and width in (1440,534):
+                        page.screenshot(path=f"evidence/{name}-{variant}-{width}-{kind}.png")
+                    inp.fill("")
+                    inp.press("Escape")
+                    inp.evaluate("e=>e.blur()")
+                page.close()
+              browser.close()
+          PY
+        shell: bash
+      - name: Upload browser measurements and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: search-focus-1618
+          path: |
+            evidence/
+            ${{ runner.temp }}/nge-server.log
+  upstream-checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [regression-red-green, unit, format-lint, build, standalone, demo, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: 1f7f15d77e6c749d5e7b5e84847b1171bc124b92
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        if: matrix.check != 'docker'
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - if: matrix.check != 'docker'
+        run: npm ci
+      - name: Native RED/GREEN
+        if: matrix.check == 'regression-red-green'
+        shell: bash
+        run: |
+          spec=src/app/view/editor-search-view/editor-search-view-component.spec.ts
+          npm test -- --include="$spec" --code-coverage=false --reporters=progress
+          git restore --source=5c8b51e0c37debad45781f9d85e5e51a446887f8 -- src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss
+          set +e
+          npm test -- --include="$spec" --code-coverage=false --reporters=progress > "$RUNNER_TEMP/red.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/red.log"
+          test "$status" -ne 0
+          grep -F "fits the node search input and button in a narrow panel" "$RUNNER_TEMP/red.log"
+          grep -F "fits the trainrun search input and button in a narrow panel" "$RUNNER_TEMP/red.log"
+          grep -E "2 FAILED|2 failures|FAILED.*2" "$RUNNER_TEMP/red.log"
+          git restore --source=HEAD -- src/app/view/editor-search-view/editor-node-search-view-component/editor-node-search-view-component.scss src/app/view/editor-search-view/editor-trainrun-search-view-component/editor-trainrun-search-view-component.scss
+          git diff --exit-code
+      - if: matrix.check == 'unit'
+        run: npm test
+      - if: matrix.check == 'format-lint'
+        run: |
+          npm run format:check
+          npm run lint
+          npm run lint:null
+      - if: matrix.check == 'build'
+        run: npm run build
+      - if: matrix.check == 'standalone'
+        run: npm run build:standalone
+      - if: matrix.check == 'demo'
+        run: npm run build:standalonedemo
+      - uses: docker/setup-buildx-action@v4
+        if: matrix.check == 'docker'
+      - uses: docker/build-push-action@v7
+        if: matrix.check == 'docker'
+        with:
+          context: .
+          push: false
