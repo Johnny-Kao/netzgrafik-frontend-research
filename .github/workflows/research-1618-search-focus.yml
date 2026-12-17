@@ -1,0 +1,99 @@
+name: Research - 1618 narrow search focus
+on:
+  push:
+    branches: [research/1618-search-focus]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 5c8b51e0c37debad45781f9d85e5e51a446887f8
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps firefox chromium
+      - name: Build and serve actual demo
+        run: |
+          npm run start:standalonedemo -- --host 127.0.0.1 --port 4218 > "$RUNNER_TEMP/nge-server.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4218/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/nge-server.log"
+          exit 1
+      - name: Baseline and isolated CSS experiments
+        run: |
+          mkdir -p evidence
+          python - <<'PY' | tee evidence/geometry.jsonl
+          import json
+          from playwright.sync_api import sync_playwright
+          variants = {
+              "baseline": "",
+              "host-shrink": "sbb-editor-search-view-component sbb-search {min-width:0; width:100%; max-width:100%; box-sizing:border-box;}",
+              "input-shrink": "sbb-editor-search-view-component sbb-search input {min-width:0;}",
+              "combined": "sbb-editor-search-view-component sbb-search {min-width:0; width:100%; max-width:100%; box-sizing:border-box;} sbb-editor-search-view-component sbb-search input {min-width:0;}",
+          }
+          js = """el => {
+            const box = e => {
+              if (!e) return null;
+              const r=e.getBoundingClientRect(), c=getComputedStyle(e);
+              return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,display:c.display,width:c.width,minWidth:c.minWidth,maxWidth:c.maxWidth,flex:c.flex,overflow:c.overflow,position:c.position,outline:c.outline,border:c.border,boxSizing:c.boxSizing,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth};
+            };
+            const pseudo = (e,p) => {
+              const c=getComputedStyle(e,p);
+              return {content:c.content,position:c.position,width:c.width,height:c.height,left:c.left,right:c.right,top:c.top,bottom:c.bottom,border:c.border,outline:c.outline,transform:c.transform};
+            };
+            const input=el.querySelector('input'), button=el.querySelector('button');
+            const ancestors=[]; for(let a=el.parentElement;a&&ancestors.length<8;a=a.parentElement) ancestors.push({name:a.tagName,id:a.id,className:a.className,...box(a)});
+            return {search:box(el),input:box(input),button:box(button),before:pseudo(el,'::before'),after:pseudo(el,'::after'),inputBefore:pseudo(input,'::before'),inputAfter:pseudo(input,'::after'),focused:document.activeElement===input,ancestors,overlays:[...document.querySelectorAll('.cdk-overlay-pane')].map(box)};
+          }"""
+          with sync_playwright() as p:
+            for name in ["firefox","chromium"]:
+              browser=getattr(p,name).launch()
+              for variant,css in variants.items():
+                page=browser.new_page(viewport={"width":1440,"height":900})
+                page.set_default_timeout(12000)
+                page.goto("http://127.0.0.1:4218/")
+                page.get_by_text("Search",exact=True).first.click()
+                searches=page.locator("sbb-search")
+                assert searches.count()==2, "expected Node and Trainrun search"
+                print(json.dumps({"browser":name,"variant":variant,"selector":searches.first.evaluate("e=>e.closest('sbb-editor-search-view-component')?.tagName || null")}))
+                if css: page.add_style_tag(content=css)
+                for width,height in [(1440,900),(1024,768),(800,600),(534,333)]:
+                  page.set_viewport_size({"width":width,"height":height})
+                  page.wait_for_timeout(700)
+                  for i,kind in enumerate(["node","trainrun"]):
+                    el=searches.nth(i); inp=el.locator("input")
+                    inp.evaluate("e=>e.blur()")
+                    for state in ["blur","focus","query"]:
+                      if state=="focus": inp.focus()
+                      if state=="query": inp.fill("O" if i==0 else "IC")
+                      page.wait_for_timeout(200)
+                      print(json.dumps({"browser":name,"variant":variant,"width":width,"height":height,"kind":kind,"state":state,"geometry":el.evaluate(js)}),flush=True)
+                      if state=="focus" and width in (1440,534):
+                        page.screenshot(path=f"evidence/{name}-{variant}-{width}-{kind}.png")
+                    inp.fill("")
+                    inp.press("Escape")
+                    inp.evaluate("e=>e.blur()")
+                page.close()
+              browser.close()
+          PY
+        shell: bash
+      - name: Upload browser measurements and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: search-focus-1618
+          path: |
+            evidence/
+            ${{ runner.temp }}/nge-server.log
