@@ -1,0 +1,48 @@
+name: Issue 65 staging preparation
+on:
+  push:
+    branches: [validation/issue-65-staging]
+    paths: [".github/workflows/issue65-staging-preflight.yml", "research/issue-65/staging/**"]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 90f227e3ee16502360eb1fb67270a1a8e7626e6a
+          path: target
+          persist-credentials: false
+      - name: Copy only selected production and native test files
+        run: |
+          set -eu
+          dir=src/app/streckengrafik/services
+          cp "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "target/$dir/"
+          cp research/issue-65/staging/streckengrafik.services.spec.ts "target/$dir/streckengrafik.services.spec.ts"
+          git -C target add "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "$dir/streckengrafik.services.spec.ts"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - name: Format the three files using project-native oxfmt
+        working-directory: target
+        run: |
+          set -eu
+          dir=src/app/streckengrafik/services
+          npm run format -- "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "$dir/streckengrafik.services.spec.ts"
+          echo FORMAT_PATCH_BEGIN
+          git diff --no-color --no-ext-diff -- "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "$dir/streckengrafik.services.spec.ts"
+          echo FORMAT_PATCH_END
+          for file in "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "$dir/streckengrafik.services.spec.ts"; do
+            echo "FORMATTED_BLOB $(git hash-object "$file") $file"
+          done
+          git diff HEAD --check
+          npm run format:check -- "$dir/sg-1-load-trainrun-item.service.ts" "$dir/sg-3-trainruns.service.ts" "$dir/streckengrafik.services.spec.ts"
+      - name: Native focused tests
+        working-directory: target
+        run: npm test -- --include=src/app/streckengrafik/services/streckengrafik.services.spec.ts --code-coverage=false --reporters=progress
