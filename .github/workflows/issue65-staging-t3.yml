@@ -13,14 +13,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 7c14aa4281bba55a41b4c7900e52000e0f0c4393
+          ref: d99c7a2ec0d0acd96729769625088ae1932e6a43
           fetch-depth: 1
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "7c14aa4281bba55a41b4c7900e52000e0f0c4393"
+          test "$(git rev-parse HEAD)" = "d99c7a2ec0d0acd96729769625088ae1932e6a43"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: actions/setup-node@v7
@@ -30,8 +30,12 @@ jobs:
           cache-dependency-path: target/package-lock.json
       - run: npm ci
         working-directory: target
-      - run: npm test
+      - name: Complete native suite and reporter integrity
         working-directory: target
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee /tmp/issue65-native.log
+          ! grep -F 'Test file path not found!' /tmp/issue65-native.log
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -39,14 +43,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 7c14aa4281bba55a41b4c7900e52000e0f0c4393
+          ref: d99c7a2ec0d0acd96729769625088ae1932e6a43
           fetch-depth: 0
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "7c14aa4281bba55a41b4c7900e52000e0f0c4393"
+          test "$(git rev-parse HEAD)" = "d99c7a2ec0d0acd96729769625088ae1932e6a43"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: actions/setup-node@v7
@@ -80,7 +84,7 @@ jobs:
         working-directory: target
         run: |
           npm install --save-dev @commitlint/config-conventional @commitlint/cli
-          npx commitlint --from 90f227e3ee16502360eb1fb67270a1a8e7626e6a --to 7c14aa4281bba55a41b4c7900e52000e0f0c4393 --verbose
+          npx commitlint --from 90f227e3ee16502360eb1fb67270a1a8e7626e6a --to d99c7a2ec0d0acd96729769625088ae1932e6a43 --verbose
   red:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -88,14 +92,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 7c14aa4281bba55a41b4c7900e52000e0f0c4393
+          ref: d99c7a2ec0d0acd96729769625088ae1932e6a43
           fetch-depth: 0
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "7c14aa4281bba55a41b4c7900e52000e0f0c4393"
+          test "$(git rev-parse HEAD)" = "d99c7a2ec0d0acd96729769625088ae1932e6a43"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: actions/setup-node@v7
@@ -137,14 +141,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: ${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || '7c14aa4281bba55a41b4c7900e52000e0f0c4393' }}
+          ref: ${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || 'd99c7a2ec0d0acd96729769625088ae1932e6a43' }}
           fetch-depth: 1
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || '7c14aa4281bba55a41b4c7900e52000e0f0c4393' }}"
+          test "$(git rev-parse HEAD)" = "${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || 'd99c7a2ec0d0acd96729769625088ae1932e6a43' }}"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: actions/setup-node@v7
@@ -182,14 +186,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 7c14aa4281bba55a41b4c7900e52000e0f0c4393
+          ref: d99c7a2ec0d0acd96729769625088ae1932e6a43
           fetch-depth: 1
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "7c14aa4281bba55a41b4c7900e52000e0f0c4393"
+          test "$(git rev-parse HEAD)" = "d99c7a2ec0d0acd96729769625088ae1932e6a43"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: actions/setup-node@v7
@@ -208,14 +212,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Johnny-Kao/netzgrafik-editor-frontend
-          ref: 7c14aa4281bba55a41b4c7900e52000e0f0c4393
+          ref: d99c7a2ec0d0acd96729769625088ae1932e6a43
           fetch-depth: 1
           persist-credentials: false
           path: target
       - name: Verify frozen source
         working-directory: target
         run: |
-          test "$(git rev-parse HEAD)" = "7c14aa4281bba55a41b4c7900e52000e0f0c4393"
+          test "$(git rev-parse HEAD)" = "d99c7a2ec0d0acd96729769625088ae1932e6a43"
           test -z "$(git status --porcelain)"
           git log -1 --format='%H %s'
       - uses: docker/setup-buildx-action@v4
