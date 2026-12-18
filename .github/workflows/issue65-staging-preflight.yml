@@ -29,6 +29,8 @@ jobs:
           node-version-file: target/.nvmrc
           cache: npm
           cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
       - name: Format the three files using project-native oxfmt
         working-directory: target
         run: |
