@@ -170,8 +170,7 @@ describe("TrainrunsectionHelper", () => {
   it("getLeftBetriebspunkt - 001", () => {
     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
     const ts = trainrunSectionService.getTrainrunSectionFromId(1);
-    const nodes = trainrunService.getBothEndNodesWithTrainrunId(ts.getTrainrunId());
-    const d = trainrunsectionHelper.getLeftBetriebspunkt(ts, [nodes.endNode1, nodes.endNode2]);
+    const d = trainrunsectionHelper.getLeftBetriebspunkt(ts);
     expect(d[0]).toBe("OL");
     expect(d[1]).toBe("(Olten)");
   });
@@ -179,49 +178,9 @@ describe("TrainrunsectionHelper", () => {
   it("getRightBetriebspunkt - 001", () => {
     dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
     const ts = trainrunSectionService.getTrainrunSectionFromId(1);
-    const nodes = trainrunService.getBothEndNodesWithTrainrunId(ts.getTrainrunId());
-    const d = trainrunsectionHelper.getRightBetriebspunkt(ts, [nodes.endNode1, nodes.endNode2]);
+    const d = trainrunsectionHelper.getRightBetriebspunkt(ts);
     expect(d[0]).toBe("ZUE");
     expect(d[1]).toBe("(Zuerich)");
-  });
-
-  it("getSourceLock - 001", () => {
-    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
-    const ts = trainrunSectionService.getTrainrunSectionFromId(1);
-    const d = trainrunsectionHelper.getSourceLock(
-      {
-        leftLock: true,
-        rightLock: false,
-        travelTimeLock: true,
-      },
-      ts,
-    );
-    expect(d).toBe(true);
-  });
-
-  it("getTargetLock - 001", () => {
-    dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
-    const ts = trainrunSectionService.getTrainrunSectionFromId(1);
-
-    const d = trainrunsectionHelper.getTargetLock(
-      {
-        leftLock: false,
-        rightLock: true,
-        travelTimeLock: true,
-      },
-      ts,
-    );
-    expect(d).toBe(true);
-
-    const d1 = trainrunsectionHelper.getTargetLock(
-      {
-        leftLock: true,
-        rightLock: false,
-        travelTimeLock: true,
-      },
-      ts,
-    );
-    expect(d1).toBe(false);
   });
 
   describe("getLeftAndRightLock", () => {

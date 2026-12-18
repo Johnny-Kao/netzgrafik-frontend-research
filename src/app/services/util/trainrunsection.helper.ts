@@ -25,6 +25,14 @@ export enum LeftAndRightElement {
 export class TrainrunsectionHelper {
   constructor(private trainrunService: TrainrunService) {}
 
+  static getMinimumTravelTime(precision: number): number {
+    return 1.0 / Math.pow(10, precision);
+  }
+
+  static enforceMinimumTravelTime(travelTime: number, precision: number): number {
+    return Math.max(TrainrunsectionHelper.getMinimumTravelTime(precision), travelTime);
+  }
+
   static getSymmetricTime(time: number) {
     return time === 0 ? 0 : 60 - time;
   }
@@ -51,31 +59,25 @@ export class TrainrunsectionHelper {
     precision = TrainrunSectionService.TIME_PRECISION,
   ): number {
     if (isRightNodeNonStopTransit) {
-      return Math.max(
+      return TrainrunsectionHelper.enforceMinimumTravelTime(
         MathUtils.round(trsTravelTime * travelTimeFactor, precision),
-        1.0 / Math.pow(10, precision),
+        precision,
       );
     } else {
-      return Math.max(
+      return TrainrunsectionHelper.enforceMinimumTravelTime(
         MathUtils.round(totalTravelTime - summedTravelTime, precision),
-        1.0 / Math.pow(10, precision),
+        precision,
       );
     }
   }
 
-  getLeftBetriebspunkt(
-    trainrunSection: TrainrunSection,
-    orderedNodes: [] | [Node, Node],
-  ): string[] {
-    const nextStopLeftNode = this.getNextStopLeftNode(trainrunSection, orderedNodes);
+  getLeftBetriebspunkt(trainrunSection: TrainrunSection): string[] {
+    const nextStopLeftNode = this.getNextStopLeftNode(trainrunSection);
     return [nextStopLeftNode.getBetriebspunktName(), "(" + nextStopLeftNode.getFullName() + ")"];
   }
 
-  getRightBetriebspunkt(
-    trainrunSection: TrainrunSection,
-    orderedNodes: [] | [Node, Node],
-  ): string[] {
-    const nextStopRightNode = this.getNextStopRightNode(trainrunSection, orderedNodes);
+  getRightBetriebspunkt(trainrunSection: TrainrunSection): string[] {
+    const nextStopRightNode = this.getNextStopRightNode(trainrunSection);
     return [nextStopRightNode.getBetriebspunktName(), "(" + nextStopRightNode.getFullName() + ")"];
   }
 
@@ -148,34 +150,6 @@ export class TrainrunsectionHelper {
     };
   }
 
-  getSourceLock(
-    lockStructure: LeftAndRightLockStructure,
-    trainrunSection: TrainrunSection,
-  ): boolean {
-    const leftRight = this.getLeftRightSections(trainrunSection);
-    if (trainrunSection.getSourceNodeId() === leftRight.lastLeftNode.getId()) {
-      return lockStructure.leftLock;
-    }
-    if (trainrunSection.getSourceNodeId() === leftRight.lastRightNode.getId()) {
-      return lockStructure.rightLock;
-    }
-    return undefined;
-  }
-
-  getTargetLock(
-    lockStructure: LeftAndRightLockStructure,
-    trainrunSection: TrainrunSection,
-  ): boolean {
-    const leftRight = this.getLeftRightSections(trainrunSection);
-    if (trainrunSection.getTargetNodeId() === leftRight.lastLeftNode.getId()) {
-      return lockStructure.leftLock;
-    }
-    if (trainrunSection.getTargetNodeId() === leftRight.lastRightNode.getId()) {
-      return lockStructure.rightLock;
-    }
-    return undefined;
-  }
-
   getLeftAndRightLock(
     trainrunSection: TrainrunSection,
     orderedNodes: [] | [Node, Node],
@@ -194,10 +168,9 @@ export class TrainrunsectionHelper {
   mapSelectedTimeElement(
     trainrunSectionSelectedText: TrainrunSectionText,
     trainrunSection: TrainrunSection,
-    orderedNodes: [] | [Node, Node],
     forward: boolean,
   ): LeftAndRightElement | undefined {
-    const nextStopLeftNode = this.getNextStopLeftNode(trainrunSection, orderedNodes);
+    const nextStopLeftNode = this.getNextStopLeftNode(trainrunSection);
     const sourceNodeid = trainrunSection.getSourceNode().getId();
     const targetNodeid = trainrunSection.getTargetNode().getId();
 
@@ -295,54 +268,20 @@ export class TrainrunsectionHelper {
     };
   }
 
-  getNextStopLeftNode(trainrunSection: TrainrunSection, orderedNodes: [] | [Node, Node]): Node {
+  getNextStopLeftNode(trainrunSection: TrainrunSection): Node {
     const bothLastNonStopNodes = this.trainrunService.getBothLastNonStopNodes(trainrunSection);
-    const bothNodesFound =
-      orderedNodes.find(
-        (n: Node) => n.getId() === bothLastNonStopNodes.lastNonStopNode1.getId(),
-      ) !== undefined &&
-      orderedNodes.find(
-        (n: Node) => n.getId() === bothLastNonStopNodes.lastNonStopNode2.getId(),
-      ) !== undefined;
-    let leftNode;
-    if (!bothNodesFound) {
-      leftNode = GeneralViewFunctions.getLeftOrTopNode(
-        bothLastNonStopNodes.lastNonStopNode1,
-        bothLastNonStopNodes.lastNonStopNode2,
-      );
-    } else {
-      leftNode = GeneralViewFunctions.getLeftNodeAccordingToOrder(
-        orderedNodes,
-        bothLastNonStopNodes.lastNonStopNode1,
-        bothLastNonStopNodes.lastNonStopNode2,
-      );
-    }
-    return leftNode;
+    return GeneralViewFunctions.getLeftOrTopNode(
+      bothLastNonStopNodes.lastNonStopNode1,
+      bothLastNonStopNodes.lastNonStopNode2,
+    );
   }
 
-  getNextStopRightNode(trainrunSection: TrainrunSection, orderedNodes: [] | [Node, Node]): Node {
+  getNextStopRightNode(trainrunSection: TrainrunSection): Node {
     const bothLastNonStopNodes = this.trainrunService.getBothLastNonStopNodes(trainrunSection);
-    const bothNodesFound =
-      orderedNodes.find(
-        (n: Node) => n.getId() === bothLastNonStopNodes.lastNonStopNode1.getId(),
-      ) !== undefined &&
-      orderedNodes.find(
-        (n: Node) => n.getId() === bothLastNonStopNodes.lastNonStopNode2.getId(),
-      ) !== undefined;
-    let rightNode;
-    if (!bothNodesFound) {
-      rightNode = GeneralViewFunctions.getRightOrBottomNode(
-        bothLastNonStopNodes.lastNonStopNode1,
-        bothLastNonStopNodes.lastNonStopNode2,
-      );
-    } else {
-      rightNode = GeneralViewFunctions.getRightNodeAccordingToOrder(
-        orderedNodes,
-        bothLastNonStopNodes.lastNonStopNode1,
-        bothLastNonStopNodes.lastNonStopNode2,
-      );
-    }
-    return rightNode;
+    return GeneralViewFunctions.getRightOrBottomNode(
+      bothLastNonStopNodes.lastNonStopNode1,
+      bothLastNonStopNodes.lastNonStopNode2,
+    );
   }
 
   static isTargetRightOrBottom(trainrunSection: TrainrunSection): boolean {

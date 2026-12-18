@@ -150,7 +150,7 @@ export class TrainrunSectionTimesService {
       this.selectedTrainrunSection,
       this.nodesOrdered,
     );
-    this.timeStructure = Object.assign({}, this.originalTimeStructure);
+    this.timeStructure = {...this.originalTimeStructure};
     this.lockStructure = this.trainrunSectionHelper.getLeftAndRightLock(
       this.selectedTrainrunSection,
       this.nodesOrdered,
@@ -172,10 +172,6 @@ export class TrainrunSectionTimesService {
 
   public getShowWarningTwoLocks(): boolean {
     return this.showWarningTwoLocks;
-  }
-
-  public getNodesOrdered(): [] | [Node, Node] {
-    return this.nodesOrdered;
   }
 
   public setNodesOrdered(nodesOrdered: [] | [Node, Node]) {
@@ -542,36 +538,22 @@ export class TrainrunSectionTimesService {
   }
 
   updateTrainrunSectionTimeLock() {
-    if (this.nodesOrdered.length > 0) {
-      const leftIsSource =
-        this.nodesOrdered[0].getId() === this.selectedTrainrunSection.getSourceNode().getId();
-      this.trainrunSectionService.updateTrainrunSectionTimeLock(
-        this.selectedTrainrunSection.getId(),
-        leftIsSource ? this.lockStructure.leftLock : this.lockStructure.rightLock,
-        leftIsSource ? this.lockStructure.rightLock : this.lockStructure.leftLock,
-        this.lockStructure.travelTimeLock,
-        true,
+    const {leftSection, rightSection} =
+      this.trainrunSectionHelper.getLeftRightDirectedSectionProxies(
+        this.selectedTrainrunSection,
+        this.nodesOrdered,
       );
-      return;
-    }
 
-    const leftRight = this.trainrunSectionHelper.getLeftRightSections(this.selectedTrainrunSection);
+    leftSection.setTailDepartureLock(this.lockStructure.leftLock);
+    leftSection.setTailArrivalLock(this.lockStructure.leftLock);
 
-    this.trainrunSectionService.updateTrainrunSectionTimeLock(
-      leftRight.leftSection.getId(),
-      this.trainrunSectionHelper.getSourceLock(this.lockStructure, leftRight.leftSection),
-      this.trainrunSectionHelper.getTargetLock(this.lockStructure, leftRight.leftSection),
-      this.lockStructure.travelTimeLock,
-      true,
-    );
+    rightSection.setHeadDepartureLock(this.lockStructure.rightLock);
+    rightSection.setHeadArrivalLock(this.lockStructure.rightLock);
 
-    this.trainrunSectionService.updateTrainrunSectionTimeLock(
-      leftRight.rightSection.getId(),
-      this.trainrunSectionHelper.getSourceLock(this.lockStructure, leftRight.rightSection),
-      this.trainrunSectionHelper.getTargetLock(this.lockStructure, leftRight.rightSection),
-      undefined,
-      true,
-    );
+    this.selectedTrainrunSection.setTravelTimeLock(this.lockStructure.travelTimeLock);
+    this.selectedTrainrunSection.setBackwardTravelTimeLock(this.lockStructure.travelTimeLock);
+
+    this.trainrunSectionService.trainrunSectionsUpdated();
   }
 
   /* Symmetry */
@@ -636,23 +618,25 @@ export class TrainrunSectionTimesService {
 
   /* Buttons in Footer */
   onPropagateTimeLeft(trainrunSection: TrainrunSection) {
-    const nextStopRightNodeId = this.trainrunSectionHelper
-      .getNextStopRightNode(trainrunSection, this.nodesOrdered)
-      .getId();
+    const {rightSection} = this.trainrunSectionHelper.getLeftRightDirectedSectionProxies(
+      trainrunSection,
+      this.nodesOrdered,
+    );
     this.trainrunSectionService.propagateTimeAlongTrainrun(
-      trainrunSection.getId(),
-      nextStopRightNodeId,
+      rightSection.trainrunSection.getId(),
+      rightSection.getHeadNode().getId(),
     );
     this.loadPerlenketteService.render();
   }
 
   onPropagateTimeRight(trainrunSection: TrainrunSection) {
-    const nextStopLeftNodeId = this.trainrunSectionHelper
-      .getNextStopLeftNode(trainrunSection, this.nodesOrdered)
-      .getId();
+    const {leftSection} = this.trainrunSectionHelper.getLeftRightDirectedSectionProxies(
+      trainrunSection,
+      this.nodesOrdered,
+    );
     this.trainrunSectionService.propagateTimeAlongTrainrun(
-      trainrunSection.getId(),
-      nextStopLeftNodeId,
+      leftSection.trainrunSection.getId(),
+      leftSection.getTailNode().getId(),
     );
     this.loadPerlenketteService.render();
   }
@@ -662,7 +646,7 @@ export class TrainrunSectionTimesService {
       this.selectedTrainrunSection,
       this.nodesOrdered,
     );
-    this.timeStructure = Object.assign({}, this.originalTimeStructure);
+    this.timeStructure = {...this.originalTimeStructure};
 
     const maxMinutes = 7 * 24 * 60;
     if (
