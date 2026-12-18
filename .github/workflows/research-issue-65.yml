@@ -1,0 +1,52 @@
+name: Research - Issue 65 native contracts
+on:
+  push:
+    branches: [research/issue-65-repeated-node-visits]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, sg1]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Select source configuration
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          if [ "$VARIANT" = baseline ]; then
+            git show bc122caf8c04ec0d108222d70e759be495eee7b3:src/app/streckengrafik/services/sg-1-load-trainrun-item.service.ts > src/app/streckengrafik/services/sg-1-load-trainrun-item.service.ts
+          fi
+          git diff --stat
+      - name: Retrieve original Issue 65 fixture
+        id: fixture
+        continue-on-error: true
+        run: |
+          curl --fail --location --retry 3 --max-time 120 'https://github.com/user-attachments/files/24733498/networkGraphic.7.json' -o /tmp/issue65.json
+          python -c 'import json; d=json.load(open("/tmp/issue65.json")); assert isinstance(d, dict) and all(k in d for k in ("nodes","trainruns","trainrunSections"))'
+          sha256sum /tmp/issue65.json
+          cp /tmp/issue65.json src/app/streckengrafik/services/issue65-fixture.research.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - name: Install dependencies
+        id: install
+        run: npm ci
+      - name: Existing graphical timetable tests
+        run: npm test -- --include=src/app/streckengrafik/services/streckengrafik.services.spec.ts --include=src/app/streckengrafik/model/streckengrafik-model/sg-tests.spec.ts --code-coverage=false --reporters=progress
+      - name: Issue 65 independent regression assertions
+        if: always() && steps.install.outcome == 'success'
+        run: npm test -- --include=src/app/streckengrafik/services/sg-repeated-node-visits.research.spec.ts --code-coverage=false --reporters=progress
+      - name: Confirm official fixture was actually available
+        if: always()
+        env:
+          FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
+        run: test "$FIXTURE_OUTCOME" = success
