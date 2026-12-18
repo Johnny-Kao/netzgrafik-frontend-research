@@ -51,3 +51,27 @@ Run https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/5027
 - Combined artifact: https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/50274209943/artifacts/17216192872
 
 The research candidate remains confined to SG1 and SG3; no upstream PR has been opened. Next gate: determine whether the reported UI symptom can be reproduced using its original application version or a more precise interaction; reassess minimal SG3 scope and remaining malformed topology/track cases before staging.
+
+## GC round 8 — original visual symptom reproduced and fixed on current upstream
+
+Run: https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/50276869041 (tested head 039ca7682bc25c886b24a4ec13bd2f4e7b2a738d).
+
+The missing trigger was corridor orientation, not the section clicked to select the trainrun. `GeneralViewFunctions.getStartForwardAndBackwardNode` chooses the left/top terminal by geographical drawing coordinates. The unmodified reporter attachment selects LTH → ZF. The reverse direction is exercised by rotating **only** the node drawing coordinates 180° within their original bounding box; no trainrun, route, port, transition, direction or timetable values are changed. Both baseline and combined use the identical checksum-verified attachment and coordinate-only rotation, enter the real standalone application through fragment import, select trainrun 98 via a DOM mouse event, open graphical timetable, and exercise both ZF labels and expand/collapse-all.
+
+| Actual Chrome assertion | Current baseline | Current combined |
+|---|---|---|
+| Original orientation | LTH–A–ZF–B–ZG–ZF | LTH–A–ZF–B–ZG–ZF |
+| Reversed orientation | ZF–ZG–B–ZF–ZF–A–LTH | ZF–ZG–B–ZF–A–LTH |
+| Reversed ZF track expansion | 3 rectangles; x=90.1875, 801.1875, 881.1875, width=79 each | 2 rectangles; x=90.1875, 853.1875, width=59 each |
+| Reversed ZF track grid lines per rectangle | 3 | 2 |
+| Reversed expand-all node rectangles | 7 | 6 |
+| GUI state assertions | 7/14 | 14/14 |
+| JavaScript exceptions | 0 | 0 |
+
+The baseline reproduces the user's reported side-by-side duplicate at the second physical occurrence (x 801.1875 and 881.1875, 79px width, 1px gap). The combined patch removes the spurious third occurrence without suppressing either legitimate ZF occurrence. Both legitimate ZF occurrences still expand/collapse together as before. This independently confirms that the reported visible defect is fixed on 2.13.8 for the official attachment and the tested geometrically reversed layout; not merely an inferred SG1/SG3 fix. Baseline browser job success is observational and intentionally does not imply the baseline assertions passed; seven reverse states were recorded as violations.
+
+Baseline screenshots and actual SVG data: https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/50276869041/artifacts/17217748123
+Combined screenshots and actual SVG data: https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/50276869041/artifacts/17217389464
+Example screenshot filename in each archive: `rotated-second-zf.png`.
+
+The historical 2.10.10 source job remains supplemental; current-baseline reproduction against current-combined suffices for this verified scenario. At this checkpoint the historical job was still executing. No pixel-level image comparison or manual image review is claimed. Production code is unchanged since earlier four-variant native results and complete quality gate. No upstream PR or staging submission has been made. Further staging review can address the independent SG3 projection scope and contracts outside the demonstrated data and regression suite.
