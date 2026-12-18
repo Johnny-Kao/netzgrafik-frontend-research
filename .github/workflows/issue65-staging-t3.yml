@@ -1,0 +1,225 @@
+name: Issue 65 exact staging T3
+on:
+  push:
+    branches: [validation/issue-65-staging]
+    paths: [".github/workflows/issue65-staging-t3.yml"]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: d7e6fddc52619c694051c27ced240ffa168dd539
+          fetch-depth: 1
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "d7e6fddc52619c694051c27ced240ffa168dd539"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
+      - run: npm test
+        working-directory: target
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: d7e6fddc52619c694051c27ced240ffa168dd539
+          fetch-depth: 0
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "d7e6fddc52619c694051c27ced240ffa168dd539"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
+      - name: Project native quality
+        working-directory: target
+        run: |
+          npm run format:check
+          npm run lint
+          npm run lint:null
+          git diff --check 90f227e3ee16502360eb1fb67270a1a8e7626e6a..HEAD
+      - name: Verify commit provenance and DCO trailers
+        working-directory: target
+        run: |
+          test "$(git rev-list --count 90f227e3ee16502360eb1fb67270a1a8e7626e6a..HEAD)" = 2
+          for sha in $(git rev-list 90f227e3ee16502360eb1fb67270a1a8e7626e6a..HEAD); do
+            test "$(git show -s --format=%an "$sha")" = 'Johnny Kao'
+            test "$(git show -s --format=%ae "$sha")" = '19386515+Johnny-Kao@users.noreply.github.com'
+            test "$(git show -s --format=%cn "$sha")" = 'Johnny Kao'
+            test "$(git show -s --format=%ce "$sha")" = '19386515+Johnny-Kao@users.noreply.github.com'
+            test "$(git show -s --format=%B "$sha" | grep -Fxc 'Signed-off-by: Johnny Kao <19386515+Johnny-Kao@users.noreply.github.com>')" = 1
+            ! git show -s --format=%B "$sha" | grep -qi '^Co-authored-by:'
+            git show -s --format=fuller "$sha"
+          done
+      - name: Run upstream commitlint against both commits
+        working-directory: target
+        run: |
+          npm install --save-dev @commitlint/config-conventional @commitlint/cli
+          npx commitlint --from 90f227e3ee16502360eb1fb67270a1a8e7626e6a --to d7e6fddc52619c694051c27ced240ffa168dd539 --verbose
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: d7e6fddc52619c694051c27ced240ffa168dd539
+          fetch-depth: 0
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "d7e6fddc52619c694051c27ced240ffa168dd539"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
+      - name: Regression test must fail on unmodified upstream implementation
+        working-directory: target
+        run: |
+          git restore --source=90f227e3ee16502360eb1fb67270a1a8e7626e6a -- src/app/streckengrafik/services/sg-1-load-trainrun-item.service.ts src/app/streckengrafik/services/sg-3-trainruns.service.ts
+          git diff --stat
+          set +e
+          npm test -- --include=src/app/streckengrafik/services/streckengrafik.services.spec.ts --code-coverage=false --reporters=progress 2>&1 | tee /tmp/issue65-red.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          test "$rc" -ne 0
+          grep -E 'TOTAL: [1-9][0-9]* FAILED, [0-9]+ SUCCESS' /tmp/issue65-red.log
+          grep -E '(native DTO traversal|SG3 (relates|keeps|preserves)|repeated terminal)' /tmp/issue65-red.log | grep -E 'FAILED'
+      - name: Store RED evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-red
+          path: /tmp/issue65-red.log
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, combined]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: ${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || 'd7e6fddc52619c694051c27ced240ffa168dd539' }}
+          fetch-depth: 1
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.variant == 'baseline' && '90f227e3ee16502360eb1fb67270a1a8e7626e6a' || 'd7e6fddc52619c694051c27ced240ffa168dd539' }}"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
+      - name: Retrieve unchanged reporter fixture
+        run: |
+          curl --fail --location --retry 3 --max-time 120 'https://github.com/user-attachments/files/24733498/networkGraphic.7.json' -o /tmp/issue65.json
+          echo '65b225ef6e43a65489ba10b1fb123d2fe5c99c7a0b0f840883d923c5c5973397  /tmp/issue65.json' | sha256sum --check
+      - name: Run graphical contract verification
+        working-directory: target
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          node "$GITHUB_WORKSPACE/research/issue-65/browser-visual-matrix.mjs"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const r=JSON.parse(fs.readFileSync("browser-artifacts/result.json")); assert.equal(r.cases.length,14); assert.equal(r.exceptions.length,0); if(process.env.VARIANT==="baseline"){assert.equal(r.violations.length,7); assert(r.violations.every(v=>v.startsWith("rotated-")));}else{assert.equal(r.violations.length,0);}'
+      - name: Store GUI evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: issue65-staging-visual-${{ matrix.variant }}
+          path: target/browser-artifacts/
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [build, 'build:standalone', 'build:standalonedemo']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: d7e6fddc52619c694051c27ced240ffa168dd539
+          fetch-depth: 1
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "d7e6fddc52619c694051c27ced240ffa168dd539"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: target/.nvmrc
+          cache: npm
+          cache-dependency-path: target/package-lock.json
+      - run: npm ci
+        working-directory: target
+      - run: npm run ${{ matrix.script }}
+        working-directory: target
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Johnny-Kao/netzgrafik-editor-frontend
+          ref: d7e6fddc52619c694051c27ced240ffa168dd539
+          fetch-depth: 1
+          persist-credentials: false
+          path: target
+      - name: Verify frozen source
+        working-directory: target
+        run: |
+          test "$(git rev-parse HEAD)" = "d7e6fddc52619c694051c27ced240ffa168dd539"
+          test -z "$(git status --porcelain)"
+          git log -1 --format='%H %s'
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: target
+          push: false
