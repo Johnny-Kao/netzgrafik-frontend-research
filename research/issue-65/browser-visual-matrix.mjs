@@ -1,4 +1,5 @@
 // Research-only E2E check: use actual standalone app, public fragment import, and DOM events.
+import {createHash} from "node:crypto";
 import {spawn} from "node:child_process";
 import {readFile, mkdir, writeFile} from "node:fs/promises";
 import {createWriteStream} from "node:fs";
@@ -125,7 +126,7 @@ try {
     if (!correctRoute || actualExpanded.length !== expected || rects.length !== expected || overlaps || adjacentZF ||
       actualExpanded.some(n => !expectedExpanded.includes(n))) violations.push(tag);
     console.log("ISSUE65_VISUAL_CASE", JSON.stringify({tag,names,actualExpanded,tracks:rects,overlaps,adjacentZF,correctRoute,
-      trainrun:info.model?.trainrunId, renderedPaths:info.paths.length, inspectionAvailable:!!info.model}));
+      trainrun:info.model?.trainrunId, renderedPaths:info.paths.length, pathHash:createHash("sha256").update(JSON.stringify(info.paths)).digest("hex"), inspectionAvailable:!!info.model}));
     return info;
   };
   const clickLabel = async (name, index) => {
@@ -134,11 +135,13 @@ try {
     await sleep(400);
   };
   for (const entry of [0,1]) {
+    await cdp("Page.navigate",{url:"about:blank"});
+    await until(() => evaluate('location.href === "about:blank"'), "clear previous application");
     await cdp("Page.navigate",{url});
     if (historical) {
-      await until(() => evaluate('Boolean(window.ng?.getComponent?.(document.querySelector("sbb-root")))'), "historical root component");
+      await until(() => evaluate('Boolean(customElements.get("sbb-root") && document.querySelector("sbb-root")?.netzgrafikDto)'), "historical root custom element");
       // Version 2.10.10 predates fragment import. Use its published @Input setter, unchanged.
-      await evaluate('window.ng.getComponent(document.querySelector("sbb-root")).netzgrafikDto = ' + fixture.toString("utf8"));
+      await evaluate('document.querySelector("sbb-root").netzgrafikDto = ' + fixture.toString("utf8"));
     }
     await until(() => evaluate(edgeList + ".length > 0"), "official fixture trainrun 98");
     const available = await evaluate(edgeList + ".map(el=>({id:el.id,d:el.getAttribute('d')}))");
