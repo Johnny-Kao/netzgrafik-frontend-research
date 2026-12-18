@@ -85,6 +85,7 @@ export class Sg3TrainrunsService implements OnDestroy {
         this.selectedTrainrun,
       );
       const trainrunItems: SgTrainrunItem[] = [];
+      const projections = new Map<PathItem, SgTrainrunItem[]>();
 
       trainrunItem.pathItems.forEach((pathItem) => {
         if (
@@ -93,6 +94,7 @@ export class Sg3TrainrunsService implements OnDestroy {
         ) {
           return;
         }
+        const projectionStart = trainrunItems.length;
         // Node items
         if (pathItem.isNode()) {
           const matchingSelectedPathNodes: SgPathNode[] = this.searchAllPathNodes(
@@ -288,11 +290,14 @@ export class Sg3TrainrunsService implements OnDestroy {
             });
           }
         }
+        if (projectionStart < trainrunItems.length) {
+          projections.set(pathItem, trainrunItems.slice(projectionStart));
+        }
       });
       trainrunItems.forEach((trainrunItem) => {
         trainrun.sgTrainrunItems.push(trainrunItem);
       });
-      this.addNodesSectionRelation(trainrun);
+      this.addNodesSectionRelation(trainrun, projections);
       this.selectedTrainrun.trainruns.push(trainrun);
     });
     this.sgSelectedTrainrunSubject.next(this.selectedTrainrun);
@@ -539,25 +544,108 @@ export class Sg3TrainrunsService implements OnDestroy {
     );
   }
 
-  private addNodesSectionRelation(trainrun: SgTrainrun) {
-    trainrun.sgTrainrunItems.forEach((sgTrainrunItems, index) => {
-      if (sgTrainrunItems.isNode()) {
-        const pathNode = sgTrainrunItems.getTrainrunNode();
-        pathNode.arrivalPathSection = this.getPreviousTrainrunSection(
-          trainrun.sgTrainrunItems,
-          index,
-        );
-        pathNode.departurePathSection = this.getNextTrainrunSection(
-          trainrun.sgTrainrunItems,
-          index,
-        );
-      }
-      if (sgTrainrunItems.isSection()) {
-        const pathSection = sgTrainrunItems.getTrainrunSection();
-        pathSection.departurePathNode = this.getLastPathNode(trainrun.sgTrainrunItems, index);
-        pathSection.arrivalPathNode = this.getPreviousPathNode(trainrun.sgTrainrunItems, index);
-      }
+  private addNodesSectionRelation(
+    trainrun: SgTrainrun,
+    projections: Map<PathItem, SgTrainrunItem[]>,
+  ) {
+    let index = 0;
+    projections.forEach((items, source) => {
+      items.forEach((item) => {
+        if (item.isNode()) {
+          const node = item.getTrainrunNode();
+          const sourceNode = source.getPathNode();
+          node.arrivalPathSection = this.getProjectedNodeSection(
+            node,
+            sourceNode.arrivalPathSection,
+            items.length,
+            projections,
+            this.getPreviousTrainrunSection(trainrun.sgTrainrunItems, index),
+          );
+          node.departurePathSection = this.getProjectedNodeSection(
+            node,
+            sourceNode.departurePathSection,
+            items.length,
+            projections,
+            this.getNextTrainrunSection(trainrun.sgTrainrunItems, index),
+          );
+        } else if (item.isSection()) {
+          const section = item.getTrainrunSection();
+          const sourceSection = source.getPathSection();
+          section.departurePathNode = this.getLastPathNode(trainrun.sgTrainrunItems, index);
+          section.arrivalPathNode = this.getPreviousPathNode(trainrun.sgTrainrunItems, index);
+
+          // Normal sections may be projected at more than one corridor position.
+          // Resolve their endpoints by source visit and corridor occurrence, not flattened order.
+          if (
+            section.trainrunBranchType === TrainrunBranchType.Trainrun &&
+            (items.length > 1 ||
+              projections.get(sourceSection.departurePathNode)?.length > 1 ||
+              projections.get(sourceSection.arrivalPathNode)?.length > 1)
+          ) {
+            const corridor = section.pathSection;
+            const sameDirection =
+              corridor.departureNodeId === sourceSection.departurePathNode.nodeId &&
+              corridor.arrivalNodeId === sourceSection.arrivalPathNode.nodeId;
+            const departure = sameDirection ? corridor.departurePathNode : corridor.arrivalPathNode;
+            const arrival = sameDirection ? corridor.arrivalPathNode : corridor.departurePathNode;
+            section.departurePathNode = this.getProjectedNode(
+              sourceSection.departurePathNode,
+              departure,
+              projections,
+            );
+            section.arrivalPathNode = this.getProjectedNode(
+              sourceSection.arrivalPathNode,
+              arrival,
+              projections,
+            );
+          }
+        }
+        index++;
+      });
     });
+  }
+
+  private getProjectedNode(
+    source: PathNode,
+    corridor: SgPathNode,
+    projections: Map<PathItem, SgTrainrunItem[]>,
+  ): SgTrainrunNode {
+    return projections.get(source)?.find((item) => item.getPathNode() === corridor)?.getTrainrunNode();
+  }
+
+  private getProjectedNodeSection(
+    node: SgTrainrunNode,
+    source: PathSection,
+    nodeProjectionCount: number,
+    projections: Map<PathItem, SgTrainrunItem[]>,
+    fallback: SgTrainrunSection,
+  ): SgTrainrunSection {
+    const items = projections.get(source);
+    if (!items || (nodeProjectionCount === 1 && items.length === 1)) {
+      return fallback;
+    }
+    const normal = items
+      .map((item) => item.getTrainrunSection())
+      .filter((section) => section.trainrunBranchType === TrainrunBranchType.Trainrun);
+    if (normal.length !== items.length) {
+      // Branch projections retain their existing relation semantics.
+      return fallback;
+    }
+    const matching = normal.filter(
+      (section) =>
+        section.pathSection.departurePathNode === node.sgPathNode ||
+        section.pathSection.arrivalPathNode === node.sgPathNode,
+    );
+    if (matching.length === 1) {
+      return matching[0];
+    }
+    // A station visit projected elsewhere still shares its physical infrastructure.
+    // Keep the unique source section when no corridor-local copy exists.
+    if (normal.length === 1) {
+      return normal[0];
+    }
+    // The model can store just one link per side. Keep the existing choice if valid.
+    return matching.includes(fallback) ? fallback : matching[0];
   }
 
   private getPreviousTrainrunSection(paths: SgTrainrunItem[], i: number): SgTrainrunSection {
