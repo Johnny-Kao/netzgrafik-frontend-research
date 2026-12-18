@@ -11,7 +11,11 @@ const variant = process.env.VARIANT ?? "combined";
 const dir = "browser-artifacts";
 await mkdir(dir, {recursive: true});
 const fixture = await readFile("/tmp/issue65.json");
-const fragment = deflateRawSync(fixture).toString("base64url");
+const originalDto = JSON.parse(fixture.toString("utf8"));
+const rotatedDto = structuredClone(originalDto);
+const xs = originalDto.nodes.map(n => n.positionX), ys = originalDto.nodes.map(n => n.positionY);
+const sumX = Math.min(...xs)+Math.max(...xs), sumY = Math.min(...ys)+Math.max(...ys);
+rotatedDto.nodes.forEach(n => { n.positionX = sumX-n.positionX; n.positionY = sumY-n.positionY; });
 const historical = variant === "historical";
 const launch = (program, args, name) => {
   const proc = spawn(program, args, {detached: true, stdio: ["ignore", "pipe", "pipe"]});
@@ -105,13 +109,12 @@ try {
   });
   await cdp("Page.enable");
   await cdp("Runtime.enable");
-  const url = "http://127.0.0.1:4200/" + (historical ? "" : "#netzgrafik=" + fragment);
   const edgeList = '[...document.querySelectorAll("path.edge_line")].filter(el => el.getAttribute("trainrunId") === "98" && !el.classList.contains("event_disabled"))';
   const labelList = '[...document.querySelectorAll("sbb-path-slider text.NodeShortNameText, sbb-path-slider text.TrackOccupierShown")]';
   const button = 'document.querySelector(".NodeStreckengrafik button.NetzgrafikEditing:not(:disabled)")';
   const cases = [], violations = [];
   const wanted = ["LTH","A","ZF","B","ZG","ZF"];
-  const snapshot = async (tag, expectedExpanded) => {
+  const snapshot = async (tag, expectedExpanded, rotated) => {
     await sleep(450);
     const info = await evaluate(state);
     cases.push({tag,...info});
@@ -122,7 +125,7 @@ try {
     const actualExpanded = info.labels.filter(v => v.expanded).map(v => v.name);
     const overlaps = rects.slice(1).filter((r,i) => r.x < rects[i].x + rects[i].width - 1).length;
     const adjacentZF = names.some((n,i) => n === "ZF" && names[i+1] === "ZF");
-    const correctRoute = JSON.stringify(names) === JSON.stringify(wanted) || JSON.stringify(names) === JSON.stringify([...wanted].reverse());
+    const correctRoute = JSON.stringify(names) === JSON.stringify(rotated ? [...wanted].reverse() : wanted);
     if (!correctRoute || actualExpanded.length !== expected || rects.length !== expected || overlaps || adjacentZF ||
       actualExpanded.some(n => !expectedExpanded.includes(n))) violations.push(tag);
     console.log("ISSUE65_VISUAL_CASE", JSON.stringify({tag,names,actualExpanded,tracks:rects,overlaps,adjacentZF,correctRoute,
@@ -135,13 +138,17 @@ try {
     await sleep(400);
   };
   for (const entry of [0,1]) {
+    const rotated = entry === 1;
+    const data = rotated ? Buffer.from(JSON.stringify(rotatedDto)) : fixture;
+    const fragment = deflateRawSync(data).toString("base64url");
+    const url = "http://127.0.0.1:4200/" + (historical ? "" : "#netzgrafik=" + fragment);
     await cdp("Page.navigate",{url:"about:blank"});
     await until(() => evaluate('location.href === "about:blank"'), "clear previous application");
     await cdp("Page.navigate",{url});
     if (historical) {
       await until(() => evaluate('Boolean(customElements.get("sbb-root") && document.querySelector("sbb-root")?.netzgrafikDto)'), "historical root custom element");
       // Version 2.10.10 predates fragment import. Use its published @Input setter, unchanged.
-      await evaluate('document.querySelector("sbb-root").netzgrafikDto = ' + fixture.toString("utf8"));
+      await evaluate('document.querySelector("sbb-root").netzgrafikDto = ' + data.toString("utf8"));
     }
     await until(() => evaluate(edgeList + ".length > 0"), "official fixture trainrun 98");
     const available = await evaluate(edgeList + ".map(el=>({id:el.id,d:el.getAttribute('d')}))");
@@ -151,20 +158,20 @@ try {
     await until(() => evaluate("Boolean(" + button + ")"), "enable timetable");
     await evaluate(button + ".click()");
     await until(() => evaluate(labelList + ".length >= 5"), "corridor labels");
-    const prefix = "entry" + entry + "-";
-    await snapshot(prefix + "collapsed", []);
+    const prefix = rotated ? "rotated-" : "original-";
+    await snapshot(prefix + "collapsed", [], rotated);
     await clickLabel("ZF",0);
-    await snapshot(prefix + "first-zf", ["ZF"]);
+    await snapshot(prefix + "first-zf", ["ZF"], rotated);
     await clickLabel("ZF",0);
-    await snapshot(prefix + "first-zf-close", []);
+    await snapshot(prefix + "first-zf-close", [], rotated);
     await clickLabel("ZF",1);
-    await snapshot(prefix + "second-zf", ["ZF"]);
+    await snapshot(prefix + "second-zf", ["ZF"], rotated);
     await clickLabel("ZF",1);
-    await snapshot(prefix + "second-zf-close", []);
+    await snapshot(prefix + "second-zf-close", [], rotated);
     await evaluate('document.querySelector("button.TogglePathNode").click()');
-    await snapshot(prefix + "all", [...new Set(wanted)]);
+    await snapshot(prefix + "all", [...new Set(wanted)], rotated);
     await evaluate('document.querySelector("button.TogglePathNode").click()');
-    await snapshot(prefix + "all-close", []);
+    await snapshot(prefix + "all-close", [], rotated);
   }
   const result = {variant,version:JSON.parse(await readFile("package.json","utf8")).version,cases,violations,exceptions};
   await writeFile(join(dir,"result.json"),JSON.stringify(result,null,2));
