@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   native:
+    if: ${{ !contains(github.event.head_commit.message, '[visual-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -55,6 +56,7 @@ jobs:
         run: test "$FIXTURE_OUTCOME" = success
 
   quality:
+    if: ${{ !contains(github.event.head_commit.message, '[visual-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -87,11 +89,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, combined]
+        variant: [historical, baseline, combined]
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Checkout reporter's exact 2.10.10 source
+        if: matrix.variant == 'historical'
+        uses: actions/checkout@v7
+        with:
+          repository: OpenRailAssociation/netzgrafik-editor-frontend
+          ref: 8684f4d3faa4a9f81f8d82480ae08c8eb650516f
+          path: historical
+          persist-credentials: false
       - name: Select actual app source
         env:
           VARIANT: ${{ matrix.variant }}
@@ -103,19 +113,22 @@ jobs:
           fi
       - uses: actions/setup-node@v7
         with:
-          node-version-file: ".nvmrc"
+          node-version: "22"
           cache: npm
+          cache-dependency-path: ${{ matrix.variant == 'historical' && 'historical/package-lock.json' || 'package-lock.json' }}
       - run: |
           curl --fail --location --retry 3 --max-time 120 'https://github.com/user-attachments/files/24733498/networkGraphic.7.json' -o /tmp/issue65.json
           echo '65b225ef6e43a65489ba10b1fb123d2fe5c99c7a0b0f840883d923c5c5973397  /tmp/issue65.json' | sha256sum --check
       - run: npm ci
-      - name: Standalone GUI reproduction (Chrome DevTools)
+        working-directory: ${{ matrix.variant == 'historical' && 'historical' || '.' }}
+      - name: Exhaustive standalone GUI comparison
         env:
           VARIANT: ${{ matrix.variant }}
-        run: node research/issue-65/browser-reproduction.mjs
+        working-directory: ${{ matrix.variant == 'historical' && 'historical' || '.' }}
+        run: node "$GITHUB_WORKSPACE/research/issue-65/browser-visual-matrix.mjs"
       - name: Store actual browser evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: issue65-browser-${{ matrix.variant }}
-          path: browser-artifacts/
+          name: issue65-visual-${{ matrix.variant }}
+          path: ${{ matrix.variant == 'historical' && 'historical/browser-artifacts/' || 'browser-artifacts/' }}
