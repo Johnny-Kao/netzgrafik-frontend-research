@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, sg1]
+        variant: [baseline, sg1, sg3, combined]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,8 +21,11 @@ jobs:
         env:
           VARIANT: ${{ matrix.variant }}
         run: |
-          if [ "$VARIANT" = baseline ]; then
+          if [ "$VARIANT" = baseline ] || [ "$VARIANT" = sg3 ]; then
             git show bc122caf8c04ec0d108222d70e759be495eee7b3:src/app/streckengrafik/services/sg-1-load-trainrun-item.service.ts > src/app/streckengrafik/services/sg-1-load-trainrun-item.service.ts
+          fi
+          if [ "$VARIANT" = baseline ] || [ "$VARIANT" = sg1 ]; then
+            git show bc122caf8c04ec0d108222d70e759be495eee7b3:src/app/streckengrafik/services/sg-3-trainruns.service.ts > src/app/streckengrafik/services/sg-3-trainruns.service.ts
           fi
           git diff --stat
       - name: Retrieve original Issue 65 fixture

@@ -263,4 +263,35 @@ describe("Issue 65 native repeated visit contracts", () => {
     expect(trainrun.sgTrainrunItems.filter(i => i.isNode() && i.getTrainrunNode().nodeId === 1).length)
       .withContext("legitimate second A projection is not removed").toBe(2);
   });
+  it("SG3 keeps separate endpoints and reciprocal links for multiple segment projections", () => {
+    // Two A-B corridor segments, each with its own pair of position identities.
+    const corridor = makePath([1, 2, 3, 1, 2, 4], [11, 12, 13, 14, 15]);
+    const selected = sg2TrainrunPathService["getSelectedTrainrun"](corridor);
+    const isolatedSg3 = new Sg3TrainrunsService(sg2TrainrunPathService, sg1LoadTrainrunItemService);
+    isolatedSg3["selectedTrainrun"] = selected;
+    isolatedSg3["trainrunItems"] = [makePath([1, 2], [21])];
+    isolatedSg3["render"]();
+    isolatedSg3.ngOnDestroy();
+    const sections = selected.trainruns[0].sgTrainrunItems.filter(i => i.isSection()).map(i => i.getTrainrunSection());
+    expect(sections.map(s => [s.departurePathNode?.index, s.arrivalPathNode?.index]))
+      .toEqual([[0, 2], [6, 8]]);
+    sections.forEach(s => {
+      expect(s.departurePathNode?.departurePathSection).withContext("departure " + s.index).toBe(s);
+      expect(s.arrivalPathNode?.arrivalPathSection).withContext("arrival " + s.index).toBe(s);
+    });
+  });
+
+  it("SG3 preserves source visit identity when projection orientation is reversed", () => {
+    const corridor = makePath([1, 2, 3, 1, 4], [11, 12, 13, 14]);
+    const selected = sg2TrainrunPathService["getSelectedTrainrun"](corridor);
+    const isolatedSg3 = new Sg3TrainrunsService(sg2TrainrunPathService, sg1LoadTrainrunItemService);
+    isolatedSg3["selectedTrainrun"] = selected;
+    isolatedSg3["trainrunItems"] = [makePath([2, 1], [21])];
+    isolatedSg3["render"]();
+    isolatedSg3.ngOnDestroy();
+    const sections = selected.trainruns[0].sgTrainrunItems.filter(i => i.isSection()).map(i => i.getTrainrunSection());
+    expect(sections.map(s => [s.departurePathNode?.index, s.arrivalPathNode?.index]))
+      .toEqual([[2, 0]]);
+  });
+
 });
