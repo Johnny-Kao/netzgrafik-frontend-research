@@ -28,3 +28,9 @@ Run https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/5026
 - Round 2 uses 4 variants plus multiple segment projection and reversed-orientation tests. Neither the candidate nor the original issue is yet considered fully verified.
 
 Historical contracts to preserve: #100 and #836 confirm circular trainruns supported; #951 protects loop termination; #325 supports disconnected trainrun parts; #761/#786/#787 protect one-way staging semantics. Do not equate a physical station with a visit or a corridor occurrence.
+
+## GC round 2 — four-variant isolation
+
+Run https://github.com/Johnny-Kao/netzgrafik-frontend-research/actions/runs/50263338686. All 4 jobs passed the 26 existing graphical timetable tests. New native tests: baseline 2/5, SG1-only 3/5, SG3-only 4/5, combined 5/5. SG3-only still fails the actual official SG1 fixture; SG1-only still fails two independent SG3 projection tests. The combined candidate passes both root-cause tests. Reversed corridor direction is a control. These counts supersede neither the original supplied mock matrix nor the full regression gate.
+
+Round 3 adds full SG1–SG6 native pipeline on official JSON (shared station expansion and projected endpoint anchor), ordinary output differential hashes covering path sequence, timing, orientation, branch and track data, native DTO cases, partial cancellation, and full native suite/build/lint checks. No actual interactive browser UI reproduction has yet been recorded.

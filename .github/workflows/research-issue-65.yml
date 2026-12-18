@@ -53,3 +53,30 @@ jobs:
         env:
           FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
         run: test "$FIXTURE_OUTCOME" = success
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - name: Retrieve original issue fixture
+        run: |
+          curl --fail --location --retry 3 --max-time 120 'https://github.com/user-attachments/files/24733498/networkGraphic.7.json' -o src/app/streckengrafik/services/issue65-fixture.research.json
+          echo '65b225ef6e43a65489ba10b1fb123d2fe5c99c7a0b0f840883d923c5c5973397  src/app/streckengrafik/services/issue65-fixture.research.json' | sha256sum --check
+      - id: install
+        run: npm ci
+      - name: Full native suite (exclude previously isolated unrelated OD research spec)
+        run: npm test -- --exclude=src/app/services/analytics/analytics-contracts.research.spec.ts --code-coverage=false --reporters=progress
+      - name: Lint
+        if: always() && steps.install.outcome == 'success'
+        run: npm run lint
+      - name: Partial strict-null type check
+        if: always() && steps.install.outcome == 'success'
+        run: npm run lint:null
+      - name: Production build
+        if: always() && steps.install.outcome == 'success'
+        run: npm run build
