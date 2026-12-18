@@ -113,7 +113,7 @@ jobs:
           fi
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ${{ matrix.variant == 'historical' && 'historical/.nvmrc' || '.nvmrc' }}
           cache: npm
           cache-dependency-path: ${{ matrix.variant == 'historical' && 'historical/package-lock.json' || 'package-lock.json' }}
       - run: |
