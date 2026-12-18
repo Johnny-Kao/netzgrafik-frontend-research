@@ -468,7 +468,11 @@ export class Sg1LoadTrainrunItemService implements OnDestroy {
       }
 
       // First Node;
-      if (fromNode.getId() === forwardBackwardNodes.startForwardNode.getId()) {
+      if (
+        trainrunSectionGroup.fromTrainrunSectionWithNodes === undefined &&
+        fromNode.isEndNode(trainrunSection) &&
+        fromNode.getId() === forwardBackwardNodes.startForwardNode.getId()
+      ) {
         const sourcePathNode = new PathNode(
           fromNode.getDepartureConsecutiveTime(trainrunSection),
           this.getTurnaroundStartNodeForward(fromNode, trainrunSection, trainrun),
@@ -514,7 +518,11 @@ export class Sg1LoadTrainrunItemService implements OnDestroy {
         !this.filterService.filterNode(toNode),
       );
 
-      if (toNode.getId() === forwardBackwardNodes.startBackwardNode.getId()) {
+      if (
+        trainrunSectionGroup.toTrainrunSectionWithNodes === undefined &&
+        toNode.isEndNode(trainrunSection) &&
+        toNode.getId() === forwardBackwardNodes.startBackwardNode.getId()
+      ) {
         targetPathNode.departureTime = this.getTurnaroundEndNodeForward(
           toNode,
           trainrunSection,
@@ -537,7 +545,11 @@ export class Sg1LoadTrainrunItemService implements OnDestroy {
           toTrainrunSection = trainrunSectionGroup.toTrainrunSectionWithNodes.trainrunSection;
         }
         // Erster Node
-        if (fromNode.getId() === forwardBackwardNodes.startBackwardNode.getId()) {
+        if (
+          trainrunSectionGroup.fromTrainrunSectionWithNodes === undefined &&
+          fromNode.isEndNode(trainrunSection) &&
+          fromNode.getId() === forwardBackwardNodes.startBackwardNode.getId()
+        ) {
           const sourcePathNode = new PathNode(
             fromNode.getDepartureConsecutiveTime(trainrunSection),
             this.getTurnaroundStartNodeBackward(fromNode, trainrunSection, trainrun),
@@ -582,7 +594,11 @@ export class Sg1LoadTrainrunItemService implements OnDestroy {
           !this.filterService.filterNode(toNode),
         );
 
-        if (toNode.getId() === forwardBackwardNodes.startForwardNode.getId()) {
+        if (
+          trainrunSectionGroup.toTrainrunSectionWithNodes === undefined &&
+          toNode.isEndNode(trainrunSection) &&
+          toNode.getId() === forwardBackwardNodes.startForwardNode.getId()
+        ) {
           targetPathNode.departureTime = this.getTurnaroundEndNodeBackward(
             toNode,
             trainrunSection,
