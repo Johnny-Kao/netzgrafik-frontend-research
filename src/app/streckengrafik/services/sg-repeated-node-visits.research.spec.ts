@@ -45,8 +45,6 @@ describe("Issue 65 native repeated visit contracts", () => {
   let trainrunSectionService: TrainrunSectionService;
   let baseDataService: BaseDataService;
   let noteService: NoteService;
-  let nodes: Node[] = null;
-  let trainrunSections: TrainrunSection[] = null;
   let logService: LogService = null;
   let logPublishersService: LogPublishersService = null;
   let labelGroupService: LabelGroupService = null;
@@ -96,13 +94,6 @@ describe("Issue 65 native repeated visit contracts", () => {
       filterService,
       netzgrafikColoringService,
     );
-    nodeService.nodes.subscribe((updatesNodes) => (nodes = updatesNodes));
-
-    nodeService.nodes.subscribe((updatesNodes) => (nodes = updatesNodes));
-    trainrunSectionService.trainrunSections.subscribe(
-      (updatesTrainrunSections) => (trainrunSections = updatesTrainrunSections),
-    );
-
     loadPerlenketteService = new LoadPerlenketteService(
       trainrunService,
       trainrunSectionService,
