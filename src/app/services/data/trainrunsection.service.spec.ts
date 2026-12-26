@@ -617,6 +617,141 @@ describe("TrainrunSectionService", () => {
     });
   });
 
+  describe("Research #885 operation order and repair cost", () => {
+    function makeRoute(edges: [string, string][]) {
+      dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+      trainrunSectionService.deleteAllVisibleTrainrunSections();
+      nodeService.deleteAllVisibleNodes();
+      noteService.deleteAllVisibleNotes();
+      const stations = new Map<string, Node>();
+      for (const label of new Set(edges.flat())) {
+        const i = stations.size;
+        stations.set(label, nodeService.addNodeWithPosition(i * 20, i * 10, label));
+      }
+      const sections = edges.map(([from, to]) =>
+        trainrunSectionService.createTrainrunSection(
+          stations.get(from).getId(),
+          stations.get(to).getId(),
+        ),
+      );
+      expect(sections.every((s) => s.getTrainrunId() === sections[0].getTrainrunId())).toBeTrue();
+      return {stations, sections, trainrun: sections[0].getTrainrun()};
+    }
+
+    function recordEvents(action: () => void) {
+      const events: string[] = [];
+      const subscriptions = [
+        nodeService.nodes.subscribe((v) => events.push("nodes:" + v.length)),
+        nodeService.transitions.subscribe((v) => events.push("transitions:" + v.length)),
+        nodeService.connections.subscribe((v) => events.push("connections:" + v.length)),
+        trainrunSectionService.trainrunSections.subscribe((v) =>
+          events.push("sections:" + v.length),
+        ),
+        trainrunService.trainruns.subscribe((v) => events.push("trainruns:" + v.length)),
+        nodeService.operation.subscribe((v) =>
+          events.push("nodeOp:" + v.objectType + ":" + v.type),
+        ),
+        trainrunSectionService.operation.subscribe((v) =>
+          events.push("sectionOp:" + v.objectType + ":" + v.type),
+        ),
+        trainrunService.operation.subscribe((v) =>
+          events.push("trainrunOp:" + v.objectType + ":" + v.type),
+        ),
+      ];
+      events.length = 0;
+      try {
+        action();
+      } finally {
+        subscriptions.forEach((s) => s.unsubscribe());
+      }
+      return events;
+    }
+
+    it("records observable and operation order on native deletes, split and combine", () => {
+      const cases: [string, string][][] = [
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "D"],
+        ],
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["C", "A"],
+          ["A", "D"],
+          ["D", "E"],
+          ["E", "A"],
+        ],
+        [
+          ["A", "B"],
+          ["B", "C"],
+          ["D", "E"],
+          ["E", "F"],
+        ],
+      ];
+      cases.forEach((edges, fixture) => {
+        edges.forEach((_, removed) => {
+          const {sections} = makeRoute(edges);
+          const events = recordEvents(() =>
+            trainrunSectionService.deleteTrainrunSection(sections[removed].getId()),
+          );
+          expect(events.length).toBeGreaterThan(0);
+          console.log("RESEARCH_885_EVENTS", JSON.stringify({fixture, removed, events}));
+        });
+      });
+      dataService.loadNetzgrafikDto(NetzgrafikUnitTesting.getUnitTestNetzgrafik());
+      const node = nodeService.getNodeFromId(1);
+      const split = recordEvents(() =>
+        trainrunService.splitTrainrunIntoTwoParts(node.getTransition(0)),
+      );
+      const combine = recordEvents(() =>
+        trainrunService.combineTwoTrainruns(
+          node,
+          node.getPortOfTrainrunSection(0),
+          node.getPortOfTrainrunSection(1),
+        ),
+      );
+      expect(split.length).toBeGreaterThan(0);
+      expect(combine.length).toBeGreaterThan(0);
+      console.log(
+        "RESEARCH_885_EVENTS",
+        JSON.stringify({fixture: "split-combine", removed: 0, events: [split, combine]}),
+      );
+    });
+
+    it("benchmarks whole-trainrun repair on existing native routes", () => {
+      for (const size of [8, 32]) {
+        const edges: [string, string][] = Array.from({length: size}, (_, i) => [
+          "S" + i,
+          "S" + (i + 1),
+        ]);
+        const {stations, sections, trainrun} = makeRoute(edges);
+        const middle = stations.get("S" + Math.floor(size / 2));
+        const first = sections[Math.floor(size / 2) - 1];
+        for (const mode of ["intact", "one-missing"]) {
+          const repair = () => {
+            if (mode === "one-missing") {
+              middle.removeTransitionFromId(middle.getTransition(first.getId()));
+            }
+            trainrunSectionService.checkMissingTransitionsAfterDeletion(trainrun);
+          };
+          for (let i = 0; i < 2000; i++) repair();
+          const samples: number[] = [];
+          for (let j = 0; j < 7; j++) {
+            const start = performance.now();
+            for (let i = 0; i < 20000; i++) repair();
+            samples.push(performance.now() - start);
+          }
+          expect(middle.getTransition(first.getId())).toBeDefined();
+          console.log(
+            "RESEARCH_885_BENCH",
+            JSON.stringify({size, mode, iterations: 20000, samples}),
+          );
+        }
+      }
+    });
+  });
+
   describe("setTimeStructureToTrainrunSections", () => {
     const testCases = [
       {
