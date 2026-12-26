@@ -1097,17 +1097,27 @@ export class NodeService implements OnDestroy {
     if (trainrun === undefined) {
       return;
     }
-    // source node
-    if (this.isConditionToAddTransitionFullfilled(sourceNode, trainrunSection)) {
-      this.addTransition(sourceNode, trainrun);
-    }
-
-    // target node
-    if (this.isConditionToAddTransitionFullfilled(targetNode, trainrunSection)) {
-      this.addTransition(targetNode, trainrun);
-    }
+    this.repairMissingTransitionsAtNodes([sourceNode, targetNode], trainrun, trainrunSection);
     if (enforceUpdate) {
       this.transitionsUpdated();
+    }
+  }
+
+  repairMissingTransitionsAtNodes(nodes: Node[], trainrun: Trainrun, section?: TrainrunSection) {
+    for (const node of nodes) {
+      if (section) {
+        if (this.isConditionToAddTransitionFullfilled(node, section)) {
+          this.addTransition(node, trainrun);
+        }
+      } else {
+        // Preserve #896's exactly-two-port and natural-terminal rules.
+        const freePorts = node.getFreePortsForTrainrun(trainrun.getId());
+        if (freePorts.length !== 2) continue;
+        const ts1 = freePorts[0].getTrainrunSection();
+        const ts2 = freePorts[1].getTrainrunSection();
+        if (this.trainrunService.isStartEqualsEndNode(ts1.getId())) continue;
+        this.addTransitionToNodeForTrainrunSections(node.getId(), ts1, ts2);
+      }
     }
   }
 

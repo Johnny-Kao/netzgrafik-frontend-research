@@ -1355,19 +1355,7 @@ export class TrainrunSectionService implements OnDestroy {
       nodesSeen.set(ts.getTargetNode().getId(), ts.getTargetNode());
     });
 
-    nodesSeen.forEach((node) => {
-      const freePorts = node.getFreePortsForTrainrun(trainrun.getId());
-      if (freePorts.length !== 2) return;
-
-      const ts1 = freePorts[0].getTrainrunSection();
-      const ts2 = freePorts[1].getTrainrunSection();
-
-      // Skip natural terminal nodes of circular paths (e.g. A in A-B-C-A):
-      // if the trainrun still forms a cycle, no transition should be created.
-      if (this.trainrunService.isStartEqualsEndNode(ts1.getId())) return;
-
-      this.nodeService.addTransitionToNodeForTrainrunSections(node.getId(), ts1, ts2);
-    });
+    this.nodeService.repairMissingTransitionsAtNodes([...nodesSeen.values()], trainrun);
   }
 
   private getFromAndToNode(
